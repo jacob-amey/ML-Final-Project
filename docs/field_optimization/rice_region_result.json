@@ -1,0 +1,196 @@
+{
+  "recorded_utc": "2026-11-26T23:39:38.999196+00:00",
+  "plan_sha256": "8046f33996c4011e9d30489c104306a144f4f709597dee230680e4128086ab7a",
+  "alignment_sha256": "3e2e0dfe5aae38d5f54e8fc8c347a9db2efd18049420016505312bbfb9a83f0b",
+  "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "predictions_sha256": "35c5686ff949a0dd859a6deaea39c0e39809c3027c6038518dd51018200ba8ef",
+  "verified_automatic_predictions": 45,
+  "results": {
+    "original": {
+      "automatic": {
+        "support": 45,
+        "correct": 2,
+        "macro_f1": 0.08088235294117647,
+        "correct_by_condition": {
+          "rice__brown_spot": 0,
+          "rice_leaf_blast_family": 1,
+          "rice__sheath_blight": 1
+        },
+        "support_by_condition": {
+          "rice__brown_spot": 15,
+          "rice_leaf_blast_family": 15,
+          "rice__sheath_blight": 15
+        },
+        "predicted_label_counts": {
+          "soybean__caterpillar": 2,
+          "sugarcane__red_rot": 8,
+          "sugarcane__rust": 3,
+          "cassava__bacterial_blight": 1,
+          "wheat__brown_rust": 2,
+          "soybean__diabrotica_speciosa": 5,
+          "wheat__septoria_blotch": 2,
+          "rice_leaf_blast_family": 2,
+          "wheat__powdery_mildew": 4,
+          "wheat__bacterial_leaf_streak_black_chaff": 9,
+          "wheat__yellow_rust": 1,
+          "apple__scab": 1,
+          "garlic__leaf_blight": 1,
+          "rice__sheath_blight": 1,
+          "sugarcane__healthy": 1,
+          "corn__northern_leaf_blight": 1,
+          "corn__healthy": 1
+        },
+        "wrong_crop": 42
+      },
+      "given_rice": {
+        "support": 45,
+        "correct": 15,
+        "macro_f1": 0.30577636459989405,
+        "correct_by_condition": {
+          "rice__brown_spot": 1,
+          "rice_leaf_blast_family": 5,
+          "rice__sheath_blight": 9
+        },
+        "support_by_condition": {
+          "rice__brown_spot": 15,
+          "rice_leaf_blast_family": 15,
+          "rice__sheath_blight": 15
+        },
+        "predicted_label_counts": {
+          "rice_leaf_blast_family": 22,
+          "rice__brown_spot": 2,
+          "rice__sheath_blight": 19,
+          "rice__neck_blast": 2
+        },
+        "wrong_crop": 0
+      }
+    },
+    "center_blend": {
+      "automatic": {
+        "support": 45,
+        "correct": 3,
+        "macro_f1": 0.11574074074074074,
+        "correct_by_condition": {
+          "rice__brown_spot": 0,
+          "rice_leaf_blast_family": 2,
+          "rice__sheath_blight": 1
+        },
+        "support_by_condition": {
+          "rice__brown_spot": 15,
+          "rice_leaf_blast_family": 15,
+          "rice__sheath_blight": 15
+        },
+        "predicted_label_counts": {
+          "sugarcane__red_rot": 14,
+          "sugarcane__rust": 2,
+          "wheat__septoria_blotch": 1,
+          "wheat__brown_rust": 1,
+          "tomato__bacterial_spot": 1,
+          "wheat__yellow_rust": 5,
+          "cassava__brown_streak_disease": 1,
+          "rice_leaf_blast_family": 3,
+          "sugarcane__healthy": 2,
+          "cassava__bacterial_blight": 1,
+          "wheat__bacterial_leaf_streak_black_chaff": 4,
+          "garlic__leaf_blight": 1,
+          "corn__healthy": 2,
+          "rice__sheath_blight": 1,
+          "soybean__diabrotica_speciosa": 2,
+          "wheat__powdery_mildew": 3,
+          "corn__northern_leaf_blight": 1
+        },
+        "wrong_crop": 41
+      },
+      "given_rice": {
+        "support": 45,
+        "correct": 17,
+        "macro_f1": 0.35978835978835977,
+        "correct_by_condition": {
+          "rice__brown_spot": 2,
+          "rice_leaf_blast_family": 6,
+          "rice__sheath_blight": 9
+        },
+        "support_by_condition": {
+          "rice__brown_spot": 15,
+          "rice_leaf_blast_family": 15,
+          "rice__sheath_blight": 15
+        },
+        "predicted_label_counts": {
+          "rice__sheath_blight": 20,
+          "rice_leaf_blast_family": 20,
+          "rice__brown_spot": 3,
+          "rice__neck_blast": 2
+        },
+        "wrong_crop": 0
+      }
+    },
+    "lesion_blend": {
+      "automatic": {
+        "support": 45,
+        "correct": 2,
+        "macro_f1": 0.08088235294117647,
+        "correct_by_condition": {
+          "rice__brown_spot": 0,
+          "rice_leaf_blast_family": 1,
+          "rice__sheath_blight": 1
+        },
+        "support_by_condition": {
+          "rice__brown_spot": 15,
+          "rice_leaf_blast_family": 15,
+          "rice__sheath_blight": 15
+        },
+        "predicted_label_counts": {
+          "sugarcane__red_rot": 16,
+          "wheat__septoria_blotch": 1,
+          "wheat__brown_rust": 1,
+          "tomato__bacterial_spot": 1,
+          "wheat__bacterial_leaf_streak_black_chaff": 7,
+          "cassava__brown_streak_disease": 1,
+          "rice_leaf_blast_family": 2,
+          "garlic__leaf_blight": 2,
+          "corn__healthy": 3,
+          "wheat__yellow_rust": 1,
+          "rice__brown_spot": 1,
+          "sugarcane__rust": 1,
+          "rice__sheath_blight": 1,
+          "soybean__diabrotica_speciosa": 2,
+          "sugarcane__healthy": 1,
+          "wheat__powdery_mildew": 3,
+          "corn__northern_leaf_blight": 1
+        },
+        "wrong_crop": 41
+      },
+      "given_rice": {
+        "support": 45,
+        "correct": 17,
+        "macro_f1": 0.37473094500958276,
+        "correct_by_condition": {
+          "rice__brown_spot": 3,
+          "rice_leaf_blast_family": 5,
+          "rice__sheath_blight": 9
+        },
+        "support_by_condition": {
+          "rice__brown_spot": 15,
+          "rice_leaf_blast_family": 15,
+          "rice__sheath_blight": 15
+        },
+        "predicted_label_counts": {
+          "rice_leaf_blast_family": 19,
+          "rice__brown_spot": 4,
+          "rice__sheath_blight": 20,
+          "rice__neck_blast": 2
+        },
+        "wrong_crop": 0
+      }
+    }
+  },
+  "advance": false,
+  "course_test_opened": false,
+  "deployment_changed": false,
+  "verified_utc": "2026-11-26T23:40:52.647893+00:00",
+  "independent_verification": {
+    "exact_prediction_ids": 45,
+    "all_metrics_recomputed": true,
+    "original_labels_replayed": true
+  }
+}

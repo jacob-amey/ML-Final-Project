@@ -789,3 +789,13 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   [Center probe](field_optimization/rice_feature_centers_result.json) ·
   [External source screen](field_optimization/iot_rice_source_screen.json) ·
   [Master capture audit](field_optimization/master_rice_capture_audit.json)
+
+### Annotated symptom framing
+
+- Matched all 45 original photos to the publisher's lesion annotations and
+  corrected 22 rotated overlays. Kept the field folders as the label
+  authority because the numeric README IDs disagree with the ZIP members.
+- Original and annotated-region blends each scored 2/45 in automatic mode.
+  The same-sized center blend scored 3/45. The annotated crop missed its
+  preregistered gain. Kept the production inference policy.
+  [Alignment and comparison](field_optimization/rice_field_training_study.md#annotated-region-framing-diagnostic)

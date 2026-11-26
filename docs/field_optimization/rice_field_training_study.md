@@ -230,3 +230,23 @@ same dimensions for each photo. Each prediction can choose any of 177
 labels. Map the two leaf-blast labels to the field diagnostic family after
 ranking. A successful result still requires a user-framing study on a new
 source. It cannot directly become an automatic upload policy.
+
+The original view and annotated-region blend each scored 2/45 (macro-F1
+0.080882). The center-crop blend scored 3/45 (0.115741). Supplying rice
+offline yielded 15, 17 and 17 correct respectively. The targeted crop
+improved conditional brown-spot count from 1/15 to 3/15, with zero automatic
+brown-spot predictions correct under every policy. The 45-image automatic
+result missed the registered +0.08 F1 requirement. Leave framing and the
+crop picker as deployed. The small single-source, disease-only comparison
+cannot establish whether other framing or a separate photo would help.
+
+There were 22 rotated publisher overlays. The alignment receipt records
+matching transforms for all 45 images. All original predictions replayed
+before scoring any crop. [Verified result](rice_region_result.json) ·
+[Source alignment](rice_region_alignment.json).
+
+```sh
+.venv/bin/python scripts/acquire_rice_region_labels.py --output runs/field_v13/rice-regions/labels-grounded
+.venv/bin/python -m leafcheck.rice_region_study review --annotations runs/field_v13/rice-regions/labels-grounded --output runs/field_v13/rice-regions/alignment-grounded.jpg
+.venv/bin/python -m leafcheck.rice_region_study evaluate --annotations runs/field_v13/rice-regions/labels-grounded --alignment docs/field_optimization/rice_region_alignment.json --output runs/field_v13/rice-regions/reproduction
+```

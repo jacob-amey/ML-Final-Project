@@ -1,0 +1,374 @@
+{
+  "labels_sha256": "4383ad055139b65d4cbd8c68c00829ad7f844d13197216257d91522f805da502",
+  "review_image_sha256": "02f823728eb58e7ffd7bc50e537c0fe3cc80f84b3c804242a7ed4421bbc478ee",
+  "records": [
+    {
+      "photo_sha256": "d064f02cc9534faa3f3eb126e797958f9b0e4d1089e3d02bf4b68502d22ff5d4",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 0.6941912770271301,
+      "runner_up_gap": 46.34978836774826,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "a81a5e3249e4e4d7f30fd49a77dbef5e1fdad8c07466feff766133556c862e5b",
+      "condition": "Brown spot",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.7820457220077515,
+      "runner_up_gap": 35.28667604923248,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "b8bcdc026a3961a7f73e1ee4bdff5198e1eb0d1c7b1ca95d27b8a2ea0ab73b4d",
+      "condition": "Brown spot",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.6787471175193787,
+      "runner_up_gap": 27.941333830356598,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "392c31e099ed57b0170e24d62c2033d1044068387d1b50084883b7e7733adca4",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 1.1541521549224854,
+      "runner_up_gap": 30.683774709701538,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "d3da4765af65cfd0c60965eb1fe3de2cf0d19b796ceb9507193eb9302a16e41f",
+      "condition": "Brown spot",
+      "orientation": "rotate270",
+      "mean_pixel_error": 1.018916368484497,
+      "runner_up_gap": 25.58391261100769,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "2fd42eca352f6c363422e684286f403617b661c78dad38099205074a41c4a113",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 0.9722583889961243,
+      "runner_up_gap": 46.72410315275192,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "38828f324c1b90118411594afbbaa0ffdf46ab2991347848aae03fb9a7354775",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 1.0204716920852661,
+      "runner_up_gap": 56.0173624753952,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "0e486a4ce133730ac2047d9c83803a3abe069fc146fa37198b57a3dac60e57e6",
+      "condition": "Brown spot",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.7126736044883728,
+      "runner_up_gap": 33.432582437992096,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "26bae884a057e5f6b3e4523f0ad7310b247ea6d7eef36a303d11de137e4a2ff1",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 1.2615740299224854,
+      "runner_up_gap": 42.62398886680603,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "6f88a9ef280a27e235310ab1cd9b9bb21c1a3c59df77a46fa59bfe2cf66b4728",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 0.9636863470077515,
+      "runner_up_gap": 45.09309923648834,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "ea46226689734aee828fce0af5e0799ad6fadafe772f06531483e61669a2f8a1",
+      "condition": "Brown spot",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.3083044290542603,
+      "runner_up_gap": 31.880278944969177,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "f0aa61d9b2aa2b391eacd0d1419afd5a5abdf157e4c1266d4265381c4cc2ad9b",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 0.6124855279922485,
+      "runner_up_gap": 38.65075147151947,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "f6661977814d6726ff471efcc3f41b47ed5fa71d3f442456a840b6704c7cd49f",
+      "condition": "Brown spot",
+      "orientation": "identity",
+      "mean_pixel_error": 0.9728009104728699,
+      "runner_up_gap": 47.91088134050369,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "2ba73792ccb176a7a88407beded264aaa1e65f23270395d97048dacdd0f745ad",
+      "condition": "Brown spot",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.0063657760620117,
+      "runner_up_gap": 23.333115577697754,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "1206352b3e3af7f3e8d6d33da1a03b6afa8c44573f4701a487021a437a3d8b13",
+      "condition": "Brown spot",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.6714409589767456,
+      "runner_up_gap": 30.53313171863556,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "eb4e9842721a570a824cfeacb596475f3cb02e6066d89fdb41b3ee621510cfaa",
+      "condition": "Blast",
+      "orientation": "identity",
+      "mean_pixel_error": 0.7340494990348816,
+      "runner_up_gap": 46.329499542713165,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "73a34aed3b4df4412b4352a52898b20155f471501a6565cc836bff9d2ff02434",
+      "condition": "Blast",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.0822120904922485,
+      "runner_up_gap": 44.54911649227142,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "feee9ed407b32c8a6f6a5db706393ea05507d573609c501f46658b591547b57b",
+      "condition": "Blast",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.8958333134651184,
+      "runner_up_gap": 47.25781124830246,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "897652be45a9348f7a2b20a9cf4cbf3b5198b89f1ce8325f3de37bfb3163642d",
+      "condition": "Blast",
+      "orientation": "identity",
+      "mean_pixel_error": 1.292607069015503,
+      "runner_up_gap": 31.48618245124817,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "c6ceb9337a9dd790a1817fe1c3bdbf9c1f2d09e86964374aa4125e7e4d74b446",
+      "condition": "Blast",
+      "orientation": "identity",
+      "mean_pixel_error": 1.19140625,
+      "runner_up_gap": 47.10127258300781,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "a2b1eb46b283e3fc058fd783d8abe458dbdb4bfab937535cade83ffae4fc7484",
+      "condition": "Blast",
+      "orientation": "identity",
+      "mean_pixel_error": 0.7030165195465088,
+      "runner_up_gap": 40.23849654197693,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "8547f831b6e3e5e7963937575f2b64d23e26c5d9e7327fac031cc433125d2117",
+      "condition": "Blast",
+      "orientation": "rotate270",
+      "mean_pixel_error": 0.779296875,
+      "runner_up_gap": 44.60112762451172,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "1b84298684384ed39a816094d4b9ff935bbcbd6e8ec5effe45d3434a1795e635",
+      "condition": "Blast",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.7134693264961243,
+      "runner_up_gap": 46.45507925748825,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "5e0503e232bd247bd6697171257b508ea69dfeed2923f637d5286e21beb81e0d",
+      "condition": "Blast",
+      "orientation": "identity",
+      "mean_pixel_error": 0.6812065839767456,
+      "runner_up_gap": 42.69878304004669,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "52884e8493c6b24a3b81c088b3299e32048e4e7fc66c589a79f7d4e4bdecfd24",
+      "condition": "Blast",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.1903212070465088,
+      "runner_up_gap": 29.51074194908142,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "176b2ee7b7b42618f1e4f66c29d2790831fbefe721f90d09552b463439bf15b5",
+      "condition": "Blast",
+      "orientation": "identity",
+      "mean_pixel_error": 0.5842013955116272,
+      "runner_up_gap": 54.2073215842247,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "36b47c8423c522b9325f2b89f09534f4ca536dc2f151004e0e7a2a44161d27c4",
+      "condition": "Blast",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.9569227695465088,
+      "runner_up_gap": 34.11906981468201,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "70ea656f635e7ea052a8b27fb105860bca3345c816f4e1158a9e5924579dd5cd",
+      "condition": "Blast",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.8963397145271301,
+      "runner_up_gap": 41.25904053449631,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "cc5072c90cfe33f514252bdb0755b3108016b87b38361eefd3adbe5110b918d7",
+      "condition": "Blast",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.6754918694496155,
+      "runner_up_gap": 28.393880307674408,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "eb0c0322e2c0bc4049938be6a4348d87b9a1e706daaad0b089672669342e9723",
+      "condition": "Blast",
+      "orientation": "identity",
+      "mean_pixel_error": 0.7664207220077515,
+      "runner_up_gap": 48.98249590396881,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "eaa6388699cc4f5aa526b690224471e032c73718639502b1adc435f722a350bb",
+      "condition": "Sheath blight",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.3276909589767456,
+      "runner_up_gap": 40.16334068775177,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "4eadde702f519683a895e7d733f062e6d83ca7943454848eb9e2df156b2039e5",
+      "condition": "Sheath blight",
+      "orientation": "rotate90",
+      "mean_pixel_error": 0.9351490139961243,
+      "runner_up_gap": 36.18583792448044,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "5836c513cc8ae6e8d8538de5e542647e0cde1c80a0db9c8f498e3454d6b42dc0",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 1.4600332975387573,
+      "runner_up_gap": 49.097511410713196,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "15ba4783f8c747230a38a15a1152e97f88bf83a7a5da9a7c97ff83490a4bb25b",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 0.9783709645271301,
+      "runner_up_gap": 50.210937201976776,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "bed6aeed8489b80e8b0f57131de035f7f900b87ecc17f1190254eeb68d3e6d72",
+      "condition": "Sheath blight",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.4438657760620117,
+      "runner_up_gap": 40.8539514541626,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "2cb6e301d714cfc6d9996a6535894ef373c6caa86f92b72f246fa0de903e6f9c",
+      "condition": "Sheath blight",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.0362051725387573,
+      "runner_up_gap": 40.46339809894562,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "97488846bb4eca5f5fc76d8a4174f3ccde4aa4622c568f0b5c4693703c3d6262",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 0.6596137285232544,
+      "runner_up_gap": 36.839627146720886,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "e451a7813b7ae18634e2255f7a2daa4104ae58612572e97c95bd0bde2e0af898",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 1.3185040950775146,
+      "runner_up_gap": 45.28642296791077,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "ae211758b854ceab782ee24f395823e3456754e04ac57cc554173c780cc64e2b",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 1.5365668535232544,
+      "runner_up_gap": 49.381367564201355,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "301faa9c3101c37aa5b9d61c9f3f9f64062b7be856dded8feee3d22aa1aa676a",
+      "condition": "Sheath blight",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.9558377265930176,
+      "runner_up_gap": 42.724971294403076,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "91f282c0872926244964a227eb165b8d94170c1d05db862de4486ba7b666e163",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 1.1310040950775146,
+      "runner_up_gap": 40.302555322647095,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "2d2ba2e2b0c9106636e42da6a256138a16505eb05d0d8d2638f66729d499a6db",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 1.0245587825775146,
+      "runner_up_gap": 45.15212655067444,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "e1a2c7d7910b68fad0d84e3e8a4924dc49b467f3a15fa7276bdc2920f4fcea33",
+      "condition": "Sheath blight",
+      "orientation": "identity",
+      "mean_pixel_error": 1.4851346015930176,
+      "runner_up_gap": 34.10792875289917,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "08717d350ba2a8964464acbd26ed6e4fe96d9a7b9f00a3eb97a51170762e4bd3",
+      "condition": "Sheath blight",
+      "orientation": "rotate270",
+      "mean_pixel_error": 1.1870659589767456,
+      "runner_up_gap": 35.67650520801544,
+      "eligible": true
+    },
+    {
+      "photo_sha256": "541686a7a7bd46d1caf3993ab3ec8d24cd5aac38b96a4ff7d5a96ddb2334b69f",
+      "condition": "Sheath blight",
+      "orientation": "rotate90",
+      "mean_pixel_error": 1.9260344505310059,
+      "runner_up_gap": 26.15140390396118,
+      "eligible": true
+    }
+  ],
+  "normalized_alignment_verified": true,
+  "visual_review": "One source-image, aligned-overlay and output crop per represented condition-orientation combination. All nine examples aligned visibly. Quantitative checks passed on all 45 originals.",
+  "reviewed_utc": "2026-11-26T23:39:33.325627+00:00",
+  "orientations": {
+    "identity": 23,
+    "rotate90": 19,
+    "rotate270": 3
+  }
+}

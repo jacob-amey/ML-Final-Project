@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-26T23:34:37.849692+00:00",
+  "updated_utc": "2026-11-26T23:40:53.465285+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -17,7 +17,8 @@
     "runs/field_v12/spatial-pool",
     "runs/field_v12/bean-study",
     "runs/field_v13/rice-study",
-    "runs/field_v13/rice-centers"
+    "runs/field_v13/rice-centers",
+    "runs/field_v13/rice-regions/evaluation"
   ],
   "active_training": false,
   "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev12.docx",
@@ -34,8 +35,8 @@
     "Hossain",
     "CoffeeLeaf-CO v2"
   ],
-  "best_next_question": "Can a verified separate capture source supply exact healthy rice and brown-spot conditions without the observed overlap or capture confounds?",
-  "next_action": "Check independent, licensed acquisition and keep any eligible source separate from development until its role is registered.",
+  "best_next_question": "Can a source with verified capture or specimen groups distinguish cross-crop errors from changes due to acquisition style?",
+  "next_action": "Screen group-identified wheat cohorts, a common wrong-crop prediction for rice. Preserve independent rice validation and avoid another unreplicated rice change until new source evidence is available.",
   "latest_demo": "artifacts/LeafCheck-condition-coverage-demo.zip",
   "demo_sha256": "4af7aa952534a92beaa8c0964ba7515b1985398d1e23ed4e50176549dad5e462",
   "latest_potato_result": {
@@ -185,5 +186,13 @@
     "catalog": "https://aikosh.indiaai.gov.in/home/datasets/details/crop_disease_and_insect_pest_image_dataset_for_rice_and_maize.html",
     "download_requires_login": true,
     "downloaded": false
+  },
+  "latest_region_result": {
+    "evidence": "docs/field_optimization/rice_region_result.json",
+    "support": 45,
+    "automatic_correct_original": 2,
+    "automatic_correct_center": 3,
+    "automatic_correct_annotated": 2,
+    "eligible": false
   }
 }
