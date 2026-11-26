@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-26T23:40:53.465285+00:00",
+  "updated_utc": "2026-11-26T23:48:01.383139+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -36,7 +36,7 @@
     "CoffeeLeaf-CO v2"
   ],
   "best_next_question": "Can a source with verified capture or specimen groups distinguish cross-crop errors from changes due to acquisition style?",
-  "next_action": "Screen group-identified wheat cohorts, a common wrong-crop prediction for rice. Preserve independent rice validation and avoid another unreplicated rice change until new source evidence is available.",
+  "next_action": "Inspect the independent NUST wheat source for original camera files, mask semantics and repeated captures before assigning a diagnostic role.",
   "latest_demo": "artifacts/LeafCheck-condition-coverage-demo.zip",
   "demo_sha256": "4af7aa952534a92beaa8c0964ba7515b1985398d1e23ed4e50176549dad5e462",
   "latest_potato_result": {
@@ -194,5 +194,11 @@
     "automatic_correct_center": 3,
     "automatic_correct_annotated": 2,
     "eligible": false
+  },
+  "latest_holeta_wheat_intake": {
+    "evidence": "docs/field_optimization/holeta_wheat_overlap.json",
+    "archive_files": 407,
+    "all_raw_match_master": true,
+    "admitted": 0
   }
 }

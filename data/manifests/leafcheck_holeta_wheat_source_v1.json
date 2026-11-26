@@ -1,0 +1,12 @@
+{
+  "publisher": "https://doi.org/10.17632/wgd66f8n6h.1",
+  "author": "Hawi Getachew",
+  "license": "CC BY 4.0",
+  "archive_url": "https://data.mendeley.com/public-files/datasets/wgd66f8n6h/files/4ec9266d-d7c1-4fd5-85c9-e5624c09a847/file_downloaded",
+  "archive_path": "data/raw/leafcheck_field_v14/wheat/wheat_leaf.rar",
+  "archive_size": 1511923897,
+  "archive_sha256": "23653dd88f9f900315a9a0c88a163c891b3bdd00cc89b36d98cc5b3fcc1d7e94",
+  "published_counts": {"healthy": 102, "septoria": 97, "strip rust": 208},
+  "label_interpretation": {"healthy": "wheat__healthy", "strip rust": "wheat__yellow_rust", "septoria": "Unresolved across the two inherited Septoria outputs; diagnostic family only pending provenance."},
+  "role": "unassigned; verify image overlap, capture metadata and field framing before any evaluation"
+}

@@ -1,0 +1,73 @@
+{
+  "source_pin_sha256": "5cc074d88b81719c2529b34cc0b0cbc32a78f340c5a83a821e92c999c94a4c00",
+  "base_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "counts": {
+    "healthy": 102,
+    "septoria": 97,
+    "strip rust": 208
+  },
+  "days": {
+    "healthy": {
+      "2021:03:31": 102
+    },
+    "septoria": {
+      "2021:03:31": 97
+    },
+    "strip rust": {
+      "2021:03:31": 208
+    }
+  },
+  "cameras": {
+    "healthy": {
+      "Canon EOS Rebel T6i": 102
+    },
+    "septoria": {
+      "Canon EOS Rebel T6i": 97
+    },
+    "strip rust": {
+      "Canon EOS Rebel T6i": 208
+    }
+  },
+  "known_raw_matches_by_label": {
+    "healthy": 102,
+    "septoria": 97,
+    "strip rust": 208
+  },
+  "source_role_assigned": false,
+  "inference_run": false,
+  "verified_utc": "2026-11-26T23:47:13.785103+00:00",
+  "file_receipt_path": "runs/field_v14/wheat-source/full-raw-screen.json",
+  "file_receipt_sha256": "8ba5a1d6d2317a0d7a3e71791b8feae93043267c69bfed03c2394d0ca6a971c0",
+  "unique_byte_hashes": 406,
+  "frozen_split_membership_unique_bytes": {
+    "healthy": {
+      "val": 25,
+      "train": 68,
+      "test": 8
+    },
+    "septoria": {
+      "val": 19,
+      "train": 68,
+      "test": 10
+    },
+    "strip rust": {
+      "train": 155,
+      "val": 29,
+      "test": 23,
+      "not_included": 1
+    }
+  },
+  "frozen_labels_matched": {
+    "healthy": {
+      "wheat__healthy": 101
+    },
+    "septoria": {
+      "wheat__septoria": 97
+    },
+    "strip rust": {
+      "wheat__yellow_rust": 207
+    }
+  },
+  "all_407_in_master": true,
+  "decision": "Exclude from every new training or independent evaluation role. The archive matches existing master bytes. EXIF dates represent one camera day, with biological identity unverified."
+}
