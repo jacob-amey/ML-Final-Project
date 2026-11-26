@@ -58,3 +58,49 @@ Malformed JPEG bytes returned HTTP 400. These selected examples demonstrate
 where the model fails; the full cohort is needed to estimate error rates.
 
 [Packaged upload trace](rice_field_packaged_upload.json).
+
+## Completed matched comparison
+
+Each arm completed twelve epochs and 5,568 optimizer updates. The comparison
+verified the registered membership, checkpoint identity and reload behavior.
+An independent pass reconciled all 257 unique prediction IDs for each
+checkpoint and recomputed precision, recall, F1 and crop errors from the saved
+predictions. The field columns use the same originals for every checkpoint.
+Master validation numbers for the two pilots use D4 probability averaging.
+
+| Model | Master validation macro-F1 | Master validation correct | BanglaRiceLeaf correct / wrong crop | Hasan correct / wrong crop | Mean field macro-F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen deployment, 224 px | 0.649221 | 15,111/16,836 | 33/119 · 48 | 3/138 · 105 | 0.185911 |
+| Same-label repeat control, 160 px | 0.479923 | 13,489/16,836 | 39/119 · 51 | 8/138 · 95 | 0.224537 |
+| New original field photos, 160 px | 0.485668 | 13,634/16,836 | 7/119 · 104 | 1/138 · 121 | 0.054784 |
+
+The addition improved master validation macro-F1 by 0.005745 and accuracy
+by 0.8612 percentage points. Field macro-F1 fell by 0.277778 on BanglaRiceLeaf
+and 0.061728 on Hasan, so all three field guards failed. Correct predictions
+fell from 47 to 8 of 257 and wrong crops rose from 146 to 225. All correct
+field predictions in either pilot were sheath blight. Both scored zero of 88
+healthy and zero of 52 brown-spot images. Master and field results support
+different judgments of the candidate. This study tests one source addition at
+one training budget and seed. The frozen 224-pixel checkpoint also has a
+different training budget, so the two short pilots do not isolate a training
+data effect against it. Retain deployment and skip the duplicate seed.
+
+[Verified comparison and checkpoint hashes](rice_field_study_result.json).
+The corresponding prediction files are in `runs/field_v13/rice-study/comparison/`.
+
+## Registered follow-up on condition ranking
+
+The candidate added 79 wrong-crop errors across the two development cohorts.
+Test how much of that can be recovered by supplying the true crop offline.
+Keep all seven rice conditions eligible. Use the same checkpoints, 257 photos
+and D4 scoring. Reconcile the automatic labels against the saved comparison,
+then report source macro-F1, per-class correct counts and the fraction of wrong
+crops recovered. A mean F1 increase of at least 0.05 will indicate that crop
+routing explains part of the lost accuracy. The remaining condition errors
+will govern whether crop context could be enough for another study. This
+uses true reference crops and cannot promote an application policy. Keep the
+course test set and field holdouts outside the analysis.
+
+```sh
+.venv/bin/python -m leafcheck.evaluate_rice_field_study --run runs/field_v13/rice-study --output runs/field_v13/rice-study/given-rice --given-rice
+```

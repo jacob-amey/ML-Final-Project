@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+import csv
 import math
 from pathlib import Path
 
@@ -56,14 +57,19 @@ def receipt(run, arm, config, dataset, count, plan):
     return state
 
 
-def field_score(predictor, rows):
+def field_score(predictor, rows, eligible_classes=None):
     by_source = defaultdict(list)
     for row in rows:
         output = predictor.predict(ROOT / row["path"])
         predicted = output["label"]
+        details = {}
+        if eligible_classes is not None:
+            details["automatic_label"] = predicted
+            predicted = max(eligible_classes, key=output["class_scores"].__getitem__)
         by_source[row["source"]].append(dict(
-            row, predicted=predicted, score=output["score"], correct=predicted == row["class_name"],
-            wrong_crop=not predicted.startswith("rice__")))
+            row, predicted=predicted, score=output["class_scores"][predicted],
+            correct=predicted == row["class_name"], wrong_crop=not predicted.startswith("rice__"),
+            **details))
     result = {}
     for source, members in by_source.items():
         positions = {cls: i for i, cls in enumerate(predictor.classes)}
@@ -153,9 +159,62 @@ def compare(run, output):
     print("deltas", gains, "advance", advance, flush=True)
 
 
+def given_rice(run, output):
+    """Measure condition ranking with the reference crop supplied offline."""
+    torch.set_num_threads(4)
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / "given-rice.json"
+    if target.exists():
+        raise FileExistsError(target)
+    comparison = run / "comparison/result.json"
+    original = read(comparison)
+    if original["plan_sha256"] != sha256(PLAN):
+        raise ValueError("The original comparison uses a different plan")
+    _, rows = verify_inputs(read(PLAN), release())
+    paths = {"deployed": ARTIFACT, **{name: run / name / "best_model.pt" for name in ARMS}}
+    results = {}
+    for name, path in paths.items():
+        prior = original["results"][name]
+        predictor = Predictor(path)
+        if sha256(predictor.path) != prior["checkpoint_sha256"]:
+            raise ValueError(f"Changed checkpoint for {name}")
+        predictor.scoring_model = PredictionScores(predictor.model, POLICY).eval()
+        rice_classes = [label for label in predictor.classes if label.startswith("rice__")]
+        fields, predicted = field_score(predictor, rows, rice_classes)
+        automatic_path = comparison.parent / f"{name}-field-predictions.csv"
+        if sha256(automatic_path) != prior["prediction_file_sha256"]:
+            raise ValueError(f"Changed automatic prediction file for {name}")
+        with automatic_path.open(newline="") as stream:
+            original_labels = {row["sha256"]: row["predicted"] for row in csv.DictReader(stream)}
+        if {row["sha256"]: row["automatic_label"] for row in predicted} != original_labels:
+            raise ValueError(f"Automatic labels changed on CPU for {name}")
+        predictions_path = output / f"{name}-given-rice.csv"
+        write_csv(predictions_path, predicted)
+        for source, scored in fields.items():
+            automatic = [row for row in predicted if row["source"] == source]
+            replayed = sum(row["automatic_label"] == row["class_name"] for row in automatic)
+            wrong_crop = sum(not row["automatic_label"].startswith("rice__") for row in automatic)
+            if (replayed, wrong_crop) != (prior["fields"][source]["correct"], prior["fields"][source]["wrong_crop"]):
+                raise ValueError(f"Automatic metrics changed on CPU for {name}/{source}")
+            scored["recovered_wrong_crop"] = sum(
+                row["correct"] and not row["automatic_label"].startswith("rice__") for row in automatic)
+        results[name] = {
+            "checkpoint_sha256": prior["checkpoint_sha256"], "eligible_classes": rice_classes, "fields": fields,
+            "mean_macro_f1": sum(stats["macro_f1"] for stats in fields.values()) / len(fields),
+            "predictions_sha256": sha256(predictions_path),
+        }
+        print(name, {source: (stats["correct"], stats["support"])
+                     for source, stats in fields.items()}, flush=True)
+    atomic_json(target, {"recorded_utc": utc_now(), "comparison_sha256": sha256(comparison),
+                         "validation": original["validation"], "results": results,
+                         "device": "cpu", "deployment_changed": False, "course_test_opened": False})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--given-rice", action="store_true", help="Run the offline supplied-crop diagnostic")
     args = parser.parse_args()
-    compare(args.run, args.output)
+    command = given_rice if args.given_rice else compare
+    command(args.run, args.output)
