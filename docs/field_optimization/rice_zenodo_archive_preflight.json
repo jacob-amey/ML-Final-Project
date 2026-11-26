@@ -1,0 +1,537 @@
+{
+  "recorded_utc": "2026-11-26T23:21:47.068474+00:00",
+  "record": "https://doi.org/10.5281/zenodo.15465369",
+  "license": "CC BY 4.0",
+  "archive_bytes": 1215635468,
+  "archive_md5_published": "6144b02e02d32351c0eff2766140d67a",
+  "directory_sha256": "8810dc877793f00f518eae26df57afa8f6fba2a21cef025e91477eed5c449585",
+  "groups": {
+    "DATASET/MODEL 1/RICE PLANT": {
+      "photo_entries": 200,
+      "first_names": [
+        "DATASET/MODEL 1/RICE PLANT/Copy of IMG_9378.jpg",
+        "DATASET/MODEL 1/RICE PLANT/Copy of IMG_4083.JPG",
+        "DATASET/MODEL 1/RICE PLANT/Copy of IMG_9377.jpg",
+        "DATASET/MODEL 1/RICE PLANT/Copy of IMG_4094.JPG",
+        "DATASET/MODEL 1/RICE PLANT/Copy of IMG_9358.jpg"
+      ]
+    },
+    "DATASET/MODEL 2/RICE BLAST": {
+      "photo_entries": 205,
+      "first_names": [
+        "DATASET/MODEL 2/RICE BLAST/IMG_9385.jpg",
+        "DATASET/MODEL 2/RICE BLAST/IMG_9365.jpg",
+        "DATASET/MODEL 2/RICE BLAST/IMG_9381.jpg",
+        "DATASET/MODEL 2/RICE BLAST/IMG_9362.jpg",
+        "DATASET/MODEL 2/RICE BLAST/IMG_9409.jpg"
+      ]
+    },
+    "DATASET/MODEL 2/HEALTHY": {
+      "photo_entries": 228,
+      "first_names": [
+        "DATASET/MODEL 2/HEALTHY/IMG_3921.JPG",
+        "DATASET/MODEL 2/HEALTHY/IMG_3934.JPG",
+        "DATASET/MODEL 2/HEALTHY/IMG_3918.JPG",
+        "DATASET/MODEL 2/HEALTHY/IMG_3902.JPG",
+        "DATASET/MODEL 2/HEALTHY/IMG_3926.JPG"
+      ]
+    },
+    "DATASET/MODEL 2/SHEATH BLIGHT": {
+      "photo_entries": 203,
+      "first_names": [
+        "DATASET/MODEL 2/SHEATH BLIGHT/IMG_8.jpg",
+        "DATASET/MODEL 2/SHEATH BLIGHT/IMG_2.jpg",
+        "DATASET/MODEL 2/SHEATH BLIGHT/IMG_23.jpg",
+        "DATASET/MODEL 2/SHEATH BLIGHT/IMG_1.jpg",
+        "DATASET/MODEL 2/SHEATH BLIGHT/IMG_20.jpg"
+      ]
+    },
+    "DATASET/MODEL 1/NON RICE PLANT": {
+      "photo_entries": 200,
+      "first_names": [
+        "DATASET/MODEL 1/NON RICE PLANT/IMG_4431.jpg",
+        "DATASET/MODEL 1/NON RICE PLANT/IMG_4420.jpg",
+        "DATASET/MODEL 1/NON RICE PLANT/IMG_4428.jpg",
+        "DATASET/MODEL 1/NON RICE PLANT/IMG_4078.jpg",
+        "DATASET/MODEL 1/NON RICE PLANT/IMG_4435.jpg"
+      ]
+    }
+  },
+  "non_photo_count": 0,
+  "non_photo_entries": [],
+  "sample": [
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_4669.JPG",
+      "label": "HEALTHY",
+      "sha256": "794f12b30f4d4936e249adf611a045403c5646af3f81d9b6757f510a0b6b2065",
+      "width": 901,
+      "height": 1202,
+      "exif_date": "2025:03:25 15:34:01",
+      "exif_camera": "iPhone 14 Pro",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_3825.JPG",
+      "label": "HEALTHY",
+      "sha256": "52550b022fecd20a808c78668a85eb1f1328a7653eb2a7ea0568bd30538da683",
+      "width": 1536,
+      "height": 2048,
+      "exif_date": "2025:03:25 10:18:39",
+      "exif_camera": "iPhone 16 Pro Max",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_4698.JPG",
+      "label": "HEALTHY",
+      "sha256": "e2c0da25914edf42e750ad7cedfe27824efbb4328ef65aa0cec96d5a9a5b7c3b",
+      "width": 769,
+      "height": 1025,
+      "exif_date": "2025:03:25 15:42:49",
+      "exif_camera": "iPhone 14 Pro",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_4672.JPG",
+      "label": "HEALTHY",
+      "sha256": "2693c0a8ed1a01aa96633fe36ea6876c91fc4387324eb3b367d5beec7cbe0b1c",
+      "width": 990,
+      "height": 1320,
+      "exif_date": "2025:03:25 15:34:26",
+      "exif_camera": "iPhone 14 Pro",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_4662.JPG",
+      "label": "HEALTHY",
+      "sha256": "772f11320039540693a4b6bb14069536aa5751a5045d7d3b77738bb88ddc2535",
+      "width": 1054,
+      "height": 1405,
+      "exif_date": "2025:03:25 15:31:50",
+      "exif_camera": "iPhone 14 Pro",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_3816.JPG",
+      "label": "HEALTHY",
+      "sha256": "35930f1cd90d0cd9d6dbfc36a3a4851be1f6668f4d02bc95a84e0a7f788d9883",
+      "width": 2048,
+      "height": 1536,
+      "exif_date": "2025:03:25 10:15:29",
+      "exif_camera": "iPhone 16 Pro Max",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_4635.JPG",
+      "label": "HEALTHY",
+      "sha256": "77f1ded5f5237d0edb963b7ad6bb9687da2476e4668181a9bf2537274eee4af7",
+      "width": 867,
+      "height": 1156,
+      "exif_date": "2025:03:25 15:21:11",
+      "exif_camera": "iPhone 14 Pro",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_4603.JPG",
+      "label": "HEALTHY",
+      "sha256": "63581a6a38f9115b7c4e53820015169430a4a45cc76a2c8abef473a9b993bb88",
+      "width": 690,
+      "height": 920,
+      "exif_date": "2025:03:25 15:07:14",
+      "exif_camera": "iPhone 14 Pro",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_3828.JPG",
+      "label": "HEALTHY",
+      "sha256": "90d1ca279fa4b8843cbb14ba474e4a10f2d7b1f1b1853b31ce2bc9fa81e681b9",
+      "width": 1536,
+      "height": 2048,
+      "exif_date": "2025:03:25 10:19:04",
+      "exif_camera": "iPhone 16 Pro Max",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_3891.JPG",
+      "label": "HEALTHY",
+      "sha256": "4b6ac29dd955a1664ff583aa5fdcdf504ecb186481630f65ff0d3569df6bca77",
+      "width": 1536,
+      "height": 2048,
+      "exif_date": "2025:03:25 10:37:16",
+      "exif_camera": "iPhone 16 Pro Max",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_4601.JPG",
+      "label": "HEALTHY",
+      "sha256": "326adb13710aa195211799c2c0145f2b5456f4c6f762594aa55a7cb5cbd1e3b9",
+      "width": 1024,
+      "height": 1366,
+      "exif_date": "2025:03:25 15:05:57",
+      "exif_camera": "iPhone 14 Pro",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/HEALTHY/IMG_3872.JPG",
+      "label": "HEALTHY",
+      "sha256": "7450106229edb98d0640216cdc092d177602a3f647910b7511d7b1613d5d7c09",
+      "width": 1536,
+      "height": 2048,
+      "exif_date": "2025:03:25 10:33:08",
+      "exif_camera": "iPhone 16 Pro Max",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "invalid_or_unsupported_image",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9479.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "a3447c3dc5725a95637a2bb79ba6f922670258846d8e702c9df71b6eeec6aaa5",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 16:24:00",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9324.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "82c54915c6c0d148991be31c7001848fc1f5ab74b023509b0e924ba4ea0729f1",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 10:44:33",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9470.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "9f347c78f801e45ee6d5b06463196b94ac6fd4e4ddb6c6167a2446ac5a2017df",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 16:18:40",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9441.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "dc64b633e2d8a1d0049f4d4af40598b900893702282ab12a66e43c317fee4521",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 16:00:11",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9297.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "aa8f6b9149f404fd2bad2572465cf092ccf2b816ad814714df4132dd7ef284eb",
+      "width": 2699,
+      "height": 3598,
+      "exif_date": "2025:03:25 10:25:41",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9307.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "3309c43c359f95476d3a299d78301398def852add1b6014e29e82dda1faf9450",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 10:33:47",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9274.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "0b26f7713265296da0492c5c4c1b471e614524356ab03c9c41e660598d2dcd0a",
+      "width": 2955,
+      "height": 3940,
+      "exif_date": "2025:03:25 09:54:00",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_92671.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "5307d066495e2d63f9bcb01e5989987ecdd43b568eb8313e083cda8b6c10fba7",
+      "width": 2182,
+      "height": 2909,
+      "exif_date": "2025:03:25 09:49:24",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9462.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "cbb37b9606664c94da71baa4256b408865fd4bae9dc6d60f67d306f813dc74d2",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 16:16:59",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9526.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "03ec38c5a92c3fbf94edefc9368daa4ad910d9ab66e4766df926a3fe8ed95f54",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 16:38:29",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9334.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "92dcc7c26399013f01209f1e8d960548270ac464e09bf09c4efccd66716890f3",
+      "width": 3024,
+      "height": 4032,
+      "exif_date": "2025:03:25 10:53:54",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    },
+    {
+      "member": "DATASET/MODEL 2/SHEATH BLIGHT/IMG_9518.jpg",
+      "label": "SHEATH BLIGHT",
+      "sha256": "03455e8da38ab8cf648e2ea3793aeef0b949bf46c49976d8d2ab4218b5b09319",
+      "width": 2672,
+      "height": 3563,
+      "exif_date": "2025:03:25 16:37:25",
+      "exif_camera": "iPhone 11",
+      "archive_date": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "screen": "no_match_in_protected_index",
+      "related": ""
+    }
+  ],
+  "assessment": {
+    "split_assigned": false,
+    "inference_run": false,
+    "admitted": 0,
+    "sample_same_day": true,
+    "visual_setup": "All sampled healthy and sheath-blight images used light mesh or panel backgrounds.",
+    "reason": "Controlled background, same-day capture and camera associated with label in the 24-photo sample. No specimen identities or source field documentation in the archive."
+  },
+  "screening": {
+    "protected_master_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+    "counts": {
+      "invalid_or_unsupported_image": 12,
+      "no_match_in_protected_index": 12
+    },
+    "contact_sheet_sha256": "6718925c0e9df70821046e11c0cd972788226e493005a63fc09669d8ba22bb99",
+    "scope": "Protected master and earlier indexed sources plus raw SHA against the two new rice cohorts. Perceptual check within 24 sampled images."
+  }
+}

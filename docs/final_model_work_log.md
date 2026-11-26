@@ -751,3 +751,23 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   [Rice study](field_optimization/rice_field_training_study.md) ·
   [View agreement](field_optimization/view_agreement_study.md) ·
   [Report verification](field_optimization/report_rice_diagnostic_verification.json)
+
+### Matched rice training and independent-source replay
+
+- Completed the recovered field arm and the equal-label repeat control at
+  5,568 updates each. Both selected checkpoints reloaded. The new photos
+  raised 177-label master validation macro-F1 by 0.005745, while mean field
+  macro-F1 fell from 0.224537 to 0.054784 across two separate sources.
+- Supplying rice offline recovered some sheath-blight predictions. All three
+  checkpoints still missed every healthy and brown-spot example in the two
+  cohorts. Retained the frozen deployment.
+- Replayed five original development photos on the packaged upload endpoint
+  with exact agreement across all 177 standalone scores. The fresh process
+  rejected malformed JPEG data with HTTP 400. Research tests passed all 12,
+  including the CPU and Apple GPU checkpoint-resume checks.
+- Verified a ten-page report revision including the matched comparison.
+  Screened another public rice archive and left the sample unassigned due
+  to the shared capture setup and condition-specific cameras.
+  [Comparison](field_optimization/rice_field_study_result.json) ·
+  [Upload replay](field_optimization/rice_field_packaged_upload.json) ·
+  [Report verification](field_optimization/report_rice_training_verification.json)

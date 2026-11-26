@@ -256,7 +256,7 @@ def tomato_transfer(doc, docs, freeze, include_crop_head=False):
 def build(artifact, output, include_field_followup=False, include_tomato_transfer=False,
           include_crop_head=False, include_field_v8=False, include_field_v9=False, include_field_v10=False,
           include_seasonal_corn=False, include_feature_style=False, include_bean_rust=False,
-          include_rice_diagnostic=False):
+          include_rice_diagnostic=False, include_rice_training=False):
     freeze = read(artifact / "freeze.json")
     manifest = read(artifact / "artifact.json")
     assert all(manifest[key] for key in ("final_evaluation_complete", "reference_evaluation_complete", "supplementary_evaluation_complete"))
@@ -438,12 +438,25 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
         rice = read(docs / "field_optimization/rice_field_diagnostic.json")
         total = rice["total"]
         healthy = rice["by_condition"]["Healthy"]
-        doc.add_paragraph(
-            f"On {total['support']} rice field photos [27], automatic predictions got {total['automatic_correct']} "
-            f"right and chose the wrong crop {total['automatic_wrong_crop']} times. Supplying rice offline gave "
-            f"{total['given_rice_correct']}/{total['support']}, with {healthy['given_rice_correct']}/{healthy['support']} "
-            "healthy photos correct. The field diagnostic scores the two leaf-blast outputs as a family."
-        )
+        if include_rice_training:
+            study = read(docs / "field_optimization/rice_field_study_result.json")
+            assert study["independent_verification"]["prediction_records_reconciled"]
+            control = study["results"]["matched_repeat"]["mean_field_macro_f1"]
+            field = study["results"]["new_field"]["mean_field_macro_f1"]
+            support = sum(source["support"] for source in study["results"]["new_field"]["fields"].values())
+            decision = "It earned a repeat seed." if study["advance"] else "It missed the field gates."
+            doc.add_paragraph(
+                f"Adding 375 rice photos [27] yielded {field:.3f} mean field macro-F1 versus {control:.3f} "
+                f"with same-label repeat draws. Validation used {support} photos from two other sources [28], [29]. "
+                f"Master validation macro-F1 changed by {study['deltas']['macro_f1']:+.4f}. {decision}"
+            )
+        else:
+            doc.add_paragraph(
+                f"On {total['support']} rice field photos [27], automatic predictions got {total['automatic_correct']} "
+                f"right and chose the wrong crop {total['automatic_wrong_crop']} times. Supplying rice offline gave "
+                f"{total['given_rice_correct']}/{total['support']}, with {healthy['given_rice_correct']}/{healthy['support']} "
+                "healthy photos correct. The field diagnostic scores the two leaf-blast outputs as a family."
+            )
     doc.add_heading("Project Management", level=2)
     if include_feature_style:
         doc.add_paragraph("The planning decks assign Jacob Amey data, training, evaluation and integration. They assign Demetre the frontend and uploads. Jacob defined the final scope and authorized delivery. The contribution record flags claims that need team confirmation. Codex assisted with data, experiments, integration, writing and verification.")
@@ -513,9 +526,13 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
     if include_tomato_transfer:
         doc.add_paragraph("[12] M. S. Khan, K. Nisa, I. Ahmad, M. Zubair, and K. Alshammari, “PlantCity: A comprehensive image based on multi crop leaves in Pakistan,” Data Brief, art. 112130, 2025. doi: 10.1016/j.dib.2025.112130.")
     if include_crop_head:
+        doc.add_paragraph("[13] P. M. Kwabena et al., “Dataset for Crop Pest and Disease Detection,” Mendeley Data, v1, 2023. doi: 10.17632/bwh3zbpkpv.1.")
+        citation = "[14] N. Tilahun, “Potato Leaf (Healthy and Late Blight),” Mendeley Data, v1, 2020. "
+        if include_rice_training:
+            add_link(doc.add_paragraph(citation), "Dataset DOI", "https://doi.org/10.17632/v4w72bsts5.1")
+        else:
+            doc.add_paragraph(citation + "doi: 10.17632/v4w72bsts5.1.")
         for ref in [
-            "[13] P. M. Kwabena et al., “Dataset for Crop Pest and Disease Detection,” Mendeley Data, v1, 2023. doi: 10.17632/bwh3zbpkpv.1.",
-            "[14] N. Tilahun, “Potato Leaf (Healthy and Late Blight),” Mendeley Data, v1, 2020. doi: 10.17632/v4w72bsts5.1.",
             "[15] M. Pellenz, G. B. Zimmermann, A. S. Britto Jr., and Y. M. G. Costa, “Tomato Leaf Image Dataset (TLID/PTLID),” Mendeley Data, v1, 2025. doi: 10.17632/kt64b2kh89.1.",
             "[16] S. Mutuvi et al., “Artemis and Image Safari: Crop imagery datasets spanning globally critical crop species,” agriRxiv, 2026. doi: 10.31220/agriRxiv.2026.00491.",
         ]:
@@ -540,7 +557,11 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
             else:
                 doc.add_paragraph("[21] H. Craze, “Diseases of maize in the field,” Univ. Pretoria, 2022. doi: 10.25403/UPresearchdata.20237613.v1.")
         if include_seasonal_corn:
-            doc.add_paragraph("[22] M. H. Ahmad, “Seasonal corn leaf disease dataset,” Mendeley Data, 2025. doi: 10.17632/vy629dngm8.1.")
+            citation = "[22] M. H. Ahmad, “Seasonal corn leaf disease dataset,” Mendeley Data, 2025. "
+            if include_rice_training:
+                add_link(doc.add_paragraph(citation), "Dataset DOI", "https://doi.org/10.17632/vy629dngm8.1")
+            else:
+                doc.add_paragraph(citation + "doi: 10.17632/vy629dngm8.1.")
         if include_feature_style:
             doc.add_paragraph("[23] K. Zhou et al., “Domain generalization with MixStyle,” ICLR, 2021. https://arxiv.org/abs/2104.02008")
             if include_bean_rust:
@@ -553,6 +574,11 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
             doc.add_paragraph("[26] N. Mduma et al., “A labeled dataset of healthy and diseased common beans from Tanzania,” Zenodo, 2025. doi: 10.5281/zenodo.15685315.")
         if include_rice_diagnostic:
             doc.add_paragraph("[27] M. M. H. Munna et al., “RiceLeafDiseaseBD,” Mendeley Data, v3. doi: 10.17632/86s4jzj2m4.3.")
+        if include_rice_training:
+            reference = doc.add_paragraph("[28] M. Hasan, “Rice Leaf Bacterial and Fungal Disease Dataset,” Mendeley Data, v1. ")
+            add_link(reference, "Dataset DOI", "https://doi.org/10.17632/hx6f852hw4.1")
+            reference = doc.add_paragraph("[29] A. B. S. Mahi et al., “BanglaRiceLeaf,” Harvard Dataverse, ver. 2.1. ")
+            add_link(reference, "Dataset DOI", "https://doi.org/10.7910/DVN/XAOBYW")
         for paragraph in doc.paragraphs[reference_start:]:
             paragraph.paragraph_format.space_after = Pt(0 if include_feature_style else 1 if include_field_v10 else 1.5 if include_field_v9 else 4)
             if include_field_v10:
@@ -575,8 +601,10 @@ if __name__ == "__main__":
     parser.add_argument("--include-feature-style", action="store_true")
     parser.add_argument("--include-bean-rust", action="store_true")
     parser.add_argument("--include-rice-diagnostic", action="store_true")
+    parser.add_argument("--include-rice-training", action="store_true")
     arguments = parser.parse_args()
-    bean_rust = arguments.include_bean_rust or arguments.include_rice_diagnostic
+    rice_diagnostic = arguments.include_rice_diagnostic or arguments.include_rice_training
+    bean_rust = arguments.include_bean_rust or rice_diagnostic
     feature_style = arguments.include_feature_style or bean_rust
     seasonal = arguments.include_seasonal_corn or feature_style
     field_v10 = arguments.include_field_v10 or seasonal
@@ -586,4 +614,4 @@ if __name__ == "__main__":
     tomato = arguments.include_tomato_transfer or crop_head
     build(arguments.artifact, arguments.output,
           arguments.include_field_followup or tomato, tomato, crop_head, field_v8, field_v9, field_v10,
-          seasonal, feature_style, bean_rust, arguments.include_rice_diagnostic)
+          seasonal, feature_style, bean_rust, rice_diagnostic, arguments.include_rice_training)

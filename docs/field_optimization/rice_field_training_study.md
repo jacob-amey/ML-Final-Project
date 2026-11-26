@@ -104,3 +104,28 @@ course test set and field holdouts outside the analysis.
 ```sh
 .venv/bin/python -m leafcheck.evaluate_rice_field_study --run runs/field_v13/rice-study --output runs/field_v13/rice-study/given-rice --given-rice
 ```
+
+The supplied-crop replay reproduced every saved automatic label on CPU.
+For the deployed model it recovered 50 of 153 wrong crops, taking exact
+predictions from 36 to 86 of 257. The repeat control recovered 59 of 146
+and rose from 47 to 106. The field-trained model recovered 57 of 225 and
+rose from 8 to 65. For that model, mean source macro-F1 increased from
+0.054784 to 0.278354 and remained below the conditional control at 0.351553.
+All three still scored zero of 88 healthy and zero of 52 brown-spot photos.
+This supports a distinct condition-ranking problem within rice. Report
+these as offline measurements with the reference crop supplied.
+
+[Supplied-crop metrics and prediction hashes](rice_field_given_crop.json).
+
+## Additional source screening
+
+The [Zenodo paddy collection](https://doi.org/10.5281/zenodo.15465369) lists
+228 healthy and 203 sheath-blight archive entries. A fixed 24-photo sample
+used the same camera date and a pale mesh backdrop throughout. All 12
+sampled sheath-blight photos used an iPhone 11, while the healthy sample
+used two different camera models. The 12 healthy files decode as MPO and
+did not enter the JPEG/PNG intake hash screen. The 12 sheath photos cleared
+the protected index at the recorded threshold. Neither sample establishes
+independence by specimen. Keep the source unassigned because the observed
+capture setup does not support field validation and the camera and label
+are confounded in the sample. [Archive checks](rice_zenodo_archive_preflight.json).

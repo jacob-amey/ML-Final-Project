@@ -1,0 +1,14 @@
+{
+  "report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev11.docx",
+  "sha256": "b1e96d53f8e0a60aed5f3fb6bacdb964c2379e45206b355d715b8560dbb5ba5e",
+  "rendered_pdf": "runs/field_v13/report-rice-training-final/LeafCheck_Report_Field_Study_Rev11.pdf",
+  "rendered_pdf_sha256": "bd73fc9e11e236c9bc5a2ae4c883a4dc422c689626053bf4b9ffb66b02ccd57a",
+  "pages": 10,
+  "body_font_pt": 11,
+  "body_line_spacing": 1.15,
+  "margin_inches": 1,
+  "page_numbers": "bottom right",
+  "page_evidence": "Pages 1\u20138 pixel-match Rev10; viewed pages 9 and 10 with complete appendix, results and linked references.",
+  "result_sha256": "06e5541ec41f98f142ae484c3983344be2e1752831a0e33a9f3e8bceb7081342",
+  "frozen_submission_replaced": false
+}

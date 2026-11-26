@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-26T23:19:13.434909+00:00",
+  "updated_utc": "2026-11-26T23:23:29.834681+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -19,8 +19,8 @@
     "runs/field_v13/rice-study"
   ],
   "active_training": false,
-  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev10.docx",
-  "report_sha256": "6cc7564c95382e4d2275b62890d2babe2e7581fc8b92d910587b72666cdc1d47",
+  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev11.docx",
+  "report_sha256": "b1e96d53f8e0a60aed5f3fb6bacdb964c2379e45206b355d715b8560dbb5ba5e",
   "protected_confirmations": [
     "course holdout",
     "PlantDoc",
@@ -33,8 +33,8 @@
     "Hossain",
     "CoffeeLeaf-CO v2"
   ],
-  "best_next_question": "How much of the new rice field error is a crop-ranking failure versus a condition-ranking failure?",
-  "next_action": "Replay the three matched checkpoints with the true rice crop supplied offline and reconcile all original automatic labels.",
+  "best_next_question": "Do frozen CNN features contain condition information recoverable by fitting class centers on training photos?",
+  "next_action": "Fit and evaluate the registered matched rice feature-center probe using frozen weights and development-only evaluation.",
   "latest_demo": "artifacts/LeafCheck-condition-coverage-demo.zip",
   "demo_sha256": "4af7aa952534a92beaa8c0964ba7515b1985398d1e23ed4e50176549dad5e462",
   "latest_potato_result": {
@@ -143,5 +143,24 @@
     "mean_field_macro_f1_delta": -0.16975308641975306,
     "master_macro_f1_delta": 0.005745251110437388,
     "eligible_for_repeat": false
+  },
+  "latest_rice_given_crop": {
+    "evidence": "docs/field_optimization/rice_field_given_crop.json",
+    "deployed_correct": 86,
+    "repeat_correct": 106,
+    "new_field_correct": 65,
+    "support": 257,
+    "healthy_correct": 0,
+    "brown_spot_correct": 0
+  },
+  "rice_zenodo_preflight": {
+    "evidence": "docs/field_optimization/rice_zenodo_archive_preflight.json",
+    "admitted": 0
+  },
+  "latest_pipeline_tests": {
+    "count": 12,
+    "log": "runs/field_v13/rice-study/pipeline-tests.log",
+    "sha256": "d83bda371fe19937c8cc1f671d6691f2bf27ab507fd6782fcd7dd672621644f5",
+    "passed": true
   }
 }
