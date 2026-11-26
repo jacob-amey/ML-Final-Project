@@ -1,0 +1,18 @@
+{
+  "publisher": "https://doi.org/10.5281/zenodo.21672928",
+  "paper": "https://doi.org/10.3390/s23156942",
+  "license": "CC BY 4.0",
+  "archive_url": "https://zenodo.org/records/21672928/files/NWRD.zip?download=1",
+  "archive_path": "data/raw/leafcheck_field_v14/wheat/nwrd-v1.zip",
+  "archive_size": 608898312,
+  "published_md5": "7b9193efebe1ed8c60b10c9f05d11e14",
+  "archive_sha256": "7493a66318fb16cff0a45cc47361b0fbf34d38bfe8a15351b575c21063ab9385",
+  "archive_counts": {"train_images": 90, "train_masks": 90, "test_images": 10, "test_masks": 10},
+  "camera_upload_fixture": {
+    "member": "train/images/24.jpg",
+    "sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+    "pixels": 24064000,
+    "bytes": 7181269
+  },
+  "role": "One original publisher-training photo reused for functional upload verification only. No machine learning training or cohort classification evaluation assigned."
+}

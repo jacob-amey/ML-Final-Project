@@ -109,7 +109,8 @@ def main():
                         image = ImageOps.exif_transpose(source).convert("RGB")
                 with tempfile.TemporaryDirectory(prefix="leafcheck-") as folder:
                     path = Path(folder) / "upload.png"
-                    image.save(path)
+                    # Faster lossless encoding preserves the RGB pixels all four models read.
+                    image.save(path, compress_level=1)
                     result = comparison.predict(path, crop=crop)
                 return self.send_json(result)
             except (Image.DecompressionBombError, Image.DecompressionBombWarning):
