@@ -1,0 +1,17 @@
+{
+  "hypothesis": "Training-only field class centers recover rice condition information from the frozen scratch CNN that its deployed classifier under-ranks on outdoor photos.",
+  "rice_study_plan_sha256": "03b5ef96b65cba7e5b41fe1f89b6f030c16ad60a1716bc5c88008c4d4f08c9b8",
+  "given_crop_reference_sha256": "c7deb886147bcfed5728eb4610ee31aefea76600d03290c5c958644bcd79ac30",
+  "seed": 434,
+  "input_size": 224,
+  "batch_size": 32,
+  "features": "Average pooled final convolutional features across the existing eight views. Subtract the mean fitted on the master rice training subset and L2-normalize each vector. Fit one normalized mean vector per inherited rice class. Rank by cosine similarity.",
+  "control": "All master rice training rows plus the exact 375 same-label repeats from the matched training study.",
+  "candidate": "Replace only the matched repeat rows with the original 375 registered field training photos.",
+  "label_eligibility": "All seven inherited rice labels. Evaluate each field cohort over its supported reference labels, and master rice validation across all seven. Report a separate descriptive replay using the original automatic crop for routing.",
+  "minimum_mean_field_gain_against_both": 0.05,
+  "maximum_per_source_regression_against_both": 0.015,
+  "maximum_master_rice_macro_f1_regression_against_both": 0.03,
+  "minimum_healthy_and_brown_spot_recall": 0.10,
+  "decision": "One diagnostic using two shared field development sources. Only consider a follow-up if all guards pass. Even a pass requires a fresh source-separated confirmation and a full 177-label regression check for an automatic app policy. Leave all holdouts outside this study."
+}

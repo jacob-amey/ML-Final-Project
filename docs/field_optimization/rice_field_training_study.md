@@ -129,3 +129,30 @@ the protected index at the recorded threshold. Neither sample establishes
 independence by specimen. Keep the source unassigned because the observed
 capture setup does not support field validation and the camera and label
 are confounded in the sample. [Archive checks](rice_zenodo_archive_preflight.json).
+
+## Frozen feature-center diagnostic
+
+The supplied-crop results suggest the remaining bottleneck includes the
+condition ranking. Test whether the frozen 224-pixel CNN already encodes
+condition information that a distance-based ranking can use. Both arms
+fit one cosine class center per rice label. Each uses the exact 375-slot
+same-label supplement design and all eligible master rice training images.
+The master-only mean centers pooled eight-view features before L2
+normalization. Validation uses the same two source cohorts and the master
+rice validation rows. This measures generalization of the feature ranking
+when the crop is known. The separate automatic replay only uses the new
+condition ranking on photos the deployed CNN already calls rice.
+
+The [registered protocol](../../configs/leafcheck_rice_feature_centers_v1.json)
+sets field, healthy and brown-spot recall, and master validation guards.
+A candidate must clear all of them before considering additional independent
+confirmation. Source confirmation, a full regression evaluation and real
+upload verification would precede a deployment decision. The test probes
+class averages in a fixed representation, inspired by the distance-based
+classification in [Snell et al.](https://proceedings.neurips.cc/paper/2017/hash/cb8da6767461f2812ae4290eac7cbc42-Abstract.html).
+The LeafCheck model was trained from random initialization and the feature
+extractor stays frozen throughout the probe.
+
+```sh
+.venv/bin/python -m leafcheck.rice_feature_centers --output runs/field_v13/rice-centers
+```
