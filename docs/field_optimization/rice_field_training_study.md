@@ -209,3 +209,24 @@ The [ICAR rice and maize source](https://aikosh.indiaai.gov.in/home/datasets/det
 lists Indian field images and an ICAR Data Use License. Its download
 redirects to an account login. The exact reuse terms and archive bytes
 have not been verified. No images entered the study from that source.
+
+## Annotated region framing diagnostic
+
+The field comparison left open whether small visible symptoms survive
+whole-image resizing. Restore the registered Munna annotation for each of
+45 diseased examples from the earlier 60-photo diagnostic. Healthy photos
+have no symptom boxes and remain outside this localized comparison.
+Use the archive's verified per-folder numeric IDs. The separate publisher
+README describes different IDs. Match by class folder and image basename.
+Screen the overlay and original over eight orientations before transferring
+box coordinates. Inspection of all nine condition-orientation combinations
+confirmed the geometry on representative overlays. Every image cleared the
+fixed alignment thresholds. No predictions informed the alignment review.
+
+The [registered plan](../../configs/leafcheck_rice_annotated_region_v1.json)
+compares original D4 scores, an equal blend with a center crop, and an equal
+blend with a crop around the largest annotated region. Both crops have the
+same dimensions for each photo. Each prediction can choose any of 177
+labels. Map the two leaf-blast labels to the field diagnostic family after
+ranking. A successful result still requires a user-framing study on a new
+source. It cannot directly become an automatic upload policy.

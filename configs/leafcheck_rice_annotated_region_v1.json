@@ -1,0 +1,13 @@
+{
+  "hypothesis": "Magnifying an annotated symptom region improves the deployed CNN's joint field classification more than an equally sized center crop.",
+  "sample_sha256": "57072ecb6eaeb2206777f882eab2bf146bbc669327287f08b829a8d827ffbc7a",
+  "automatic_reference_sha256": "bd42609850805c28b7e2899bd433117661fe95744c376e061db668cf746fb562",
+  "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "classes": {"Brown spot": 1, "Blast": 0, "Sheath blight": 4},
+  "annotation_id_note": "The published v3 ZIP sample uses these IDs in its annotation files. The ID table in the separately published README differs. Folder and basename establish the photo linkage and reference label.",
+  "alignment": {"maximum_mean_pixel_error": 8.0, "minimum_runner_up_gap": 1.5},
+  "crop_rule": "Use the largest validated lesion box. Square crop centered on that lesion with side max(0.35 * shorter edge, 3 * larger box extent), clamped to the shorter edge and moved inside the original photo. Use the same size centered on the image as control.",
+  "blend": "0.5 original D4 probabilities and 0.5 cropped-view D4 probabilities. Apply the same blend to the matched center control. Compare all 177 labels. Count the two leaf blast labels as a diagnostic family after ranking.",
+  "advance": {"minimum_per_condition": 12, "minimum_gain_over_both": 0.08, "max_correct_loss_per_condition": 1},
+  "role": "Offline diagnostic given human annotation on diseased photos from one development source. Healthy has no box and is outside this comparison. Check alignment and pin usable membership before running inference. A positive result would only justify testing a user framing mechanism on a separate source."
+}
