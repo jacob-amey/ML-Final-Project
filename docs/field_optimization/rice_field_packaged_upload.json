@@ -1,0 +1,94 @@
+{
+  "recorded_utc": "2026-11-26T23:13:00.142861+00:00",
+  "archive_sha256": "4af7aa952534a92beaa8c0964ba7515b1985398d1e23ed4e50176549dad5e462",
+  "app_revision": "47dbc1476eda7587",
+  "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "class_count": 177,
+  "role": "five source-separated rice development fixtures selected for API replay. Scores are uncalibrated.",
+  "startup": "./Launch LeafCheck.command --port 0",
+  "fresh_extraction": true,
+  "all_four_ready": true,
+  "cases": [
+    {
+      "source": "banglarice",
+      "class_name": "rice__sheath_blight",
+      "sha256": "17f3e415e541529ecb913bc8da426534f1fca87e615c1380e4e45d0591e8cdda",
+      "group": "banglarice:Sheath Blight:bin026",
+      "member": "Sheath Blight/SB_0131.jpg",
+      "path": "data/raw/leafcheck_field_v13/rice/banglarice-sheath/Sheath Blight/SB_0131.jpg",
+      "predicted": "rice__sheath_blight",
+      "score": 0.9909073114395142,
+      "correct": "True",
+      "wrong_crop": "False",
+      "decision": "suggestion",
+      "max_absolute_score_error": 0.0,
+      "score_count": 177
+    },
+    {
+      "source": "banglarice",
+      "class_name": "rice__healthy",
+      "sha256": "145a1abccb7dd058e1966ca60dc2f3218a3d4ab089161c1f0f74b89bf956db8f",
+      "group": "banglarice:Healthy Leaf:bin012",
+      "member": "Healthy Leaf/Healthy_0064.jpg",
+      "path": "data/raw/leafcheck_field_v13/rice/banglarice-healthy/Healthy Leaf/Healthy_0064.jpg",
+      "predicted": "rice__blast",
+      "score": 0.9869693517684937,
+      "correct": "False",
+      "wrong_crop": "False",
+      "decision": "suggestion",
+      "max_absolute_score_error": 0.0,
+      "score_count": 177
+    },
+    {
+      "source": "hasan",
+      "class_name": "rice__sheath_blight",
+      "sha256": "1aac3aa7e1588d12adade57549476d98254ca9bf32391dce3977ba1a1dc0b522",
+      "group": "hasan:2023:10:06",
+      "member": "Rice leaf disease/Testing data/Sheath Blight/Sheath_Blight (58).jpg",
+      "path": "data/raw/leafcheck_field_v13/rice/1aac3aa7e1588d12adade57549476d98254ca9bf32391dce3977ba1a1dc0b522.jpg",
+      "predicted": "rice__sheath_blight",
+      "score": 0.7211772203445435,
+      "correct": "True",
+      "wrong_crop": "False",
+      "decision": "suggestion",
+      "max_absolute_score_error": 0.0,
+      "score_count": 177
+    },
+    {
+      "source": "hasan",
+      "class_name": "rice__brown_spot",
+      "sha256": "c0ac032592304a1e6c19615a755b8c7f0151616d4928df753d1875796d49b37c",
+      "group": "hasan:2023:10:06",
+      "member": "Rice leaf disease/Testing data/Brown Spot/Brown_spot (1).jpg",
+      "path": "data/raw/leafcheck_field_v13/rice/c0ac032592304a1e6c19615a755b8c7f0151616d4928df753d1875796d49b37c.jpg",
+      "predicted": "banana__bunchy_top",
+      "score": 0.9950814247131348,
+      "correct": "False",
+      "wrong_crop": "True",
+      "decision": "suggestion",
+      "max_absolute_score_error": 0.0,
+      "score_count": 177
+    },
+    {
+      "source": "hasan",
+      "class_name": "rice__healthy",
+      "sha256": "f92606d0395e4c2fa9d75684e30501616c9bcc53ffd317e14f9769db011b9079",
+      "group": "hasan:2023:10:06",
+      "member": "Rice leaf disease/Testing data/Healthy Rice Leaf/Healthy_rice_leaf (14).jpg",
+      "path": "data/raw/leafcheck_field_v13/rice/f92606d0395e4c2fa9d75684e30501616c9bcc53ffd317e14f9769db011b9079.jpg",
+      "predicted": "sugarcane__healthy",
+      "score": 0.9287254810333252,
+      "correct": "False",
+      "wrong_crop": "True",
+      "decision": "suggestion",
+      "max_absolute_score_error": 0.0,
+      "score_count": 177
+    }
+  ],
+  "malformed_image": {
+    "status": 400,
+    "body": {
+      "error": "This image could not be read. Try another JPEG or PNG photo."
+    }
+  }
+}

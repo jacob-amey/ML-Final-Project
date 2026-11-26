@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-26T18:40:54.388152+00:00",
+  "updated_utc": "2026-11-26T23:13:53.160098+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -115,14 +115,14 @@
   "active_run": {
     "path": "runs/field_v13/rice-study",
     "plan": "configs/leafcheck_rice_field_study_v1.json",
-    "owner": "local sequential run-seed434.zsh under caffeinate",
+    "owner": "detached leafcheck_rice_v13 session running scripts/run_rice_field_study.py under caffeinate",
     "arms": [
       "matched_repeat",
       "new_field"
     ],
     "training_images_per_epoch": 59383,
     "epochs_per_arm": 12,
-    "latest_observation": "matched_repeat complete; new_field running after epoch 2",
+    "latest_observation": "Reused the completed control and resumed new_field after the 100th batch of epoch 9. Epoch 10 reached validation after recovery.",
     "completed_control": {
       "checkpoint_sha256": "3a4e9ffb3b8008a688c1c291ab770097760c4813266cf20e23ecdeca7193f32c",
       "epoch": 12,
@@ -132,6 +132,13 @@
         "accuracy": 0.7943692088382038,
         "epoch": 12
       }
+    },
+    "verified_recovery": {
+      "epoch": 9,
+      "next_batch": 100,
+      "total_steps": 3812,
+      "checkpoint_sha256_at_recovery": "186cd770b230fef777312377e97e3f5c91c4639110f5995b7b23a9f46c6664a5",
+      "log": "runs/field_v13/rice-study/sequence-resume.log"
     }
   },
   "rice_source_separated_intake": {
@@ -140,7 +147,8 @@
     "hasan": 138,
     "banglarice": 119,
     "evidence": "docs/field_optimization/rice_field_training_study.md",
-    "deployed_reference": "docs/field_optimization/rice_field_deployed_reference.json"
+    "deployed_reference": "docs/field_optimization/rice_field_deployed_reference.json",
+    "packaged_upload": "docs/field_optimization/rice_field_packaged_upload.json"
   },
   "view_agreement_result": {
     "correctness_auc": 0.5953045404208195,

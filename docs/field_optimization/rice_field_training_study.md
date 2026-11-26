@@ -44,3 +44,17 @@ The runner refuses a second writer, checks the saved arm configuration, resumes 
 The promoted 224-pixel model was replayed on CPU before either study arm was compared. The original 177 outputs were eligible. The reference scored 33/119 on BanglaRiceLeaf, with represented-label macro-F1 0.336735 and 48 wrong-crop predictions. It scored 3/138 on Hasan, with represented-label macro-F1 0.035088 and 105 wrong-crop predictions. All 36 correct results were sheath blight. The reference classified zero of 88 healthy and zero of 52 brown-spot photos correctly. Equal-day accuracy within Hasan was 0.01553. The source differences support tracking both crop and condition failures and keeping the two cohorts distinct.
 
 [Reference metrics and hashes](rice_field_deployed_reference.json) · [Image-level replay](rice_field_deployed_reference.csv).
+
+## Upload replay of the deployed reference
+
+A fresh extraction of the existing condition-coverage demo loaded its four
+models. The packaged upload endpoint accepted five original development
+photos from the two source cohorts. All 177 scores agreed exactly with
+standalone inference on each image. Results included two correct sheath-blight
+predictions, healthy rice predicted as rice blast at 98.7%, brown spot
+predicted as banana bunchy top at 99.5%, and healthy rice predicted as healthy
+sugarcane at 92.9%. All five received suggestions under the deployed rule.
+Malformed JPEG bytes returned HTTP 400. These selected examples demonstrate
+where the model fails; the full cohort is needed to estimate error rates.
+
+[Packaged upload trace](rice_field_packaged_upload.json).
