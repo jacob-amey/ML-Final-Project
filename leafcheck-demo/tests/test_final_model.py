@@ -102,14 +102,19 @@ class FinalModelIntegrationTests(unittest.TestCase):
         with patch.dict(os.environ, {"LEAFCHECK_FINAL_ARTIFACT": "/nonexistent/leafcheck-final-model"}):
             with self.assertRaises(FileNotFoundError): FinalCNN()
 
+    def test_native_wheat_camera_size_is_accepted_with_score_parity(self):
+        buffer = BytesIO()
+        Image.new("RGB", (6016, 4000), (25, 130, 45)).save(buffer, "JPEG")
+        self.assert_parity(buffer.getvalue(), ".jpg")
+
     def test_valid_jpeg_above_pixel_cap_reports_size_limit(self):
         buffer = BytesIO()
-        Image.new("RGB", (6000, 4001), (25, 130, 45)).save(buffer, "JPEG")
+        Image.new("RGB", (6250, 4001), (25, 130, 45)).save(buffer, "JPEG")
         with self.assertRaises(HTTPError) as error:
             self.request(buffer.getvalue(), "image/jpeg")
         with error.exception as response:
             self.assertEqual(response.code, 413)
-            self.assertIn("24 megapixels", json.load(response)["error"])
+            self.assertIn("25 megapixels", json.load(response)["error"])
 
     def test_uncertainty_rule_keeps_raw_scores_and_withholds_low_scores(self):
         from unittest.mock import patch

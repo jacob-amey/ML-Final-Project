@@ -36,7 +36,8 @@ if field_study:
 APP_REVISION = hashlib.sha256(b"".join(path.read_bytes() for path in revision_files)
                               + field_study.encode()).hexdigest()[:16]
 MAX_BYTES = 10 * 1024 * 1024
-MAX_PIXELS = 24_000_000
+MAX_PIXELS = 25_000_000
+PIXEL_LIMIT_MESSAGE = "Choose an image at 25 megapixels or less."
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 
 
@@ -102,7 +103,7 @@ def main():
                         if source.format not in {"JPEG", "MPO", "PNG"}:
                             return self.send_json({"error": "Choose a JPEG or PNG image."}, 415)
                         if source.width * source.height > MAX_PIXELS:
-                            return self.send_json({"error": "Choose an image under 24 megapixels."}, 413)
+                            return self.send_json({"error": PIXEL_LIMIT_MESSAGE}, 413)
                         source.seek(0)
                         source.load()
                         image = ImageOps.exif_transpose(source).convert("RGB")
@@ -112,7 +113,7 @@ def main():
                     result = comparison.predict(path, crop=crop)
                 return self.send_json(result)
             except (Image.DecompressionBombError, Image.DecompressionBombWarning):
-                return self.send_json({"error": "Choose an image under 24 megapixels."}, 413)
+                return self.send_json({"error": PIXEL_LIMIT_MESSAGE}, 413)
             except (UnidentifiedImageError, OSError, ValueError):
                 return self.send_json({"error": "This image could not be read. Try another JPEG or PNG photo."}, 400)
 

@@ -95,7 +95,7 @@ def trace(url, cases, output, previous_url=None):
                     rgb = ImageOps.exif_transpose(source).convert("RGB")
                 if case.get("expect_pixel_limit"):
                     blocked = error_response(url, path, mime)
-                    assert blocked["status"] == 413 and "24 megapixels" in blocked["error"]
+                    assert blocked["status"] == 413 and "megapixels" in blocked["error"]
                     previous = error_response(previous_url, path, mime) if previous_url else None
                     if previous_url:
                         assert previous["status"] == 400

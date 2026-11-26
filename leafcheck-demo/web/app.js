@@ -1,6 +1,7 @@
 'use strict';
 
 const $ = (selector) => document.querySelector(selector);
+const MAX_UPLOAD_PIXELS = 25_000_000;
 const MODELS = [
   { key: 'final177', letter: 'F', name: 'Final Custom CNN', kicker: 'FINAL 177-CLASS MODEL', description: 'Custom architecture · trained from random weights on the full training split', classes: 177 },
   { key: 'cnn', letter: 'A', name: 'Small CNN', kicker: 'ORIGINAL EXPERIMENT', description: 'Original custom CNN · 120 training images', classes: 3 },
@@ -278,7 +279,7 @@ async function acceptFile(file) {
     image.src = url;
     await image.decode();
     if (revision !== state.revision) { URL.revokeObjectURL(url); return; }
-    if (image.naturalWidth * image.naturalHeight > 24000000) throw new Error('Choose a photo at 24 megapixels or less. Export a smaller copy if needed.');
+    if (image.naturalWidth * image.naturalHeight > MAX_UPLOAD_PIXELS) throw new Error('Choose a photo at 25 megapixels or less. Export a smaller copy if needed.');
     invalidateResults();
     selectImage({ file, name: file.name }, url, `${image.naturalWidth} × ${image.naturalHeight} pixels · ${Math.round(file.size / 1024)} KB`);
   } catch (error) {
