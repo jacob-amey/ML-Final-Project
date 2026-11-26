@@ -1,0 +1,14 @@
+{
+  "report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev12.docx",
+  "sha256": "462fa1b902ef34afcc6872e5ad2015677331dec6416b1603cc80f0970bb5af5c",
+  "rendered_pdf": "runs/field_v13/report-rice-capture/LeafCheck_Report_Field_Study_Rev12.pdf",
+  "rendered_pdf_sha256": "c2e734c551676d1f3a1c22d816b3e326af8fe650428776e11deb2b68228839f8",
+  "pages": 10,
+  "page_evidence": "Reviewed changed page 2. All other pages pixel-match verified Rev11.",
+  "body_font_pt": 11,
+  "body_line_spacing": 1.15,
+  "margin_inches": 1,
+  "page_numbers": "bottom right",
+  "capture_audit_sha256": "d56e9f00126ee3267caeb9bb0cbefc45a9265795300c1593ab64a3c0acb3dd2e",
+  "frozen_submission_replaced": false
+}

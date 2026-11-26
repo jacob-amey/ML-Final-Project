@@ -1,0 +1,626 @@
+{
+  "recorded_utc": "2026-11-26T23:25:51.955270+00:00",
+  "protocol_sha256": "9e31859c3feca3966289cd456da6cabf9c086644246dd29e2a40357296ded54b",
+  "device": "mps",
+  "master_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "training_manifest": {
+    "path": "data/manifests/leafcheck_rice_field_training_v1.json",
+    "sha256": "42da855e02efe933e813569c233712d84d3d09507a455ebc4d841441e4b559b3"
+  },
+  "validation_manifest": {
+    "path": "data/manifests/leafcheck_rice_field_validation_v1.json",
+    "sha256": "cca7362d5f9f284c00431f9b28ce4918e46974f7893f92fa8fc57f5eaa527de1"
+  },
+  "training_master_counts": {
+    "rice__blast": 58,
+    "rice__brown_spot": 457,
+    "rice__healthy": 1041,
+    "rice__hispa": 396,
+    "rice__leaf_blast": 687,
+    "rice__neck_blast": 700,
+    "rice__sheath_blight": 46
+  },
+  "training_suffix_counts": {
+    "rice__brown_spot": 125,
+    "rice__healthy": 125,
+    "rice__sheath_blight": 125
+  },
+  "validation_rice_count": 968,
+  "results": {
+    "deployed": {
+      "master_rice_with_crop": {
+        "accuracy": 0.8171487603305785,
+        "macro_f1": 0.7893770666127556,
+        "correct": 791,
+        "sample_count": 968,
+        "loss": null,
+        "per_class": [
+          {
+            "class_index": 116,
+            "class_name": "rice__blast",
+            "precision": 0.75,
+            "recall": 0.7058823529411765,
+            "f1": 0.7272727272727272,
+            "support": 17
+          },
+          {
+            "class_index": 117,
+            "class_name": "rice__brown_spot",
+            "precision": 0.7022900763358778,
+            "recall": 0.7022900763358778,
+            "f1": 0.7022900763358778,
+            "support": 131
+          },
+          {
+            "class_index": 118,
+            "class_name": "rice__healthy",
+            "precision": 0.7687861271676301,
+            "recall": 0.8926174496644296,
+            "f1": 0.8260869565217391,
+            "support": 298
+          },
+          {
+            "class_index": 119,
+            "class_name": "rice__hispa",
+            "precision": 0.9038461538461539,
+            "recall": 0.831858407079646,
+            "f1": 0.8663594470046083,
+            "support": 113
+          },
+          {
+            "class_index": 120,
+            "class_name": "rice__leaf_blast",
+            "precision": 0.7452229299363057,
+            "recall": 0.5969387755102041,
+            "f1": 0.6628895184135978,
+            "support": 196
+          },
+          {
+            "class_index": 121,
+            "class_name": "rice__neck_blast",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          {
+            "class_index": 122,
+            "class_name": "rice__sheath_blight",
+            "precision": 0.7142857142857143,
+            "recall": 0.7692307692307693,
+            "f1": 0.7407407407407408,
+            "support": 13
+          }
+        ],
+        "wrong_crop": 0
+      },
+      "field_with_crop": {
+        "banglarice": {
+          "accuracy": 0.5042016806722689,
+          "macro_f1": 0.4724409448818898,
+          "correct": 60,
+          "sample_count": 119,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 54
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.967741935483871,
+              "recall": 0.9230769230769231,
+              "f1": 0.9448818897637796,
+              "support": 65
+            }
+          ],
+          "wrong_crop": 0
+        },
+        "hasan": {
+          "accuracy": 0.18840579710144928,
+          "macro_f1": 0.1824561403508772,
+          "correct": 26,
+          "sample_count": 138,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 117,
+              "class_name": "rice__brown_spot",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 52
+            },
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.6046511627906976,
+              "recall": 0.5,
+              "f1": 0.5473684210526316,
+              "support": 52
+            }
+          ],
+          "wrong_crop": 0
+        }
+      },
+      "mean_field_macro_f1": 0.3274485426163835,
+      "field_with_original_crop_routing": {
+        "banglarice": {
+          "accuracy": 0.2773109243697479,
+          "macro_f1": 0.336734693877551,
+          "correct": 33,
+          "sample_count": 119,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 54
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 1.0,
+              "recall": 0.5076923076923077,
+              "f1": 0.673469387755102,
+              "support": 65
+            }
+          ],
+          "wrong_crop": 48
+        },
+        "hasan": {
+          "accuracy": 0.021739130434782608,
+          "macro_f1": 0.03508771929824562,
+          "correct": 3,
+          "sample_count": 138,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 117,
+              "class_name": "rice__brown_spot",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 52
+            },
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.6,
+              "recall": 0.057692307692307696,
+              "f1": 0.10526315789473685,
+              "support": 52
+            }
+          ],
+          "wrong_crop": 105
+        }
+      }
+    },
+    "matched_repeat": {
+      "master_rice_with_crop": {
+        "accuracy": 0.6725206611570248,
+        "macro_f1": 0.6145257887220293,
+        "correct": 651,
+        "sample_count": 968,
+        "loss": null,
+        "per_class": [
+          {
+            "class_index": 116,
+            "class_name": "rice__blast",
+            "precision": 0.43478260869565216,
+            "recall": 0.5882352941176471,
+            "f1": 0.5,
+            "support": 17
+          },
+          {
+            "class_index": 117,
+            "class_name": "rice__brown_spot",
+            "precision": 0.46774193548387094,
+            "recall": 0.6641221374045801,
+            "f1": 0.5488958990536277,
+            "support": 131
+          },
+          {
+            "class_index": 118,
+            "class_name": "rice__healthy",
+            "precision": 0.6457142857142857,
+            "recall": 0.7583892617449665,
+            "f1": 0.6975308641975309,
+            "support": 298
+          },
+          {
+            "class_index": 119,
+            "class_name": "rice__hispa",
+            "precision": 0.7,
+            "recall": 0.7433628318584071,
+            "f1": 0.7210300429184548,
+            "support": 113
+          },
+          {
+            "class_index": 120,
+            "class_name": "rice__leaf_blast",
+            "precision": 0.6119402985074627,
+            "recall": 0.20918367346938777,
+            "f1": 0.31178707224334606,
+            "support": 196
+          },
+          {
+            "class_index": 121,
+            "class_name": "rice__neck_blast",
+            "precision": 1.0,
+            "recall": 0.955,
+            "f1": 0.9769820971867007,
+            "support": 200
+          },
+          {
+            "class_index": 122,
+            "class_name": "rice__sheath_blight",
+            "precision": 0.3870967741935484,
+            "recall": 0.9230769230769231,
+            "f1": 0.5454545454545454,
+            "support": 13
+          }
+        ],
+        "wrong_crop": 0
+      },
+      "field_with_crop": {
+        "banglarice": {
+          "accuracy": 0.3697478991596639,
+          "macro_f1": 0.3893805309734513,
+          "correct": 44,
+          "sample_count": 119,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 54
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.9166666666666666,
+              "recall": 0.676923076923077,
+              "f1": 0.7787610619469026,
+              "support": 65
+            }
+          ],
+          "wrong_crop": 0
+        },
+        "hasan": {
+          "accuracy": 0.11594202898550725,
+          "macro_f1": 0.13008130081300814,
+          "correct": 16,
+          "sample_count": 138,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 117,
+              "class_name": "rice__brown_spot",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 52
+            },
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.5333333333333333,
+              "recall": 0.3076923076923077,
+              "f1": 0.3902439024390244,
+              "support": 52
+            }
+          ],
+          "wrong_crop": 0
+        }
+      },
+      "mean_field_macro_f1": 0.2597309158932297,
+      "field_with_original_crop_routing": {
+        "banglarice": {
+          "accuracy": 0.2773109243697479,
+          "macro_f1": 0.32999999999999996,
+          "correct": 33,
+          "sample_count": 119,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 54
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.9428571428571428,
+              "recall": 0.5076923076923077,
+              "f1": 0.6599999999999999,
+              "support": 65
+            }
+          ],
+          "wrong_crop": 48
+        },
+        "hasan": {
+          "accuracy": 0.036231884057971016,
+          "macro_f1": 0.056497175141242945,
+          "correct": 5,
+          "sample_count": 138,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 117,
+              "class_name": "rice__brown_spot",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 52
+            },
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.7142857142857143,
+              "recall": 0.09615384615384616,
+              "f1": 0.16949152542372883,
+              "support": 52
+            }
+          ],
+          "wrong_crop": 105
+        }
+      }
+    },
+    "new_field": {
+      "master_rice_with_crop": {
+        "accuracy": 0.6838842975206612,
+        "macro_f1": 0.6372070522103204,
+        "correct": 662,
+        "sample_count": 968,
+        "loss": null,
+        "per_class": [
+          {
+            "class_index": 116,
+            "class_name": "rice__blast",
+            "precision": 0.48,
+            "recall": 0.7058823529411765,
+            "f1": 0.5714285714285713,
+            "support": 17
+          },
+          {
+            "class_index": 117,
+            "class_name": "rice__brown_spot",
+            "precision": 0.4708994708994709,
+            "recall": 0.6793893129770993,
+            "f1": 0.55625,
+            "support": 131
+          },
+          {
+            "class_index": 118,
+            "class_name": "rice__healthy",
+            "precision": 0.66189111747851,
+            "recall": 0.7751677852348994,
+            "f1": 0.714064914992272,
+            "support": 298
+          },
+          {
+            "class_index": 119,
+            "class_name": "rice__hispa",
+            "precision": 0.7033898305084746,
+            "recall": 0.7345132743362832,
+            "f1": 0.7186147186147187,
+            "support": 113
+          },
+          {
+            "class_index": 120,
+            "class_name": "rice__leaf_blast",
+            "precision": 0.6142857142857143,
+            "recall": 0.2193877551020408,
+            "f1": 0.3233082706766917,
+            "support": 196
+          },
+          {
+            "class_index": 121,
+            "class_name": "rice__neck_blast",
+            "precision": 1.0,
+            "recall": 0.965,
+            "f1": 0.9821882951653944,
+            "support": 200
+          },
+          {
+            "class_index": 122,
+            "class_name": "rice__sheath_blight",
+            "precision": 0.4583333333333333,
+            "recall": 0.8461538461538461,
+            "f1": 0.5945945945945945,
+            "support": 13
+          }
+        ],
+        "wrong_crop": 0
+      },
+      "field_with_crop": {
+        "banglarice": {
+          "accuracy": 0.3865546218487395,
+          "macro_f1": 0.3898305084745763,
+          "correct": 46,
+          "sample_count": 119,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 54
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.8679245283018868,
+              "recall": 0.7076923076923077,
+              "f1": 0.7796610169491526,
+              "support": 65
+            }
+          ],
+          "wrong_crop": 0
+        },
+        "hasan": {
+          "accuracy": 0.12318840579710146,
+          "macro_f1": 0.12878787878787878,
+          "correct": 17,
+          "sample_count": 138,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 117,
+              "class_name": "rice__brown_spot",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 52
+            },
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.4722222222222222,
+              "recall": 0.3269230769230769,
+              "f1": 0.38636363636363635,
+              "support": 52
+            }
+          ],
+          "wrong_crop": 0
+        }
+      },
+      "mean_field_macro_f1": 0.2593091936312275,
+      "field_with_original_crop_routing": {
+        "banglarice": {
+          "accuracy": 0.2184873949579832,
+          "macro_f1": 0.27659574468085113,
+          "correct": 26,
+          "sample_count": 119,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 54
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 0.896551724137931,
+              "recall": 0.4,
+              "f1": 0.5531914893617023,
+              "support": 65
+            }
+          ],
+          "wrong_crop": 48
+        },
+        "hasan": {
+          "accuracy": 0.021739130434782608,
+          "macro_f1": 0.03636363636363637,
+          "correct": 3,
+          "sample_count": 138,
+          "loss": null,
+          "per_class": [
+            {
+              "class_index": 117,
+              "class_name": "rice__brown_spot",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 52
+            },
+            {
+              "class_index": 118,
+              "class_name": "rice__healthy",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_index": 122,
+              "class_name": "rice__sheath_blight",
+              "precision": 1.0,
+              "recall": 0.057692307692307696,
+              "f1": 0.1090909090909091,
+              "support": 52
+            }
+          ],
+          "wrong_crop": 105
+        }
+      }
+    }
+  },
+  "candidate_recall": {
+    "rice__brown_spot": 0.0,
+    "rice__healthy": 0.0
+  },
+  "advance": false,
+  "guards": {
+    "mean_field": false,
+    "each_source": false,
+    "master_rice": false,
+    "healthy_and_brown_spot": false
+  },
+  "center_sha256": "2759a9e886dd6758b6593ee02dcf6108fcbdcb8767debbede1c491e2ceafb5af",
+  "field_prediction_sha256": "05609859f4d2317e1930a97484fb707dc204c1e43fd2d77f819dad4ff8ad085f",
+  "deployment_changed": false,
+  "course_test_opened": false
+}

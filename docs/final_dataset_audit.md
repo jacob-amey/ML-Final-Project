@@ -234,3 +234,17 @@ and [reproduction commands](../data/README.md#plantseg-annotation-experiment)
 document the checks. Publisher labels remain inherited. A separate
 annotation study derives new views of training parents and reports them
 as augmentations.
+
+### Later rice capture timestamp sensitivity
+
+A follow-up across the training and validation manifest inspected six
+same-class, same-timestamp filename pairs. Two cross-split rice pairs
+showed matching visible details and spatial correspondences. Four further
+pairs have similar scenes with uncertain identity. Both geometry-supported
+validation rows were correct. Removing them from the saved 177-label
+validation predictions changes 15,111/16,836 and macro-F1 0.6492213196 to
+15,109/16,834 and 0.6492014252. This analysis uses validation records only.
+It records a limit of the earlier hash screens. It does not create a new
+release or estimate any effect on the reserved test. Keep the timestamp
+pairs together in any prospective release and prioritize documented capture
+sessions. [Methods and case IDs](field_optimization/master_rice_capture_audit.json).

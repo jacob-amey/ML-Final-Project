@@ -1,0 +1,775 @@
+{
+  "recorded_utc": "2026-11-26T23:28:46.940784+00:00",
+  "master_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "scope": "Included training and validation rows only. Filename times are unverified proxies for capture groups. Presence on both sides does not establish a repeated leaf or image. No predictions used.",
+  "labels": {
+    "rice__brown_spot": {
+      "by_split": {
+        "train": {
+          "file_count": 457,
+          "recorded_groups": 457,
+          "known_leaf_id_images": 0,
+          "filename_date_counts": {
+            "2019-04-19": 38,
+            "2019-04-20": 233,
+            "2019-04-21": 26,
+            "2019-04-24": 23
+          },
+          "most_common_shapes": {
+            "256x256": 367,
+            "1952x4160": 46,
+            "4160x1952": 17,
+            "3081x897": 16,
+            "617x244": 1
+          },
+          "original_folders": {
+            "Rice__brown_spot": 457
+          }
+        },
+        "val": {
+          "file_count": 131,
+          "recorded_groups": 131,
+          "known_leaf_id_images": 0,
+          "filename_date_counts": {
+            "2019-04-19": 14,
+            "2019-04-20": 64,
+            "2019-04-21": 4,
+            "2019-04-24": 8
+          },
+          "most_common_shapes": {
+            "256x256": 104,
+            "1952x4160": 12,
+            "4160x1952": 6,
+            "3081x897": 2,
+            "766x250": 1
+          },
+          "original_folders": {
+            "Rice__brown_spot": 131
+          }
+        }
+      },
+      "same_filename_dates": [
+        "2019-04-19",
+        "2019-04-20",
+        "2019-04-21",
+        "2019-04-24"
+      ],
+      "validation_close_to_training_filename_seconds": {
+        "0": 1,
+        "2": 42,
+        "5": 67,
+        "30": 82
+      }
+    },
+    "rice__healthy": {
+      "by_split": {
+        "train": {
+          "file_count": 1041,
+          "recorded_groups": 1041,
+          "known_leaf_id_images": 0,
+          "filename_date_counts": {
+            "2019-04-19": 662,
+            "2019-04-20": 44,
+            "2019-04-21": 27,
+            "2019-04-24": 265
+          },
+          "most_common_shapes": {
+            "256x256": 1041
+          },
+          "original_folders": {
+            "Rice__healthy": 1041
+          }
+        },
+        "val": {
+          "file_count": 298,
+          "recorded_groups": 298,
+          "known_leaf_id_images": 0,
+          "filename_date_counts": {
+            "2019-04-19": 191,
+            "2019-04-20": 16,
+            "2019-04-21": 16,
+            "2019-04-24": 63
+          },
+          "most_common_shapes": {
+            "256x256": 298
+          },
+          "original_folders": {
+            "Rice__healthy": 298
+          }
+        }
+      },
+      "same_filename_dates": [
+        "2019-04-19",
+        "2019-04-20",
+        "2019-04-21",
+        "2019-04-24"
+      ],
+      "validation_close_to_training_filename_seconds": {
+        "0": 3,
+        "2": 104,
+        "5": 204,
+        "30": 277
+      }
+    },
+    "rice__sheath_blight": {
+      "by_split": {
+        "train": {
+          "file_count": 46,
+          "recorded_groups": 46,
+          "known_leaf_id_images": 0,
+          "filename_date_counts": {},
+          "most_common_shapes": {
+            "500x317": 2,
+            "1125x1600": 2,
+            "1280x960": 1,
+            "316x301": 1,
+            "403x472": 1
+          },
+          "original_folders": {
+            "rice sheath blight": 46
+          }
+        },
+        "val": {
+          "file_count": 13,
+          "recorded_groups": 13,
+          "known_leaf_id_images": 0,
+          "filename_date_counts": {},
+          "most_common_shapes": {
+            "220x165": 1,
+            "140x355": 1,
+            "350x304": 1,
+            "557x497": 1,
+            "200x150": 1
+          },
+          "original_folders": {
+            "rice sheath blight": 13
+          }
+        }
+      },
+      "same_filename_dates": [],
+      "validation_close_to_training_filename_seconds": {}
+    }
+  },
+  "filename_timestamp_census_scope": "All included master training and validation rows. Same class and same supported date-time prefix pattern across splits. A time match without review does not establish specimen identity.",
+  "open_cv_version": "5.0.0",
+  "timestamp_pairs": [
+    {
+      "label": "rice__brown_spot",
+      "filename_timestamp": "20190420_195141",
+      "paths": {
+        "train": [
+          "train/rice__brown_spot/rice__brown_spot__000374.jpg"
+        ],
+        "val": [
+          "val/rice__brown_spot/rice__brown_spot__000373.jpg"
+        ]
+      },
+      "case": "close_0",
+      "attempts": [
+        {
+          "mirrored_second": false,
+          "keypoints_first": 128,
+          "keypoints_second": 114,
+          "ratio_test_matches": 32,
+          "ransac_inliers": 23,
+          "inlier_hull_fraction_of_first": 0.05511665858461523,
+          "inlier_hull_fraction_of_second": 0.06069089739418421,
+          "unique_inlier_destination_positions": 23,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": true,
+          "homography": [
+            [
+              0.9372988506052793,
+              -0.020337484169033276,
+              17.265722135670096
+            ],
+            [
+              -0.10134463864293324,
+              0.9484610172827815,
+              37.47090143535676
+            ],
+            [
+              -0.0003744864153423952,
+              -0.0002480627248690592,
+              1.0
+            ]
+          ]
+        },
+        {
+          "mirrored_second": true,
+          "keypoints_first": 128,
+          "keypoints_second": 104,
+          "ratio_test_matches": 11,
+          "ransac_inliers": 6,
+          "inlier_hull_fraction_of_first": 0.022632410535685987,
+          "inlier_hull_fraction_of_second": 0.012922730330517496,
+          "unique_inlier_destination_positions": 6,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              -0.480668432413319,
+              -2.3798122576555567,
+              -195.44419499673924
+            ],
+            [
+              -1.3323677543025012,
+              -3.484320720335962,
+              107.3653020694544
+            ],
+            [
+              -0.026620151248323193,
+              -0.018235433081496857,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "display": "features_close_0.jpg",
+      "interpretation": "Geometric correspondences require visual confirmation. Few/collinear matches do not establish identity; no match does not prove different biological specimens or every crop is unrelated.",
+      "image_ids": {
+        "train": "sha256:58f16c31347a5d0bfdb648692e642b893bce2de7d0b6e9aed234dbc1dbd63cb9",
+        "val": "sha256:3ab94df896a77fb6e513738e6180b0fab8ab2fa440de8efb0ad24da82b306769"
+      },
+      "review": "geometry_supported_repeat"
+    },
+    {
+      "label": "rice__healthy",
+      "filename_timestamp": "20190420_200433",
+      "paths": {
+        "train": [
+          "train/rice__healthy/rice__healthy__001006.jpg"
+        ],
+        "val": [
+          "val/rice__healthy/rice__healthy__001007.jpg"
+        ]
+      },
+      "case": "close_1",
+      "attempts": [
+        {
+          "mirrored_second": false,
+          "keypoints_first": 232,
+          "keypoints_second": 253,
+          "ratio_test_matches": 11,
+          "ransac_inliers": 5,
+          "inlier_hull_fraction_of_first": 0.03367641968077373,
+          "inlier_hull_fraction_of_second": 0.02793147441078725,
+          "unique_inlier_destination_positions": 4,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              -0.01990959959757569,
+              0.3861222240876169,
+              13.400431086263692
+            ],
+            [
+              -0.3869971664643914,
+              0.6788900049082688,
+              75.09962367603102
+            ],
+            [
+              -0.00512278876136385,
+              0.005417123007710788,
+              1.0
+            ]
+          ]
+        },
+        {
+          "mirrored_second": true,
+          "keypoints_first": 232,
+          "keypoints_second": 256,
+          "ratio_test_matches": 7,
+          "ransac_inliers": 4,
+          "inlier_hull_fraction_of_first": 0.012048282784571374,
+          "inlier_hull_fraction_of_second": 0.01275052786877362,
+          "unique_inlier_destination_positions": 4,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              -0.3647327153181123,
+              0.06965839323708911,
+              85.03416077239548
+            ],
+            [
+              -1.049786054113397,
+              0.4790179147753237,
+              201.80945187880786
+            ],
+            [
+              -0.004757407945454852,
+              0.0015908967994386224,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "display": "features_close_1.jpg",
+      "interpretation": "Geometric correspondences require visual confirmation. Few/collinear matches do not establish identity; no match does not prove different biological specimens or every crop is unrelated.",
+      "image_ids": {
+        "train": "sha256:942192ff7b6b838a70e0531aacea9392a1e3c6406837d7763cc37274a1748c03",
+        "val": "sha256:55c581c93c48c2b7eef2e6abcde8f0bd5fbf43ab07b50b13d8cda76588c2d6f9"
+      },
+      "review": "similar_scene_identity_unconfirmed"
+    },
+    {
+      "label": "rice__healthy",
+      "filename_timestamp": "20190424_130829",
+      "paths": {
+        "train": [
+          "train/rice__healthy/rice__healthy__001176.jpg"
+        ],
+        "val": [
+          "val/rice__healthy/rice__healthy__001177.jpg"
+        ]
+      },
+      "case": "close_2",
+      "attempts": [
+        {
+          "mirrored_second": false,
+          "keypoints_first": 149,
+          "keypoints_second": 95,
+          "ratio_test_matches": 17,
+          "ransac_inliers": 7,
+          "inlier_hull_fraction_of_first": 0.0004138469074703721,
+          "inlier_hull_fraction_of_second": 0.0,
+          "unique_inlier_destination_positions": 1,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              0.1630966168001598,
+              -1.9512643832237675,
+              212.231901220374
+            ],
+            [
+              0.10253151815330451,
+              -1.2249617346507076,
+              133.2273005266737
+            ],
+            [
+              0.0007700774406180209,
+              -0.009195297826050807,
+              1.0
+            ]
+          ]
+        },
+        {
+          "mirrored_second": true,
+          "keypoints_first": 149,
+          "keypoints_second": 91,
+          "ratio_test_matches": 22,
+          "ransac_inliers": 9,
+          "inlier_hull_fraction_of_first": 0.016525967386074036,
+          "inlier_hull_fraction_of_second": 0.009362418384972315,
+          "unique_inlier_destination_positions": 4,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              0.24596582675231446,
+              -0.8485620320673656,
+              84.6023366279354
+            ],
+            [
+              0.4042802304498079,
+              -1.2723202637515965,
+              122.84205004188648
+            ],
+            [
+              0.003239361147598085,
+              -0.010313255652653574,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "display": "features_close_2.jpg",
+      "interpretation": "Geometric correspondences require visual confirmation. Few/collinear matches do not establish identity; no match does not prove different biological specimens or every crop is unrelated.",
+      "image_ids": {
+        "train": "sha256:bdcac9ed939c5809a6a0fb4b89cb2259a23de8a2ec8c28a92b4bb0390004fba0",
+        "val": "sha256:4ae036fc96a2a37040965fd10ec8f38558426d9039c3edf23d0879dbb5574925"
+      },
+      "review": "similar_scene_identity_unconfirmed"
+    },
+    {
+      "label": "rice__healthy",
+      "filename_timestamp": "20190424_131350",
+      "paths": {
+        "train": [
+          "train/rice__healthy/rice__healthy__001234.jpg"
+        ],
+        "val": [
+          "val/rice__healthy/rice__healthy__001233.jpg"
+        ]
+      },
+      "case": "close_3",
+      "attempts": [
+        {
+          "mirrored_second": false,
+          "keypoints_first": 237,
+          "keypoints_second": 124,
+          "ratio_test_matches": 10,
+          "ransac_inliers": 5,
+          "inlier_hull_fraction_of_first": 0.04142511562452933,
+          "inlier_hull_fraction_of_second": 0.023747172507907477,
+          "unique_inlier_destination_positions": 4,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              5.541511488196678,
+              5.228596120310722,
+              -970.4507843074724
+            ],
+            [
+              -1.387818479636133,
+              -1.1032654313815695,
+              457.61550316948484
+            ],
+            [
+              0.0046615593958943035,
+              0.0026654711915698403,
+              1.0
+            ]
+          ]
+        },
+        {
+          "mirrored_second": true,
+          "keypoints_first": 237,
+          "keypoints_second": 122,
+          "ratio_test_matches": 15,
+          "ransac_inliers": 8,
+          "inlier_hull_fraction_of_first": 0.03833309070953517,
+          "inlier_hull_fraction_of_second": 0.003950554349134383,
+          "unique_inlier_destination_positions": 4,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              -0.23739218482808475,
+              -0.23311861896263544,
+              55.045999213671834
+            ],
+            [
+              -0.2090245583214742,
+              -0.20558155860832877,
+              48.5354578234379
+            ],
+            [
+              -0.0042832335876394866,
+              -0.004338293576560437,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "display": "features_close_3.jpg",
+      "interpretation": "Geometric correspondences require visual confirmation. Few/collinear matches do not establish identity; no match does not prove different biological specimens or every crop is unrelated.",
+      "image_ids": {
+        "train": "sha256:bf29416c31601f24594cc07096404243cd8842d56952f844974d89d42255ad57",
+        "val": "sha256:92280d9c632007fa4a57bad79f27972a91aa05187c756017279ff640ccf4539d"
+      },
+      "review": "similar_scene_identity_unconfirmed"
+    },
+    {
+      "label": "rice__hispa",
+      "filename_timestamp": "20190420_194342",
+      "paths": {
+        "train": [
+          "train/rice__hispa/rice__hispa__000474.jpg"
+        ],
+        "val": [
+          "val/rice__hispa/rice__hispa__000475.jpg"
+        ]
+      },
+      "case": "hispa_0",
+      "attempts": [
+        {
+          "mirrored_second": false,
+          "keypoints_first": 1253,
+          "keypoints_second": 4312,
+          "ratio_test_matches": 12,
+          "ransac_inliers": 5,
+          "inlier_hull_fraction_of_first": 0.03381744947409682,
+          "inlier_hull_fraction_of_second": 0.015488480695838192,
+          "unique_inlier_destination_positions": 5,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              1.8091465164817366,
+              -0.95807686424373,
+              633.7293449238301
+            ],
+            [
+              1.5715434862503923,
+              -0.810696413964951,
+              563.2237280017195
+            ],
+            [
+              0.002103215994238052,
+              -0.0013859520173930347,
+              1.0
+            ]
+          ]
+        },
+        {
+          "mirrored_second": true,
+          "keypoints_first": 1253,
+          "keypoints_second": 4322,
+          "ratio_test_matches": 7,
+          "ransac_inliers": 4,
+          "inlier_hull_fraction_of_first": 0.023330648985340208,
+          "inlier_hull_fraction_of_second": 0.013860142279541687,
+          "unique_inlier_destination_positions": 4,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              0.026189638157879686,
+              -0.17517407692254255,
+              116.66018436066955
+            ],
+            [
+              0.23944849036997767,
+              -1.3309694146966278,
+              935.1420773807889
+            ],
+            [
+              0.0002414535653043385,
+              -0.0014266644607967228,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "display": "features_hispa_0.jpg",
+      "interpretation": "Geometric correspondences require visual confirmation. Few/collinear matches do not establish identity; no match does not prove different biological specimens or every crop is unrelated.",
+      "image_ids": {
+        "train": "sha256:bb73ea2172d227eb9b33cf61f135bfb0a3d4bd8f3409321ea40a65d3088b347b",
+        "val": "sha256:66c76325cc0ff3c2bd934f0bea014745f474985507c87777c5a2295b09e1f058"
+      },
+      "review": "similar_scene_identity_unconfirmed"
+    },
+    {
+      "label": "rice__hispa",
+      "filename_timestamp": "20190420_194354",
+      "paths": {
+        "train": [
+          "train/rice__hispa/rice__hispa__000481.jpg"
+        ],
+        "val": [
+          "val/rice__hispa/rice__hispa__000480.jpg"
+        ]
+      },
+      "case": "hispa_1",
+      "attempts": [
+        {
+          "mirrored_second": false,
+          "keypoints_first": 4893,
+          "keypoints_second": 3906,
+          "ratio_test_matches": 49,
+          "ransac_inliers": 9,
+          "inlier_hull_fraction_of_first": 0.07747813560186279,
+          "inlier_hull_fraction_of_second": 0.08949040998259195,
+          "unique_inlier_destination_positions": 9,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": true,
+          "homography": [
+            [
+              0.9403900704373692,
+              -0.005303726584655177,
+              -189.2524478845958
+            ],
+            [
+              -0.11832077906331254,
+              0.9204715214697946,
+              372.85444853146066
+            ],
+            [
+              -0.00012781373484219982,
+              -4.085568956886195e-05,
+              1.0
+            ]
+          ]
+        },
+        {
+          "mirrored_second": true,
+          "keypoints_first": 4893,
+          "keypoints_second": 3884,
+          "ratio_test_matches": 17,
+          "ransac_inliers": 5,
+          "inlier_hull_fraction_of_first": 0.0493953689118148,
+          "inlier_hull_fraction_of_second": 0.036260449163597386,
+          "unique_inlier_destination_positions": 5,
+          "homography_rank": 3,
+          "distributed_geometry_for_visual_review": false,
+          "homography": [
+            [
+              -0.5335771067894275,
+              -0.7477446130125073,
+              596.5160546715223
+            ],
+            [
+              -0.32420475885841465,
+              -0.480147575106346,
+              392.88263216667195
+            ],
+            [
+              -0.0007915280103652721,
+              -0.0015511712271119027,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "display": "features_hispa_1.jpg",
+      "interpretation": "Geometric correspondences require visual confirmation. Few/collinear matches do not establish identity; no match does not prove different biological specimens or every crop is unrelated.",
+      "image_ids": {
+        "train": "sha256:ef2a529d5b31c9ff5e52e36737e422bce2084ca2c6ba5272fc4f734c769e60a7",
+        "val": "sha256:95699385db47fbe3e0b0b2cea3056c9be2134e558def7b0606739c7db8d9f263"
+      },
+      "review": "geometry_supported_repeat"
+    }
+  ],
+  "prediction_hash": "7ecbc2c71603d8ef2efc999f5a8e38f8490d1b9c2970c1c9b60636a6ecd920d5",
+  "validation_sensitivity": {
+    "published_validation": {
+      "correct": 15111,
+      "sample_count": 16836,
+      "accuracy": 0.8975409836065574,
+      "macro_f1": 0.6492213195919269,
+      "affected_classes": {
+        "rice__brown_spot": {
+          "class_index": 117,
+          "class_name": "rice__brown_spot",
+          "precision": 0.7076923076923077,
+          "recall": 0.7022900763358778,
+          "f1": 0.7049808429118773,
+          "support": 131
+        },
+        "rice__healthy": {
+          "class_index": 118,
+          "class_name": "rice__healthy",
+          "precision": 0.7665706051873199,
+          "recall": 0.8926174496644296,
+          "f1": 0.8248062015503876,
+          "support": 298
+        },
+        "rice__hispa": {
+          "class_index": 119,
+          "class_name": "rice__hispa",
+          "precision": 0.9038461538461539,
+          "recall": 0.831858407079646,
+          "f1": 0.8663594470046083,
+          "support": 113
+        },
+        "rice__sheath_blight": {
+          "class_index": 122,
+          "class_name": "rice__sheath_blight",
+          "precision": 0.4666666666666667,
+          "recall": 0.5384615384615384,
+          "f1": 0.5,
+          "support": 13
+        }
+      },
+      "excluded_validation_ids": []
+    },
+    "exclude_geometry_supported_repeats": {
+      "correct": 15109,
+      "sample_count": 16834,
+      "accuracy": 0.8975288107401687,
+      "macro_f1": 0.649201425195633,
+      "affected_classes": {
+        "rice__brown_spot": {
+          "class_index": 117,
+          "class_name": "rice__brown_spot",
+          "precision": 0.7054263565891473,
+          "recall": 0.7,
+          "f1": 0.7027027027027026,
+          "support": 130
+        },
+        "rice__healthy": {
+          "class_index": 118,
+          "class_name": "rice__healthy",
+          "precision": 0.7665706051873199,
+          "recall": 0.8926174496644296,
+          "f1": 0.8248062015503876,
+          "support": 298
+        },
+        "rice__hispa": {
+          "class_index": 119,
+          "class_name": "rice__hispa",
+          "precision": 0.9029126213592233,
+          "recall": 0.8303571428571429,
+          "f1": 0.8651162790697675,
+          "support": 112
+        },
+        "rice__sheath_blight": {
+          "class_index": 122,
+          "class_name": "rice__sheath_blight",
+          "precision": 0.4666666666666667,
+          "recall": 0.5384615384615384,
+          "f1": 0.5,
+          "support": 13
+        }
+      },
+      "excluded_validation_ids": [
+        "sha256:3ab94df896a77fb6e513738e6180b0fab8ab2fa440de8efb0ad24da82b306769",
+        "sha256:95699385db47fbe3e0b0b2cea3056c9be2134e558def7b0606739c7db8d9f263"
+      ]
+    },
+    "exclude_all_same_timestamp_candidates": {
+      "correct": 15106,
+      "sample_count": 16830,
+      "accuracy": 0.8975638740344623,
+      "macro_f1": 0.6492222602721461,
+      "affected_classes": {
+        "rice__brown_spot": {
+          "class_index": 117,
+          "class_name": "rice__brown_spot",
+          "precision": 0.7054263565891473,
+          "recall": 0.7,
+          "f1": 0.7027027027027026,
+          "support": 130
+        },
+        "rice__healthy": {
+          "class_index": 118,
+          "class_name": "rice__healthy",
+          "precision": 0.7667638483965015,
+          "recall": 0.8915254237288136,
+          "f1": 0.8244514106583072,
+          "support": 295
+        },
+        "rice__hispa": {
+          "class_index": 119,
+          "class_name": "rice__hispa",
+          "precision": 0.9029126213592233,
+          "recall": 0.8378378378378378,
+          "f1": 0.869158878504673,
+          "support": 111
+        },
+        "rice__sheath_blight": {
+          "class_index": 122,
+          "class_name": "rice__sheath_blight",
+          "precision": 0.4666666666666667,
+          "recall": 0.5384615384615384,
+          "f1": 0.5,
+          "support": 13
+        }
+      },
+      "excluded_validation_ids": [
+        "sha256:3ab94df896a77fb6e513738e6180b0fab8ab2fa440de8efb0ad24da82b306769",
+        "sha256:4ae036fc96a2a37040965fd10ec8f38558426d9039c3edf23d0879dbb5574925",
+        "sha256:55c581c93c48c2b7eef2e6abcde8f0bd5fbf43ab07b50b13d8cda76588c2d6f9",
+        "sha256:66c76325cc0ff3c2bd934f0bea014745f474985507c87777c5a2295b09e1f058",
+        "sha256:92280d9c632007fa4a57bad79f27972a91aa05187c756017279ff640ccf4539d",
+        "sha256:95699385db47fbe3e0b0b2cea3056c9be2134e558def7b0606739c7db8d9f263"
+      ]
+    }
+  },
+  "screening_conclusion": "Matched visible details with distributed geometry in a brown-spot pair and a rice hispa pair. Four other time-matched scenes are visually suggestive but identity is unconfirmed. Future evaluation should group acquisition sessions when known. Frozen membership and test predictions were outside this sensitivity analysis.",
+  "verified_utc": "2026-11-26T23:31:45.945780+00:00"
+}

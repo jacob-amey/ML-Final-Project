@@ -771,3 +771,21 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   [Comparison](field_optimization/rice_field_study_result.json) ·
   [Upload replay](field_optimization/rice_field_packaged_upload.json) ·
   [Report verification](field_optimization/report_rice_training_verification.json)
+
+### Rice feature centers and capture overlap
+
+- The frozen-feature candidate missed all four advancement criteria and
+  remained outside the app. Field macro-F1 with rice supplied was 0.259309
+  against 0.327449 for the deployed ranking. Correct predictions were 63 and
+  86 of 257 respectively. The master-only repeat centers scored 60/257.
+- The IoT-RiceMobileNet archive supplied 300 nominal healthy and brown-spot
+  candidates. The screen flagged 25 against previous rice studies and
+  removed 23 more repeated-view candidates within the archive. Confirmed
+  visible overlap in reviewed pairs and kept the source unassigned.
+- Timestamp review of original master training and validation found two
+  geometry-supported repeat scenes and four unconfirmed cases. The
+  validation sensitivity condition excluding two changes full-label
+  macro-F1 by −0.000020. Preserved the frozen course release.
+  [Center probe](field_optimization/rice_feature_centers_result.json) ·
+  [External source screen](field_optimization/iot_rice_source_screen.json) ·
+  [Master capture audit](field_optimization/master_rice_capture_audit.json)

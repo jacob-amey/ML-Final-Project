@@ -156,3 +156,56 @@ extractor stays frozen throughout the probe.
 ```sh
 .venv/bin/python -m leafcheck.rice_feature_centers --output runs/field_v13/rice-centers
 ```
+
+The deployed condition ranking scored 0.327449 mean field macro-F1 at the
+supplied crop. The repeat and new-field centers scored 0.259731 and 0.259309.
+Their master rice conditional macro-F1 was 0.614526 and 0.637207 versus
+0.789377 for deployment. The field centers again scored zero for healthy
+and brown spot. All advancement checks failed. Independent reconciliation
+matched all 257 field prediction IDs and the class F1 from the CSV. This
+specific class-average method missed the deployment benchmark. It leaves
+open whether different features or cleaner supervision would help.
+[Matched feature-center result](rice_feature_centers_result.json).
+
+## Acquisition metadata and an overlapping archive
+
+The master contains 1,041 healthy, 457 brown-spot and 46 sheath-blight rice
+training files. None of these classes has a documented leaf ID. Filename
+dates in the healthy and brown-spot rows span the same four days in training
+and validation. Train files tagged within 30 seconds of a validation file
+exist for 277 of 286 dated healthy and 82 of 90 dated brown-spot validation
+rows. These filenames are imperfect capture proxies. An exact timestamp
+review across all train and validation classes found six candidate rice
+pairs. Two showed matching image geometry and four remain visually similar
+with unconfirmed identity. The full 177-label validation result is 0.649221
+macro-F1. Excluding the two geometry-supported repeats yields 0.649201.
+The frozen split remains the course record. The validation sensitivity and
+candidate IDs are saved separately. [Capture audit](master_rice_capture_audit.json).
+
+The CC BY 4.0 [IoT-RiceMobileNet archive](https://doi.org/10.5281/zenodo.21140529)
+reproduces the paper's 773 published image count. Its 110 healthy and 190
+brown-spot exports match the requested labels. Every entry in both folders
+is 480 × 640 without a recorded capture date. The byte, decoded-pixel and
+visual check flagged 25 brown-spot files against the earlier rice study,
+13 against its Munna training images and 12 against Hasan development.
+Contact sheets for eight of each group show matching leaf and background
+details, including visually rotated copies. The remaining flagged candidates
+stay excluded without an individual identity claim. The within-source
+screen removed another 13 brown-spot and 10 healthy repeat candidates.
+The archive stays wholly unassigned because the observed overlap and missing
+capture metadata prevent a defensible independent role. These observations
+describe the files and do not establish how they entered the archive.
+
+[Source pin](../../data/manifests/leafcheck_iot_rice_source_v1.json) ·
+[File-level screened membership](iot_rice_source_screen.json).
+Restore the pinned archive to its registered path and run the following
+command to reconstruct the file audit without model inference.
+
+```sh
+.venv/bin/python scripts/inspect_iot_rice.py --output runs/field_v13/rice-sources/iot-rice-source-screen.json
+```
+
+The [ICAR rice and maize source](https://aikosh.indiaai.gov.in/home/datasets/details/crop_disease_and_insect_pest_image_dataset_for_rice_and_maize.html)
+lists Indian field images and an ICAR Data Use License. Its download
+redirects to an account login. The exact reuse terms and archive bytes
+have not been verified. No images entered the study from that source.

@@ -1,0 +1,4228 @@
+{
+  "source_pin_sha256": "2adab8f1e238f664a62f717e24babd1ce72acba740894bd231f27b379be1b121",
+  "archive_counts": {
+    "bacterial_leaf_blight": 116,
+    "brown_spot": 190,
+    "healthy": 110,
+    "leaf_blast": 133,
+    "leaf_scald": 107,
+    "narrow_brown_spot": 117
+  },
+  "base_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "visual_radius": 4,
+  "counts": {
+    "brown_spot": {
+      "unassigned": 152,
+      "existing_visual_candidate": 25,
+      "new_cluster_repeated_view": 13
+    },
+    "healthy": {
+      "unassigned": 100,
+      "new_cluster_repeated_view": 10
+    }
+  },
+  "source_role_assigned": false,
+  "inference_run": false,
+  "rows": [
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(0).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "bc552505c69d9b8a0642d42a9063d1a634f7be5e901f248453303206152b3edd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(1).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d41b1b5747eb9a548971d79a32eadffcd1cbf67f897d7eff714e2d5677b31145",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(10).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a0643d3ec8e10c6a51f1ef9decc7c97bb86517a9ea04fb3bc99ea999358fe52f",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(100).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "aa901826744c1534f4981629902e83aa881b375710ffbe72e6f20166b60d8d49",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/46a28118168e1fe63c0820585b6507d7850bbd76a6c238ff96b48e183353ced3.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(101).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "8721ceccddd8bc98abde18ca58822842d8dcc46edb4e271952aaeb85f69cb84a",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(102).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e39c336ba6725e2f39ea16c407529d4817370d128077d1c504287971b5b20232",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(103).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a6748d4e339f2b3dff525121f00eea4f38f023c8e93f9ea100963cbfae31af26",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(104).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "4d1ee923a34405b3b25b7b9f1bcd3232a16b89d564071f2c0958a23be871b18c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(105).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "099afb3fdde544825131e013c3f3d61631b2e0141cb88620f28c04e1dd19d157",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(106).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "10a47f69b43e1a878f436069a1551c9a8b6c5b1ae4cfe18b2e7067a427d6dad0",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(107).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "70e84f24bde47c2aa4b83fa488dc46fee35001eebdb3e4ab6c9a9a3b452aa032",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(108).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "cfcf7bdd250300bc613cb5a453113928d49c4cfe7d31ae141d8bc0ec0e9bf63a",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(109).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5a6bd083c5796355bd6bcaf14566e926cc99bf0bee9f8b55b7c2d69c01ada1bd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(11).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "52713c88c87efddd6d0d4e1249d8b4fba3c6984003a9ca06679d5ed13f07f199",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(110).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "8b21ef38be72078ce902d5b247f26b7c68117002a135fd863d730d3e39d2afe5",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(111).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "85868045dbdb0c393be79f090f4a1a3a80795c91f8e1f8c99207d3a5239ad009",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/a4c4f7b4a9a279c69716266a763be39f9912bb8ece5f442433a37f5adeeb8aec.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(112).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "6201f5cf886ac7de172e5320bfbba5e26dd834e19c8e5aed269ec4f9297160de",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(113).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "34e6e473f1cf5d038518720d0fe2ed63044df5fc2a5fb7605aa63000bb162940",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(114).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0ae769bc6ff2235f9b5ba8fda51fa4a97fac7d7fea0c2132488ab866ea9b798c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(115).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d1bc4e1480aad168b175e6f96615bcd729383ff52580c09e34f8345b17344ef2",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(116).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "65685774c885476b2eeb7a09d080b0803253e78d658bd01fadc54bf7c02fd214",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(117).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d8a8a246f7671c45a1047b140eef62d6bc316f9df11675a6a46f99deea47e2d7",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(118).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "7e31fb523cec0ffee8e728505f2d406c73e79c1deca1a5edbf2ce3cc65c120af",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(119).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c08b7b8ec9b65aa6409cf331730e66338f9d9440d41fb21e6f0b46d0efe68252",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/7767dd9eabec6f034a26388e1df29b1c35dfa22a3eb4b82589377da010c0bf38.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(12).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "4432749fe142c63124df79668bc7b6db88ae1f820ab6cd35fa1726cb5a2a1545",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(120).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "197636a428ee4314e9a5c37fcafdc7f167721af4f2f0a4a5b7c13c1c54c57d18",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(121).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "86a983fdc3559a381f7e40d8e35fb26f6f958929b63e378d5d287b4032537569",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(122).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "dc14262a8d42a2f278f5a6093d4298c9e318cd2eb8f8e4fc70f474e309762cd3",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(123).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "11ffe1e067c286efb78a055b23a3833fc73518396269c1e45ee7173c3e91a349",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(124).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "7ac96639ad0dd4873ecb01d8e4d30b6cf24fcfab78bdebc5014cbfd8d64bec12",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(125).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "caad8d3a368d8534a3cda7163c4b72b8683c9592527e9497bbcce7120a1025a9",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/cfb8751f653b6011813cf10665d84a6d653d8fef1c314c1ff6141c6750e28640.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(126).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0f72332945068fbf062983ca191ae3c3be9320a630e54b7a0359865d837b21c7",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(127).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2aceb7ac83b5e53820c4385161b880402eebf09e70e7437012499d7db42c2429",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(128).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "62e3ec0860d7f1fb33fc16815bbc90f72432621961c9571f143153f86d131134",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(129).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "62386807ea93d40fe1262e21e8add14f0c12a99a042e16941f752e1c47443d1b",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(13).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9acbadb031ca4685671ea44c1a6dc31b348ae58eec88b70709846f226408a3dd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(130).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "76410b49969d24d430fe23a24549760530953e025bcbb5657b6db93775e08f81",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(131).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "530c4ac824389954b3e627c0b7dc58bd00fd654c3832c2c7015ac34eb1445996",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(132).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ea30c4ce055938ff61fe253a9a3ca0a6128ca1e341f2c5a3fa2e30671280ecd8",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/664c8bf89ab273fb5dc15b28dfc2f069a6cad2c9f7e7c523b071f67fdc75a643.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(133).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "dc360411eead7713dcd49bffdea2316ed0a3230b3014c71b685b6f432ed32323",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(134).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b154c194c64689ae1732b08971715e4624ef964eff66b7a6a7efe24309f146dd",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/c7f94a90a481c97a2daa11ff08c943688d7960e2324e35c9918668b4fb0fc121.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(135).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f6a13f51d07cb497f7ba2f23549e1a6027e9ab56ef7a3e7f5edce4a7162b49cd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(136).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "cdce9e92d297bcced8422a6765d05b570672969e8b71471f9fa43b1b4b627631",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(137).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "59072a7da94d2423ffc8f88fe59206c2291322b0fdc373563a3def4608fe5ccf",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/c8bc38ab8dc74d4b221802a8d05d28b039d44eb4a7b4c2160135c53a0d5cafef.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(138).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0544162ab2bbe510f31b964fc79658de45f7c1fe425877429c6a7e29702dbf94",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(139).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "17aa05712f501fea68bb4de152ef2cab01f54d172dead500b073ad86b393269b",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/81db4e0f8ac470dc1415a467117695d89537b13c060c406b52f3a53cfb881bdf.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(14).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a18643f93534c563c8b3d5cc1459bbab42ded1da369abb1a9e579b72431ac932",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(140).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1ee790a796193996e4a9edd8255563545ffd7bb7cbde8ced03ef31e010ad6e9e",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(141).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d87073142c39e8bb961e1de0d358c66d1025cbb3a352074cd101699991ab0a19",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(142).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "6b78b67ba1a7664e607c60a64356bcab969c7dd7c32ea2f845d3b7057dfdbbc7",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(143).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "fa66684b01857e879429591ba60e10b74bf6e3350b0c053e7f7fb4c3edae7492",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/b495eae111f3c741e52899bf567a01649c5da617dacd8f729b2c8a80c4a2bba0.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(144).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2695b7bd4122018bed63687af7c3fdd558156e899e3555e2f6d6477c5c95f043",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(145).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d893ca9bce9eae91df1edefca2620881872650ae739902cdac0e2c260781bbd8",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(146).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "88d0aa22582cde2aaccbeb06ad4f9d79860cded6e63ccb4c707f2e546cb6da3c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(147).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d7b6a321ffac0603fe1b75ae095caa3c876b4c8ee69e4772ab42751177834a04",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(148).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3c789db1c66e8784e2ee187ca3aed0e25dffd9e1635814e2f53d385c24fb9feb",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(149).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2e5ec268ce15c3c04d0ebbd568462b5d39cde951f899b8154e97457c645a363e",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(15).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "83dd3c47e833e645916669ccf2b699fdf5c2f6563082b1a77ef0e9b97557082f",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(150).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a46bc47e977309965d54153f3d4dbe58420416aabe104da73cd2a44d7f0f0ca1",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(151).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "38d143aa4e3057cb0ea58e0107074814059380024e8dd8660049047940d22bad",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(152).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d154e330ea2df251c65603372ce8eab6175323494606bbc0ed18f4b7108d1e28",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(153).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "82d18c22b2cebe21a54f405441b9083dc056d9f5990cfdaa1d9cae060fc602ce",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(154).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "909b7632441692b9b2af85902814a3e538272433baafd3c084476ea12dfd7c34",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(155).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "12e461d7d5b93fc13394b918dc6c08ce04407074e1e946be93ecf91f3cda80cc",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(156).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f4ef9acbddfdcc9ffd529eaa95ac0a35dfe63753f9ef25f4032d644299a75d35",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(157).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f12a1bab4007020fb552f6a626c28fda9fe6c386c37544d366ff8e594d61b23a",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(158).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "eb5e275420d3ba991a15878c4c13d2e384f4fa96bdbdee043d4ef6ce2a701a2f",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(159).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "59dd84f0eddee5a49d0c4da55c7c19d5308a7fe347c980e73dacdae90cd7e766",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(158).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(16).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "99b77b3f5362c9ebbe3850d7139ab51a108d40078900cb60b256fb1519495632",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(160).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "328f006432a549d682e5a6cfa2ea13f4b417e61f145eead6f8a342b73184d1c5",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(161).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b2e9600bdd12f0679bfa868e8019166dc24463035a5cd87ce710ac4af4f253db",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(162).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "4931f5490eec325f7a671592234dee0d61bd315e91ec73495d4c8eb73d5c4114",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(163).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d0f342969a4dd70b2667e5771c884b6f207baafd3debbc66cf08eecc5604b6bd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(164).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "27189f9fe35078b9622c291002ede8dd3c8bc42278594c95fd6a8710aee53df1",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(165).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "bad316a20b6b36f89e776f13bfc5c95a8c9aee6d1e0166d762cd115b2b0c22e2",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(166).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "7b9becc66aac7bfa5366c075a4bdd841d6d428201abbb374432f13dda7b09db6",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(167).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "39ce3494164d1ee6382d505c9fc1560db5b64703f3bf3bd37df52eedd4286208",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(168).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "bdd5b7fdb29007ed785cf0872ad3d605642dd9ebe8a956defd8e88fb48066a56",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(169).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "570e65b1d22aac2335ffd40a3271ccb558b1fb4b034a380a4eb5fd3c0a36be66",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(17).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1ca07fb994bc85c6bb73dee2d44d5667703bbd6598547b3a86dd37804a1db030",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(170).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "fc2c7742040944e1ae057f1243b331b69fcbb3262a7788b692e04600eda1348a",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(171).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5cf520351e9e71a4dbdb294851f3d827e202b97c1a3c59b87753cabb91a0e69f",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(172).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3a74e906a8ea4eb46e633bf2142b7282a6feb6fe26c3af72693ad2ec0c877b8d",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(173).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "769daa0a055f1e14cadde3a411ce8e81b80dc187e5f19965bfe216629c6c59d2",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(174).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9d517785587bbeddf57785e8a78a48efeef493b94226a1a8d79ca7cc9616612e",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(175).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0a3a50a151805c1b1cf420ff32af22a69ddc1df0cb54370adce70c6d14317ccd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(176).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "294b0adc4a52565d58acd5652cff1f1f1820aaf982d7e48a048ac7d7e475af17",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(177).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e68ee5dbefaccc85c322cc4a7aa144c1abda91664c80b8749e327f62f375e5ff",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(171).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(178).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "297d6a10439c99639fffcc484622b6d239a6f19641c06abd6115ad6a6ab2eb3d",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(179).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "4435187e9253ca3ce2de5857f6bee28694fefaffa17059ffee12c943a77852e8",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(18).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "8167f227792510a1b3736aa5e10cd9e1f17cc9b4790d6ddd0d8e36959653f9a4",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(180).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a5096360e849f64805b0ff518bfa78183794a96bf936dd1639929f13b5ee6b4c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(181).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2d28652338abe476898051e4444a7b18ebaa33c4dcbdbe935fcbcbb872e4b2e6",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(182).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3479d2cdbfcaa89757189c303c47612837e9e808008269612075af6e2bc3e022",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(183).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f1c1b65b7509067231a23262feb9672ee8c3c0ee2aa76d1b807bf342f25e907f",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(184).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "27532f3c061ead53f20210e169406ef00631496eb897a0526a635689b78fb1ed",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(185).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "970792f173beb08a534896db02342b55cee50a51082dfa3f4cbd2b9eb5f1c5a1",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(186).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1fa5fc711ad38b2c5e564ed9016fbd233182557618d2fbd41d97bc2754c5c648",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(187).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ac33a5a54339c92d184ac214627beb8238b6aa056cacba96e8fd7dd0a5067c3c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(188).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "754314d28b8eee03c64c24665a700973a5456a722f3a9e79794eb8fb40481ec6",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(189).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "aa39194e51f4d3a5dceb352eb8e7f1190a9f5a3ede9c00d7ef3064e1c6103815",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(19).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0de0f007e40e1201b8d4bb42d8c95f1f9fd2f455bb22f9f53b4a89a632f2246b",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(2).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "67e50d27ce3d82924ebf8a1c1ea18acb376f2ff3c5d0c3cd4b9f611a4f86e7cd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(20).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c16a069e406340aa1a9c90ccb5c153d0e491c228bd316fe73d69934d3dca44d5",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(21).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a6192fdde39c50e9aa4abb50b51a92320078b49bcb51f95115e4952ec78935a4",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(22).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "070a54bf13ed403ed59cbd1e8df260ecf133e85ed78be53d591587d9a4660781",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(23).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2b9a740cc96168204c068bf104d9f28e6c950a83e70616bc20aee5816562a878",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (1).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(24).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f4119422745d88efe0ee778a599d1d0d3d8fba396a1cf5a5bf805012d6996429",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (11).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(25).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0c0ca35ef37e7b08b9d945d1ea7352022d739e78fde9473527627158c1702d46",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (13).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(26).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "19df0d0bf14a8548ff37972d3d8c39292c824a7ad2268a5a3addb5311c954f57",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(27).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "662e02606188fba978cf44cccb47d7807caa1574637b2322e54f332c59e64576",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(28).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a9e14bfa332b2cf1e15df0bbad342f9f6cb163ad29205722683a9ec0d757da07",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(29).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5a5424d00419deff34e6f5d906e7c9c9b59a326d90bc4f2276b1ce7dbbf38a11",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(3).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d9b6570b86ede842a59d44ffe2f20bc796a78e60140cb9ffa4c51b0fc8ad226d",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(30).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2b7f63cde77ce95c56a0f9735538f80a504aae4d93883ab413957f8b0772c25b",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(31).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "7bc052b95cfcf2bbafb5afed4e1da5150ccc4a22d863ccb3f6b2c8584381450b",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(32).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ccdaee159dc07e9c38ec3f2a985292b0e51493cb34681a55370a7b645e64033d",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(33).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ed0bed710b78a5196e0953d228c1ca88a0f5f82473eb2ecb88230defb2ab6370",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (18).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(34).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "08606cd95e79c04e25bb64021fa2d6649161a6af737eb39bf0afc00134001f29",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(35).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "87c4856a2203c565eb74b0030f3981114d7b82dbd5134cf6c8c7ee7d50f5ade5",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (20).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(36).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c7f92db9d1f45d0b2183bceb19edf2a6149d491594612c986f000cca255cf94f",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (21).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(37).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1b2e68190d056e33f84a1f25e641710e24bae8129f47fc4d7e25be0706c18abc",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (22).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(38).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ccf60f7a7b3b7ba38339b3b9e00a73d410c0952cb201ddccb15f30645f242394",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (3).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(39).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "77af92db5d3619da6cb3a6eb9fbb226d0790400f8e8b95c8547a5038e713a313",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(4).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "fc7e3def10335927d6b51c948bf8c1b741e16ae22bff649519726e808e775234",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(40).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "7fc96bbdc6a077cc75531793c12d65042d19fbe1ab8cf943f9a687970dfa08f2",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (38).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(41).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "870fa6fc3e8addba1ffbc69ae9a1b51ca4f783efebf0ae7d5b5d6e42f9a0b03c",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (4).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(42).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f7e19b184dc809b789876e4e39b599cb47701a1fc82cb8ad424d8a7500d731a2",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (42).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(43).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "efe3b97b509338210ccc51cf5a76e81b12783717cb8c1a8d2d37be55083d7c37",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:Rice leaf disease/Testing data/Brown Spot/Brown_spot (9).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(44).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "29222a9d50cea28ea2d4ae9c2a23ab3f99988793c544475efce8db7a2c7a6e14",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(45).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0b45b2c059dc4c6f93c96d1e31ebe8749a0d3760f0bd7b7e34e9c3c94cc510bd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(46).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "284a460f06e067291821d557e3aba9c7813d1fbb9a9595e85d2d9a95bb888783",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(47).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "8f3826446d8bca22c22248c6f3230cbb02dab5c6c9a1243088e843e2c0defccb",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(48).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "eef187b7f0da79506086bde8ed834b78dedb2c0e81d46246919ac62f9bb58b02",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(49).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "170bba997d0616a451cf38f76d361e00def038135bfa32ec813fdd29c32081cd",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(5).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b2fcefd43cf9b1c7f30f066e801a3414f046dbe51c74ac2dd841638ca5ddaa25",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(50).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e4d541fddb0abfb3a442208345b54542a12c54050fa6b6b681660cfdd8b3c161",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(51).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "6cf3ed2acc6fc14b871ab95e61258c0fef5a6acb804b5dd4e4edf9749f37c43f",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(52).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d4812d5db94a3d68d15d75232ce6c2e67634d537388c54c73dd96da128650784",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(53).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3c1aff53700caa049e721baa3669f12edf9a47be0816fe4a28e8fa04feae6111",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(54).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "603ec24773ba28a2e9a51d9cadb4d765a0b47964f1c67b369bad18908b918a11",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(162).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(55).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "603ec24773ba28a2e9a51d9cadb4d765a0b47964f1c67b369bad18908b918a11",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(162).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(56).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "cddbc7458132a7f0ebc309826493a4dad95fcfd32042b8804e96f6c9c6b3ce92",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(163).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(57).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "790b67852c808a4b71bf57f03bcf6f8783fbbe51be27a9ffdb56ea437047a354",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(164).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(58).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3c1aff53700caa049e721baa3669f12edf9a47be0816fe4a28e8fa04feae6111",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(53).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(59).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "396015ddfdbf80dfa391f0558af1245e74a52e0dc017e4384ff3a58a48f0e394",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(6).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "332469294de733c23916d7dfbeda39e1b7e3552440b22ebd12417cc31280a723",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(60).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "809b8bd2915d581f6204e745e5bb5efc9a75aba16467f4e8b8e232dae7059000",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(61).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "809b8bd2915d581f6204e745e5bb5efc9a75aba16467f4e8b8e232dae7059000",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(60).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(62).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e2dbc15b4863091e9bdc44d78d7f80241116a046bb440236fc686444bc109d42",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(63).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e2dbc15b4863091e9bdc44d78d7f80241116a046bb440236fc686444bc109d42",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(62).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(64).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e2dbc15b4863091e9bdc44d78d7f80241116a046bb440236fc686444bc109d42",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(62).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(65).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "72339579d6d2675e3884bcf60bd2573dc2f4bd8af48a7b31e63a7cabeed09bab",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(174).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(66).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "72339579d6d2675e3884bcf60bd2573dc2f4bd8af48a7b31e63a7cabeed09bab",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(174).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(67).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9586e7ec3e0ee3ad3a57fccf7309a0b16d96fa25d2879b2163e8c63e97037a9d",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/cc536a70b21bca60b248c67b4c26a7765c3b9eead4dd020aba4b17fbf285c046.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(68).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0300cc0072eb7a8d330b07cc4b582dd7e7014cf110e40709f18f2901329518cb",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(69).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f72896ef5b1fb9931eb37c27aa51489fdd26069ca419be7dee8843fc3f3504c8",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(7).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b6009f36010206f1fc1c318787c0f3f5253dc44a5e64c4da0640a75ed2f141c6",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(70).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "52713c88c87efddd6d0d4e1249d8b4fba3c6984003a9ca06679d5ed13f07f199",
+      "exact_label": "rice__brown_spot",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(11).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(71).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a8e6ca826297d78c54f9e3b40e3a8a60982742f10f99e272f1bb86c6257b94d6",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(72).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "29fa0526e4e430def8974cac93f3f33b9062459986beb1cae02398373d9d1ea8",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(73).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "07313c16db1c4b999a5d4c3f64eddaaaffa293d64ca9518e55eeb9d5a6df447a",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(74).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "8de46e9cb7be0312664634cdf9519a79fcbe41a0374e99905bdcf70a8393558f",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(75).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "44925c92183884a3df37424118a8d1ff7e8963601c86a6f9bc28edadf306538c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(76).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c2c7645954a0474e588ca130f5f1b2625321fb314fc3d59ef13f04a6eef648c5",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(77).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "dea443417204fd8c45ac39e2d8687dfee6d4e51bc0a80890abeeca743c48bfb4",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(78).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "6020ccd47504a99fedb8f899d6d213a34cf34fc1e39042575f04702444f7923e",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(79).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "4ceb112d188ddfd0e6a0ba3ea75999d1891498a1bb5ef72af40f77bbeaf4e223",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(8).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "cb9f3112ce0c8763e9d28e5eafa5473d046de49d07cbcf61eea5454ec96a412b",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(80).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "cf533ac5dab8ef2039da4e6c161e3f6d70d45b70479974e4daff5a59c57f04d8",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/c7452275eaf0759bd703abbb3c738cad06005dea4196907f5b87fe8d215afd48.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(81).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c6f5c7e32ca2d15e79e13a11ccc012f56127bccea2eb4b1accddfee72ecc1b29",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(82).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f967d20a525f68af2312875ea97eee16f9a09feb4093cdb43eb061568d48096c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(83).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "44218e7edeb8a0853c749f4aa996200ab0c3049275d0f5f4ad143e4be6844b24",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(84).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f7bdd364fcfe6ca0b92ab48e80379d30cb9cc8fb6d72932454a282c73b529957",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(85).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "923987b42544e58a4c5b0e13500ed1c211923f28367371006226a30c71fb3951",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(86).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ba3316969259c4c2a5ee144be2b2e5708a83b65103361e3059074a7029b8ab65",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(87).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0542baa46db0602a91bbd193a9813bc93b020d5561b91bd292ae00be342b56f2",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(88).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "339a42f13b972e6e4396cf5ef596eaeec5d8aa61309b67a661c62b55059676ea",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(89).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9586e7ec3e0ee3ad3a57fccf7309a0b16d96fa25d2879b2163e8c63e97037a9d",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/cc536a70b21bca60b248c67b4c26a7765c3b9eead4dd020aba4b17fbf285c046.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(9).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9cba7a0b7a61e927466108a0ab5df654de988de6b3906c17c2481813fe8afd0c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(90).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0bb6b381da92c2dfc59491fc2bf6071890a2bfd26a14a0b0fed5f590c452981c",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(91).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "872ec751cfbd06dba64f7d87768c516b8e2aecfb56c5753c02e2064100eb5ad5",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(92).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "37134b04f44711a8a1f2206d89edaab5929225ac83290339e7f0dcb4283654b6",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(93).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9a4b72f157f47dc0e28797e7dbdfbc9fa066952d182791c7f5935c36060f4922",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(94).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d0f68d61b4821c71f11fee1556aed7e9c1f134ed8ff9adb054ab1bbeb3e459ca",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(95).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "cc4baa83ff31ed05e780bccacb7086521f4c4a58a9b8de62c0257fff1e7fd1a0",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(96).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "34d5b8d21e0f5ac5cb064740b5ecf99593af1d942143baf59d70279581c95020",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(97).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "33d0b252fb9096817c66c56316c779e8ed597ca679b36f75369f2c9434d57e43",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(98).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "50b4e8de93ab5d17e4fa63b21506eff55fbcb66afe0e71592d6d037fc3eb5853",
+      "exact_label": "rice__brown_spot",
+      "screen": "existing_visual_candidate",
+      "related": "earlier-rice:train/rice__brown_spot/e15e07265c9560649fdf5328f7d83d9903db2623a4b21cc531a3e70ff2aaa9a0.jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/brown_spot/brown_spot(99).jpg",
+      "label": "brown_spot",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f1b92cb7f98f5412c5ba93a9cc1b9980a2b71acd19cf80b323de7fd1f335ac61",
+      "exact_label": "rice__brown_spot",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(0).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a9e42b800f325dd402737c5aaa6d5e173e33bbd81ab7b7d70a4a303fbe7c26ab",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(1).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "6665a88062d25e9b43902c494470e88d18226872aa2a7465fe58b09820cf696e",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(10).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a9e42b800f325dd402737c5aaa6d5e173e33bbd81ab7b7d70a4a303fbe7c26ab",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(0).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(100).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "dd73ea803fe287cbc765127eba2e94e46e22cee8bfa538a8faccdbcba28d49ae",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(101).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c617160df2aa8564c3dac9e4a50a54fccf63dd0855574903adf8704c194cd2ee",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(102).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9977adb5ef7cbbac43164e3e4822ab70966f89b941988e1c4d199ec4776d8c7d",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(103).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3f431bf52d491efce5b5e0b3ac0b734ac6e9f0005c35e4b172481c55acd0f852",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(102).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(104).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "15cecc2005d46c54df287cd36f4f08aa86e38d4ebe7a811d5d5fea3c92146a08",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(105).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f9f597410c5c1658f83536d7f7ea73cfa7e5b834abb738dc856d8c31cc11d5de",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(106).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "eced89b3d929732306f7c1f32168964a22a1581ab6a3eb647de2382d18dd268b",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(107).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2bb6d636fa48fa3d6bd53676da7580ea723d768efb560d5abea6229b6e94f109",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(108).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2ba4e70b12c5250e855ac70223499005567a88756f2b8afaa0235f2a35af14ef",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(109).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d6cdec87b877d5d2375119fe22b6ae9e2b8785f996f55022a2aaaa206287d844",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(11).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c7fd6e3a4eee1b7e0307b9c0301972324dac76baa65563b985ffc16046274c09",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(12).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "de1e5f32376888587ae75c144285be6fc7fc17ac1ac66654a621ad8e92be659a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(13).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1c582ffe235dc31fa77a73234d7665d344dfa208606814411a837ccd4cda49e6",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(14).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "80ca222c9c4f444dc6675c57110fa2ca6fff32e0863b09c21093b897bcc38aad",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(15).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "06d5513a0d1ff7909b59fd8e656b4da2de44ac7fa4e411d9111cfde1ad736c13",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(16).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "83cf444d5e0ea55fd74dc8c545bdff429d807e9cd96859af30d2e983ca50392a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(17).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3324060102a88250b94c0a52002ef533bfef8f27dc879e989369e68cbbbbee95",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(18).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "86ca7ac6b750702ed5f9d2a64ac9257549b00e92df560029ef97f65609909142",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(19).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "035079581e7c5cb28332dd2b574e442b5afc83bfbbf19f0561d015810bb99242",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(2).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "3b0ec08fec92515105196550079f4739a7a0d03365edb2d7f129a39c22bb61ac",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(20).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "85362711177d9a2ba868330954b3f325a3c6cb148d4859d964a499e560caa643",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(21).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "74bb08664417fb1309768767ab264ada63b159dc5ab3fb5ae87ebad354f3772a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(22).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "331943b62b96f4bff271434efe7b0e85aa902438adc4a4fae26929752e45a9f1",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(23).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "422ff7540ba3715e880e59b8fe9a9a93e0b04dad172067632975d1f9c0e07a26",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(24).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a368f1d01270ecbd09b674456b1d12f35552abd98c571efc81d3e7a2d1f546b4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(25).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0ec67be971bdfd19881447dfa476c5f6e99e1e39c8a5964406abe360e7f70cda",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(26).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "383f4f88ef39af8c1d4d4c1401a8944ec31c55242f7d27d1d380035bd68dc97f",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(27).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "6bd82accf388c91cd04cea211ec9a224e8016efb8a05f1b903fe0db3cac39733",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(28).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "224b68249fbfcfff55230f05d58f28959f3a276222c1df0731a3935f30c9a3d3",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(29).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b7452c64121291544a3fed6a62d2047e93bfcb2621fd220474b983d35d6571d1",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(3).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "78781b5280dabdfef97a391d6a7f1e3febcc1146bc723213a9a47bc3e2d5f49a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(30).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5a366d337d170f4964c066b3ff8d3c791cf37261b6f2de1728d0c5ad6cdfb698",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(31).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0d6f74d4b6ca2b1b25654a9633ae86391e5f82122ca45922b49f618f37ddf989",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(32).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2ee4e611281076432c5b10e4c45fba4eb769bfcc36d6e432974902d72352241f",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(33).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b415983b2c1547456331239fb6e991d8b79a10adca9b88091f1ff9f61bbd2565",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(34).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "565357708a4e0873b86b41ea4c7969aa9e06a6be4bac4bdea2f515f4e37c7ab4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(35).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9974042bae6dd88b7cd7ec84bc8c03734c6ff8f1e0f588695e3a915490a5f5d5",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(36).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2bf52b6c32faf0f35664415119a33c4767f0ec03cfc8093943153b024a5dfafe",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(37).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f602f2056d1a59eaa1c0c709b965fc3af247a37dda137642533f92c46334754d",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(38).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "458c5ccb9518bd41fa5172475e6417f53be91d8aca394f51c97bbfc610de3339",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(39).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "57bf05bca6c12bd3afab33ece287148b9b865ba916d1b8b1be3d9a1980ee7b94",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(4).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9974042bae6dd88b7cd7ec84bc8c03734c6ff8f1e0f588695e3a915490a5f5d5",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(35).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(40).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ff7bed70e0eb88118b6213f8e09bf84242ddf7b35f750238bb84fd3813627e12",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(41).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a54508c2026caff0e2e0031f57705c1d38ae331456a9d0a75470380d88959ec3",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(42).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f838e639024dede12280f2e0dd1b9edef96bbdbcb7d87da1327f31e7c9c0a8df",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(43).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "8892d2364e002108f14e761a3ad0628ac170697df0bac88d6dd9b982079c5f00",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(44).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2ef21040f396986cffcc8c782f1856b9cc341ebd1a7f08f0087ee2bb765e70ff",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(45).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ef7fdf3dab2b3eefac1f94cd69d5ce08af4761f7695d698d7b35927b09785696",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(46).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "733a133932178930a10a3204b1f44911ff8bb6a87bd320180440ef9ad7137424",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(47).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5c783766d9626f41804ec804029dc6c17f520fa8c7e71b0ce0eb830dc6d4d275",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(48).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "7a1d9d577034618b977bf741d9ce758b107290fa66db57e09c87870f0f2926dc",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(49).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "33f4a05489ea8379d86071ed866b71cd74039bf9e8e79d6094b84490e57d1f62",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(5).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2eaa6f476fd08d871b6aa922d01f8cbdd75c400ae40b02712b3cb3d6cab0234a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(50).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5aa95d1c2da662e2c9e2b1337fefb5be112209200181f14e4bdbcab80347f971",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(51).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1ae94aa94ba11d5a18d8b78b2926ceec59a676c67a4f855de81ed03b603256e4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(52).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c56af618f4c317167616b2ad5d28bf9f0220fcc6186f270c78d09aaad4d6524c",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(53).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "75254664e086d078cbcd262dfd774b8ad6c38a4e6aac8382662c6af437e02855",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(47).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(54).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "c264f57156ec76a6d86b3315300b195a52e5ce47b5d79035d7c48f7e396726b4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(55).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2b53e87b07c695e4de3548ffda7c549414570967df208f39409fb292c16af7fa",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(56).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "cda82bb888418dd496f2dc519e2b1898cf5ce2f115b24cb92dc0df3a7ee6e48a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(57).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d159c02c8a4ccdffd3d6c330d1b8e53aacfe46bbfeae130dd2578d406904aef6",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(58).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "289a15a7c129355de578830905ad79ee6a2d6e29279c4a0072779fdff2338508",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(59).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9aa5f507b45060f3209072ab53e8ac4afcce49fa342e198b9690c0bea87e35d2",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(6).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2eaa6f476fd08d871b6aa922d01f8cbdd75c400ae40b02712b3cb3d6cab0234a",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(5).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(60).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e7068075b642e35833cd5f517edfe266b127f452a930644bea6c2c3028b92310",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(61).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "380b84109f9f70f2ddb22e5c6e5b2a8a3400da9482e4c514cf7a8f3c3f316d10",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(62).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2c142a33a76216854cd0d458dec1630f1cd01d1d7cfd15c8e174f80f35220d04",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(63).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "88ea32c2f7adff91d35c1c9f2bfe480109806b825f8c8c8ec4bc985ce1312f2e",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(64).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "8f72cd5f3148125e0943536579f631fc3f5b79bf87877e06a2deec10c77a162a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(65).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1f162954461a4852afba3339c5568897a9e5f3af8a287ef0f1457032a49865e1",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(66).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "6d4b900c020e0f4d59f0dd7d58abf1946c5006663896d471befe65739549fa91",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(67).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "377d824620b4c8a21aa743c30aaf7705a1357eb25984e95f4f542e971d290b61",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(68).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a642091ecc8ccbd6f032c5ec948a0fade2afe3c7cd028ebf12e4bf4f1f764fe8",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(69).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "75da1d890f64d23dc913fb8091e65df0924f81a7a7642aca75aff17399640cb7",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(7).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b415983b2c1547456331239fb6e991d8b79a10adca9b88091f1ff9f61bbd2565",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(33).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(70).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "a31e35a53186501d305f5ff6577b0c5db1b2607c92ac142cc2cab061a18d40c9",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(71).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "d1c2c8d0efd7de79ea45d1366a2641710d36a97f3424ae9f74f7dad33f3d3e0d",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(72).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ea3222d67c11f254affd22c3fc0cac8122c98de7229c99d994d2e48b0a604f23",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(73).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "27ebc988fe3cc60e303e63e8f7869532233f02ba7c5c928c6ec7da303fc8f71f",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(74).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "12aa0ef6d4e640986f56a7e149e2719586ae75ea6e3dff6f094e3794a7aa8ee8",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(75).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2db01956202a56492643fb08155ca3799d6f1733362c36b5eb04eee7aa4c335b",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(76).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "e7c849054b88fd63209e1018a5dd0aba987dec7be16402709938063566bc2a89",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(77).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "9f5d2eb0fa8861855319d8bf0f601c5f770f45fc0c3aa9502bf596b8aeaf145e",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(78).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ba9020b2a1273adc62eb5e2ad016f7c433d951bf33efde6fdc014cb4b499d274",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(79).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ba9020b2a1273adc62eb5e2ad016f7c433d951bf33efde6fdc014cb4b499d274",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(78).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(8).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b959c34bb019cb850efbca1b7143db9c5ec1ec1204e0b3a1258ef9302f96d9ed",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(80).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ba9020b2a1273adc62eb5e2ad016f7c433d951bf33efde6fdc014cb4b499d274",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(78).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(81).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "4de626b449e7569f50fee052a11b12a72fb600dd5a81f52e60621afc380df22a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(82).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ba9020b2a1273adc62eb5e2ad016f7c433d951bf33efde6fdc014cb4b499d274",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(78).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(83).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "180c69a76f2743fd01caa865cef6acace34d9df3158f80521ad1e167cc2b34f4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(84).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "403367f2839bb32ab0d7d2c035faf1b013d89d380c1599e6d1f309d281b1908a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(85).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "ca118e54ab45dc0a7c2dd3fb1805dfdc90a9196e64c5ee38fa23e904e5b6dbdd",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(86).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5463cd9f97c2724c278f230f2bc8549c0e22c91f59c46ec2d1af2dc24cd15cb2",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(87).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "168d1794089f5b8d6f515443fe95f83fb778ef1575d2d74da009e3b3d3cd0b2d",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(88).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "44ea9ddd081bd24293d95469cdff4605369bf1c371953a3f9d64ae53b6c5694e",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(89).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "1d7196fc8670ba59e9e4114d55b48c9e7a2c1011d2457d1b1f3870fda50a06da",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(9).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "2c142a33a76216854cd0d458dec1630f1cd01d1d7cfd15c8e174f80f35220d04",
+      "exact_label": "rice__healthy",
+      "screen": "new_cluster_repeated_view",
+      "related": "iot_rice:eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(62).jpg"
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(90).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f07a718627e19b6426417be6419fd667ae2283c7b6f2976f5623d95a9784e761",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(91).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "28531176122025c88f93293565549ba01ca7825a43d58ab3c2de2b3c391ff060",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(92).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "b58da8d76783901cd6f834425006d40b6c80d0648d7a59bf9461761df5d0ec01",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(93).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "32d83b347dea2594b47769526ef41889f186821ea9e747932099c94da1bcf30b",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(94).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "47bb4fe7e716e331c76428b150dbfdcf32aebaa5562f29d09297c17f4bd1848a",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(95).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "5441def0d18ee09abbf926871c2bea06f43d75bd944428b47fdf2554c1d5fbe4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(96).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "0b4f891a69fc29372a3d519a5ea06ec202195ce50ed5f4741932186dc86d3703",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(97).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "298537eeeca48407e7fc77ea0d14bd98899f0ae46fc0cfb0762b12374f6eecf4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(98).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "7bc3bd5777d8a948ff751fed64f49d4d577129e1c44d93638fc5e08bd8a20ad7",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    },
+    {
+      "member": "eimran-IoT-RiceMobileNet-89ed9f1/images/healthy/healthy(99).jpg",
+      "label": "healthy",
+      "size": [
+        480,
+        640
+      ],
+      "exif_date": null,
+      "exif_camera": null,
+      "sha256": "f2935eb91c5a2273d3a98363a9691380a199997df1e71383867bb4aebf4a2bb4",
+      "exact_label": "rice__healthy",
+      "screen": "unassigned",
+      "related": ""
+    }
+  ]
+}

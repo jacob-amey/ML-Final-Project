@@ -1,0 +1,23 @@
+{
+  "publisher": "https://doi.org/10.5281/zenodo.21140529",
+  "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577542/",
+  "license": "CC BY 4.0",
+  "archive_url": "https://zenodo.org/api/records/21140529/files/eimran/IoT-RiceMobileNet-v1.0.0.zip/content",
+  "archive_path": "data/raw/leafcheck_field_v13/rice/iot-rice-self-collected-v1.zip",
+  "archive_size": 90721622,
+  "published_md5": "5bb79eded96d51eb57e99e92b32095ed",
+  "archive_sha256": "a98b01408f6162d1b49d6d372561c9586536a97e849aede33c7675cfbec90fb2",
+  "published_counts": {
+    "bacterial_leaf_blight": 116,
+    "brown_spot": 190,
+    "healthy": 110,
+    "leaf_blast": 133,
+    "leaf_scald": 107,
+    "narrow_brown_spot": 117
+  },
+  "preflight_labels": {
+    "brown_spot": "rice__brown_spot",
+    "healthy": "rice__healthy"
+  },
+  "role": "unassigned, no model inference before intake review"
+}

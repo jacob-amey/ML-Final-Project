@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-26T23:23:29.834681+00:00",
+  "updated_utc": "2026-11-26T23:34:37.849692+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -16,11 +16,12 @@
     "runs/field_v11/feature_style",
     "runs/field_v12/spatial-pool",
     "runs/field_v12/bean-study",
-    "runs/field_v13/rice-study"
+    "runs/field_v13/rice-study",
+    "runs/field_v13/rice-centers"
   ],
   "active_training": false,
-  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev11.docx",
-  "report_sha256": "b1e96d53f8e0a60aed5f3fb6bacdb964c2379e45206b355d715b8560dbb5ba5e",
+  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev12.docx",
+  "report_sha256": "462fa1b902ef34afcc6872e5ad2015677331dec6416b1603cc80f0970bb5af5c",
   "protected_confirmations": [
     "course holdout",
     "PlantDoc",
@@ -33,8 +34,8 @@
     "Hossain",
     "CoffeeLeaf-CO v2"
   ],
-  "best_next_question": "Do frozen CNN features contain condition information recoverable by fitting class centers on training photos?",
-  "next_action": "Fit and evaluate the registered matched rice feature-center probe using frozen weights and development-only evaluation.",
+  "best_next_question": "Can a verified separate capture source supply exact healthy rice and brown-spot conditions without the observed overlap or capture confounds?",
+  "next_action": "Check independent, licensed acquisition and keep any eligible source separate from development until its role is registered.",
   "latest_demo": "artifacts/LeafCheck-condition-coverage-demo.zip",
   "demo_sha256": "4af7aa952534a92beaa8c0964ba7515b1985398d1e23ed4e50176549dad5e462",
   "latest_potato_result": {
@@ -162,5 +163,27 @@
     "log": "runs/field_v13/rice-study/pipeline-tests.log",
     "sha256": "d83bda371fe19937c8cc1f671d6691f2bf27ab507fd6782fcd7dd672621644f5",
     "passed": true
+  },
+  "latest_rice_feature_result": {
+    "evidence": "docs/field_optimization/rice_feature_centers_result.json",
+    "mean_field_macro_f1_delta_vs_deployment": -0.068139348985156,
+    "ready_for_confirmation": false
+  },
+  "latest_rice_archive_preflight": {
+    "evidence": "docs/field_optimization/iot_rice_source_screen.json",
+    "candidate_rows": 300,
+    "cross_source_visual_candidates": 25,
+    "admitted": 0
+  },
+  "latest_rice_capture_audit": {
+    "evidence": "docs/field_optimization/master_rice_capture_audit.json",
+    "geometry_supported_train_val_pairs": 2,
+    "other_timestamp_candidates": 4,
+    "frozen_membership_changed": false
+  },
+  "icar_rice_preflight": {
+    "catalog": "https://aikosh.indiaai.gov.in/home/datasets/details/crop_disease_and_insect_pest_image_dataset_for_rice_and_maize.html",
+    "download_requires_login": true,
+    "downloaded": false
   }
 }

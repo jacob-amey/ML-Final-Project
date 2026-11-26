@@ -296,7 +296,20 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
     doc.add_paragraph("The prepared release retains 84,269 images and all 177 labels from the 90,574-image master. The audit excluded 6,305 files for documented issues including identical content, transformed duplicates, conflicting label groups and invalid inputs. Each included row has a stable content ID, label, source and split. Source paths and available leaf IDs support traceability. Physical specimen IDs are missing for many files.")
     table(doc, ["Split", "Images", "Purpose"], [("Training", "59,008", "Fit weights, class weights and RGB statistics"),
           ("Validation", "16,836", "Select training recipes and checkpoints"), ("Reserved test", "8,425", "Score the frozen model and references")], [1.2, .75, 4.55])
-    doc.add_paragraph("Known or inferred related images stay in one split. The audit checks exact bytes, decoded image orientation variants, available leaf IDs and related-view candidates. A supplemental review inspected 792 remaining representatives. Candidate screening cannot establish independence for unidentified plants or undiscovered edits. Training support ranges from 4 to 5,116 images per class. Twenty-six classes have fewer than 30 training images.")
+    if include_rice_training:
+        audit = read(docs / "field_optimization/master_rice_capture_audit.json")
+        base = audit["validation_sensitivity"]["published_validation"]
+        screened = audit["validation_sensitivity"]["exclude_geometry_supported_repeats"]
+        count = base["sample_count"] - screened["sample_count"]
+        doc.add_paragraph(
+            "Recorded groups stay in one split. The audit checks bytes, orientation, leaf IDs and related views. "
+            f"A later timestamp review found {count} likely cross-split rice repeats with matching image geometry. "
+            f"Excluding them from validation changes macro-F1 by {screened['macro_f1'] - base['macro_f1']:+.5f}. "
+            "The frozen split remains the course record. Training support ranges from 4 to 5,116 photos per class. "
+            "Twenty-six classes have fewer than 30 training photos."
+        )
+    else:
+        doc.add_paragraph("Known or inferred related images stay in one split. The audit checks exact bytes, decoded image orientation variants, available leaf IDs and related-view candidates. A supplemental review inspected 792 remaining representatives. Candidate screening cannot establish independence for unidentified plants or undiscovered edits. Training support ranges from 4 to 5,116 images per class. Twenty-six classes have fewer than 30 training images.")
     figure(doc, docs / "figures/class_distribution.png", "Figure 1. Training images per class. The release keeps all labels, including those with sparse support.", 5.8)
 
     heading(doc, "Custom CNN and Training")
