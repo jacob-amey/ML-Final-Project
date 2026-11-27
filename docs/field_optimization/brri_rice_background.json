@@ -1,0 +1,251 @@
+{
+  "threshold": "Perimeter RGB min >=245, max-min <= 12, sampled at long side 310 pixels",
+  "samples": {
+    "Healthy": [
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_5.jpg",
+        "near_white_fraction": 0.0,
+        "near_white_border_fraction": 0.0
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_203.jpg",
+        "near_white_fraction": 0.8723805951487872,
+        "near_white_border_fraction": 0.9463028169014085
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_141.jpg",
+        "near_white_fraction": 0.8549219562955255,
+        "near_white_border_fraction": 0.9274193548387096
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_349.jpg",
+        "near_white_fraction": 0.8393440860215053,
+        "near_white_border_fraction": 0.921311475409836
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_354.jpg",
+        "near_white_fraction": 0.0,
+        "near_white_border_fraction": 0.0
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_35.jpg",
+        "near_white_fraction": 0.8294896485315358,
+        "near_white_border_fraction": 0.9299307958477508
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_412.jpg",
+        "near_white_fraction": 0.8758133739443444,
+        "near_white_border_fraction": 0.9576427255985267
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_257.jpg",
+        "near_white_fraction": 0.0,
+        "near_white_border_fraction": 0.0
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_223.jpg",
+        "near_white_fraction": 0.0,
+        "near_white_border_fraction": 0.0
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_180.jpg",
+        "near_white_fraction": 0.6431945889698231,
+        "near_white_border_fraction": 0.8274193548387097
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_128.jpg",
+        "near_white_fraction": 0.893735691987513,
+        "near_white_border_fraction": 0.9508064516129032
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_396.jpg",
+        "near_white_fraction": 0.6215816857440166,
+        "near_white_border_fraction": 0.7895161290322581
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_41.jpg",
+        "near_white_fraction": 0.7308012486992715,
+        "near_white_border_fraction": 0.8653225806451613
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_270.jpg",
+        "near_white_fraction": 0.8540374609781478,
+        "near_white_border_fraction": 0.9330645161290323
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_202.jpg",
+        "near_white_fraction": 0.9136524453694068,
+        "near_white_border_fraction": 0.9637096774193549
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_216.jpg",
+        "near_white_fraction": 0.844630593132154,
+        "near_white_border_fraction": 0.9209677419354839
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_525.jpg",
+        "near_white_fraction": 0.767856399583767,
+        "near_white_border_fraction": 0.8838709677419355
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_298.jpg",
+        "near_white_fraction": 0.8459625390218523,
+        "near_white_border_fraction": 0.9225806451612903
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_403.jpg",
+        "near_white_fraction": 0.0,
+        "near_white_border_fraction": 0.0
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_380.jpg",
+        "near_white_fraction": 0.7150156087408949,
+        "near_white_border_fraction": 0.8580645161290322
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_214.jpg",
+        "near_white_fraction": 0.9041103017689907,
+        "near_white_border_fraction": 0.9540322580645161
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_146.jpg",
+        "near_white_fraction": 0.7926118626430801,
+        "near_white_border_fraction": 0.8935483870967742
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_311.jpg",
+        "near_white_fraction": 0.7703629032258065,
+        "near_white_border_fraction": 0.8690909090909091
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Healthy/HL_29.jpg",
+        "near_white_fraction": 0.8428971393791844,
+        "near_white_border_fraction": 0.9365217391304348
+      }
+    ],
+    "Leaf Scald": [
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_209.jpg",
+        "near_white_fraction": 0.9141448569689592,
+        "near_white_border_fraction": 0.9504347826086956
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_229.jpg",
+        "near_white_fraction": 0.871789802289282,
+        "near_white_border_fraction": 0.9411290322580645
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_406.jpg",
+        "near_white_fraction": 0.9144115890083632,
+        "near_white_border_fraction": 0.9610266159695817
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_179.jpg",
+        "near_white_fraction": 0.8917169614984392,
+        "near_white_border_fraction": 0.9580645161290322
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_301.jpg",
+        "near_white_fraction": 0.9440998959417274,
+        "near_white_border_fraction": 0.9629032258064516
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_148.jpg",
+        "near_white_fraction": 0.846888657648283,
+        "near_white_border_fraction": 0.9201612903225806
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_397.jpg",
+        "near_white_fraction": 0.9323100936524453,
+        "near_white_border_fraction": 0.9564516129032258
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_53.jpg",
+        "near_white_fraction": 0.8981581685744017,
+        "near_white_border_fraction": 0.9475806451612904
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_191.jpg",
+        "near_white_fraction": 0.9155983350676379,
+        "near_white_border_fraction": 0.9637096774193549
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_114.jpg",
+        "near_white_fraction": 0.8503850156087409,
+        "near_white_border_fraction": 0.9354838709677419
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_296.jpg",
+        "near_white_fraction": 0.8950780437044745,
+        "near_white_border_fraction": 0.9532258064516129
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Leaf Scald/LS_250.jpg",
+        "near_white_fraction": 0.8646409989594173,
+        "near_white_border_fraction": 0.9354838709677419
+      }
+    ],
+    "Rice Blast": [
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_259.jpg",
+        "near_white_fraction": 0.8741831425598335,
+        "near_white_border_fraction": 0.942741935483871
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_135.jpg",
+        "near_white_fraction": 0.8155983350676379,
+        "near_white_border_fraction": 0.910483870967742
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_276.jpg",
+        "near_white_fraction": 0.8089698231009366,
+        "near_white_border_fraction": 0.9064516129032258
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_25.jpg",
+        "near_white_fraction": 0.0,
+        "near_white_border_fraction": 0.0
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_4.jpg",
+        "near_white_fraction": 0.0,
+        "near_white_border_fraction": 0.0
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_204.jpg",
+        "near_white_fraction": 0.8423829344432883,
+        "near_white_border_fraction": 0.9209677419354839
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_532.jpg",
+        "near_white_fraction": 0.8108428720083246,
+        "near_white_border_fraction": 0.907258064516129
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_609.jpg",
+        "near_white_fraction": 0.8319146722164412,
+        "near_white_border_fraction": 0.9201612903225806
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_553.jpg",
+        "near_white_fraction": 0.8478543947913584,
+        "near_white_border_fraction": 0.9460227272727273
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_81.jpg",
+        "near_white_fraction": 0.8463995837669095,
+        "near_white_border_fraction": 0.9241935483870968
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_126.jpg",
+        "near_white_fraction": 0.8080228928199792,
+        "near_white_border_fraction": 0.9032258064516129
+      },
+      {
+        "member": "Rice Dataset/Original Dataset/Rice Blast/RB_246.jpg",
+        "near_white_fraction": 0.8336316337148804,
+        "near_white_border_fraction": 0.9233870967741935
+      }
+    ]
+  }
+}

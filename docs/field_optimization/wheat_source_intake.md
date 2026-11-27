@@ -102,6 +102,12 @@ The extracted app reproduced the cucumber error and the correct stripe-rust
 suggestion on `train/images/5.jpg`. The API matched every ordered score
 from standalone inference on both original images.
 
+Both example scenes show overlapping leaves and several small annotated
+regions. The stripe-rust mask covers less than one percent of the original
+image in 21 of 25 scenes. The CNN ranked the annotation first on seven of
+those 21 and on one of the four larger-mask scenes. Mask area alone had
+little descriptive value in this limited collection.
+
 In the original master split, the same model ranked wheat yellow rust first
 on 261/289 validation photos and predicted wheat on 284/289. There are
 1,011 wheat yellow-rust training files. The large difference between the

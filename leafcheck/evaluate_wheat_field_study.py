@@ -98,6 +98,7 @@ def compare(run, output):
     results, wheat_rows = {}, {}
     for name in ("deployed", *ARMS):
         validation, state = None, None
+        hashes = {}
         if name == "deployed":
             predictor = Predictor(ARTIFACT, device)
         else:
@@ -110,7 +111,13 @@ def compare(run, output):
             if predictor.metadata["selected_epoch"] != state["best"]["epoch"]:
                 raise ValueError(f"Selected epoch mismatch for {name}")
             predictor.scoring_model = PredictionScores(predictor.model, POLICY).to(device).eval()
-            metrics, _ = evaluate(predictor.scoring_model, cached, predictor.spec, device, predictor.classes, 128)
+            metrics, predictions = evaluate(predictor.scoring_model, cached, predictor.spec, device, predictor.classes,
+                                            128, keep_predictions=True)
+            master_csv = output / f"{name}-master-validation-predictions.csv"
+            master_metrics = output / f"{name}-master-validation-metrics.json"
+            write_csv(master_csv, predictions)
+            atomic_json(master_metrics, metrics)
+            hashes.update(master=sha256(master_csv), master_metrics=sha256(master_metrics))
             validation = {k: metrics[k] for k in ("accuracy", "macro_f1", "loss", "correct", "sample_count")}
             validation["wheat_per_class"] = [r for r in metrics["per_class"] if r["class_name"].startswith("wheat__")]
             validation["wheat_macro_f1"] = mean(r["f1"] for r in validation["wheat_per_class"])
@@ -119,7 +126,6 @@ def compare(run, output):
         wheat_metrics, wheat_predictions = wheat_score(predictor, wheat)
         wheat_rows[name] = wheat_predictions
         rice_metrics, rice_predictions = field_score(predictor, rice)
-        hashes = {}
         for source, predictions in (("wheat", wheat_predictions), ("rice", rice_predictions)):
             path = output / f"{name}-{source}-predictions.csv"
             write_csv(path, predictions)
