@@ -51,6 +51,31 @@ to 1.149 in mean RGB intensity on the 0–255 scale.
 [Audit receipt](paddy_doctor_release.json) ·
 [Training membership](../../data/manifests/leafcheck_paddy_doctor_training_v1.json).
 
+## Framing measurements
+
+A validation-only appearance audit found a measurable framing difference
+for both target conditions. It summarizes the fraction of perimeter
+pixels within 12 intensity levels of the median color of each RGB channel.
+Samples near each group median show isolated leaves on muted backgrounds
+in master validation and leaves among foliage in the separate collections.
+
+| Source and label | Images | Median perimeter fraction | Correct frozen predictions | Wrong crop |
+| --- | ---: | ---: | ---: | ---: |
+| Master validation, brown spot | 131 | 0.487 | 92 | 0 |
+| Master validation, healthy | 298 | 0.625 | 266 | 0 |
+| Hasan, brown spot | 52 | 0.094 | 0 | 36 |
+| Hasan, healthy | 34 | 0.079 | 0 | 26 |
+| BanglaRiceLeaf, healthy | 54 | 0.103 | 0 | 18 |
+| Paddy Doctor preview, brown spot | 24 | 0.040 | — | — |
+| Paddy Doctor preview, healthy | 24 | 0.034 | — | — |
+
+The image border provides a reproducible framing proxy. Disease severity,
+capture distance, label definitions and group composition can differ
+alongside it. The audit supports the rationale for adding real field
+scenes. The primary effect estimate comes from the matched training run.
+
+[Measurement record](rice_framing_audit.json).
+
 ## Registered learning comparison
 
 Use the same 160-pixel custom residual CNN, random seed 434 and twelve

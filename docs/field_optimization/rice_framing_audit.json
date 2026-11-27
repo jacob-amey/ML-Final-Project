@@ -1,0 +1,89 @@
+{
+  "recorded_utc": "2026-11-27T18:05:25.825311+00:00",
+  "rows_sha256": "bc82dfc7b5391edd9d71b68b9cb69befe49b3a6d88d85e4a10d213a379edc982",
+  "method": "EXIF-corrected RGB thumbnail with long side up to 256. Near-uniform requires 85% of perimeter pixels within 12 RGB levels of each channel median. White and black require 50% of perimeter pixels at or above 245 or at or below 15 in every channel with channel spread \u226412.",
+  "scope": "Image appearance and existing prediction counts only. A border is a framing proxy rather than a verified background or a causal signal. Rows may share specimens.",
+  "by_source_and_label": {
+    "master_validation/rice__brown_spot": {
+      "support": 131,
+      "known_or_proxy_groups": 131,
+      "near_uniform_perimeter": 9,
+      "mostly_white_perimeter": 3,
+      "mostly_black_perimeter": 0,
+      "median_perimeter_near_median": 0.48663101604278075,
+      "scored": 131,
+      "correct": 92,
+      "wrong_crop": 0
+    },
+    "master_validation/rice__healthy": {
+      "support": 298,
+      "known_or_proxy_groups": 298,
+      "near_uniform_perimeter": 32,
+      "mostly_white_perimeter": 0,
+      "mostly_black_perimeter": 0,
+      "median_perimeter_near_median": 0.6245098039215686,
+      "scored": 298,
+      "correct": 266,
+      "wrong_crop": 0
+    },
+    "banglarice/rice__healthy": {
+      "support": 54,
+      "known_or_proxy_groups": 54,
+      "near_uniform_perimeter": 0,
+      "mostly_white_perimeter": 0,
+      "mostly_black_perimeter": 0,
+      "median_perimeter_near_median": 0.10257847533632286,
+      "scored": 54,
+      "correct": 0,
+      "wrong_crop": 18
+    },
+    "hasan/rice__brown_spot": {
+      "support": 52,
+      "known_or_proxy_groups": 4,
+      "near_uniform_perimeter": 0,
+      "mostly_white_perimeter": 0,
+      "mostly_black_perimeter": 0,
+      "median_perimeter_near_median": 0.09360986547085201,
+      "scored": 52,
+      "correct": 0,
+      "wrong_crop": 36
+    },
+    "hasan/rice__healthy": {
+      "support": 34,
+      "known_or_proxy_groups": 2,
+      "near_uniform_perimeter": 0,
+      "mostly_white_perimeter": 0,
+      "mostly_black_perimeter": 0,
+      "median_perimeter_near_median": 0.0790839205637412,
+      "scored": 34,
+      "correct": 0,
+      "wrong_crop": 26
+    },
+    "paddy_preview/rice__brown_spot": {
+      "support": 24,
+      "known_or_proxy_groups": 8,
+      "near_uniform_perimeter": 0,
+      "mostly_white_perimeter": 0,
+      "mostly_black_perimeter": 0,
+      "median_perimeter_near_median": 0.04035874439461883,
+      "scored": 0,
+      "correct": 0,
+      "wrong_crop": 0
+    },
+    "paddy_preview/rice__healthy": {
+      "support": 24,
+      "known_or_proxy_groups": 8,
+      "near_uniform_perimeter": 0,
+      "mostly_white_perimeter": 0,
+      "mostly_black_perimeter": 0,
+      "median_perimeter_near_median": 0.034192825112107625,
+      "scored": 0,
+      "correct": 0,
+      "wrong_crop": 0
+    }
+  },
+  "master_predictions_sha256": "7ecbc2c71603d8ef2efc999f5a8e38f8490d1b9c2970c1c9b60636a6ecd920d5",
+  "field_predictions_sha256": "47f78bdd1194d12a9e5e121427a24a9d3d9b3466530fc1bc943e0c7873cf0791",
+  "new_model_inference": false,
+  "holdouts_used": false
+}
