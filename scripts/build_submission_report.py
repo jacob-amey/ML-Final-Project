@@ -256,7 +256,7 @@ def tomato_transfer(doc, docs, freeze, include_crop_head=False):
 def build(artifact, output, include_field_followup=False, include_tomato_transfer=False,
           include_crop_head=False, include_field_v8=False, include_field_v9=False, include_field_v10=False,
           include_seasonal_corn=False, include_feature_style=False, include_bean_rust=False,
-          include_rice_diagnostic=False, include_rice_training=False):
+          include_rice_diagnostic=False, include_rice_training=False, include_wheat_diagnostic=False):
     freeze = read(artifact / "freeze.json")
     manifest = read(artifact / "artifact.json")
     assert all(manifest[key] for key in ("final_evaluation_complete", "reference_evaluation_complete", "supplementary_evaluation_complete"))
@@ -352,6 +352,26 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
     table(doc, ["Demo example", "Reference label", "CNN prediction", "Score"], [(r["purpose"].capitalize(), pretty(r["actual_class"]), pretty(r["predicted_class"]), f"{r['score']:.6f}") for r in examples], [1.15, 2.2, 2.25, .9])
     doc.add_paragraph("The browser sends JPEG or PNG bytes to the local Python server. The server checks format and size, converts the photo to orientation-corrected RGB and runs each available model. JavaScript renders the returned labels and scores. The final loader verifies bundle hashes and reads the selected checkpoint reference.")
     doc.add_paragraph(f"The frozen CNN checkpoint is {latency['checkpoint_bytes']:,} bytes. On the tested Mac, CPU inference including image preparation had median latency {latency['p50_ms']:.1f} ms and 95th percentile {latency['p95_ms']:.1f} ms over {latency['timed_calls']} timed calls. The fresh extracted application’s four-model HTTP requests had median {app['http_latency']['p50_ms']:.1f} ms. Browser and API checks covered actual photos and unreadable uploads.")
+    if include_wheat_diagnostic:
+        evidence = docs / "field_optimization"
+        wheat = read(evidence / "nwrd_wheat_diagnostic_result.json")
+        uploads = read(evidence / "nwrd_wheat_packaged_upload.json")
+        camera = read(evidence / "camera_ready_verification.json")
+        delivered = camera["delivered_25mp_faster"]
+        assert freeze["checkpoint_sha256"] == wheat["checkpoint_sha256"] == uploads["checkpoint_sha256"] == delivered["checkpoint_sha256"]
+        assert uploads["archive_sha256"] == delivered["archive_sha256"]
+        assert all(row["max_absolute_score_difference"] == 0.0 for row in uploads["cases"])
+        diagnostic = wheat["total"]
+        benchmark = camera["benchmark"]["results"]["camera"]
+        assert benchmark["all_four_labels_and_scores_equal"]
+        medians = benchmark["median_ms"]
+        doc.add_paragraph(
+            f"On {diagnostic['support']} NUST field scenes with stripe-rust masks [30], the frozen CNN ranked the annotated "
+            f"condition first {diagnostic['target_top1']} times, and named wheat {diagnostic['correct_crop']} times. "
+            "The scenes can contain multiple conditions. The updated demo accepts 25-megapixel images. For one native camera "
+            f"JPEG, median local upload time fell from {medians['level6']/1000:.2f} to {medians['level1']/1000:.2f} s "
+            "at the same pixel limit, with identical scores. Two additional browser uploads matched standalone inference."
+        )
     doc.add_heading("Discussion and Next Step", level=2)
     doc.add_paragraph("The gap between accuracy and macro-F1 matters for rare conditions. Some inherited labels describe broad symptoms, and predictions can be sensitive to background and camera conditions. The score ranks supported categories and is uncalibrated. LeafCheck produces one label per photo and cannot establish a diagnosis or reliably identify unfamiliar inputs. Add independently collected, verified photos with specimen and session IDs for rare and poorly represented categories before making stronger field claims.")
 
@@ -539,7 +559,11 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
     if include_tomato_transfer:
         doc.add_paragraph("[12] M. S. Khan, K. Nisa, I. Ahmad, M. Zubair, and K. Alshammari, “PlantCity: A comprehensive image based on multi crop leaves in Pakistan,” Data Brief, art. 112130, 2025. doi: 10.1016/j.dib.2025.112130.")
     if include_crop_head:
-        doc.add_paragraph("[13] P. M. Kwabena et al., “Dataset for Crop Pest and Disease Detection,” Mendeley Data, v1, 2023. doi: 10.17632/bwh3zbpkpv.1.")
+        citation = "[13] P. M. Kwabena et al., “Dataset for Crop Pest and Disease Detection,” Mendeley Data, v1, 2023. "
+        if include_wheat_diagnostic:
+            add_link(doc.add_paragraph(citation), "DOI", "https://doi.org/10.17632/bwh3zbpkpv.1")
+        else:
+            doc.add_paragraph(citation + "doi: 10.17632/bwh3zbpkpv.1.")
         citation = "[14] N. Tilahun, “Potato Leaf (Healthy and Late Blight),” Mendeley Data, v1, 2020. "
         if include_rice_training:
             add_link(doc.add_paragraph(citation), "Dataset DOI", "https://doi.org/10.17632/v4w72bsts5.1")
@@ -562,7 +586,11 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
         else:
             doc.add_paragraph("[19] Google, “Open Images V7,” dataset and image metadata. [Online]. Available: https://storage.googleapis.com/openimages/web/download_v7.html")
         if include_field_v9:
-            doc.add_paragraph("[20] J. Johnson, “Sample dataset for enhanced field-based detection of potato blight,” Mendeley Data, v1, 2025. doi: 10.17632/pbnw43s6kt.1.")
+            citation = "[20] J. Johnson, “Sample dataset for enhanced field-based detection of potato blight,” Mendeley Data, v1, 2025. "
+            if include_wheat_diagnostic:
+                add_link(doc.add_paragraph(citation), "DOI", "https://doi.org/10.17632/pbnw43s6kt.1")
+            else:
+                doc.add_paragraph(citation + "doi: 10.17632/pbnw43s6kt.1.")
         if include_field_v10:
             if include_rice_diagnostic:
                 ref = doc.add_paragraph("[21] H. Craze, “Diseases of maize in the field,” Univ. Pretoria, 2022. ")
@@ -592,6 +620,9 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
             add_link(reference, "Dataset DOI", "https://doi.org/10.17632/hx6f852hw4.1")
             reference = doc.add_paragraph("[29] A. B. S. Mahi et al., “BanglaRiceLeaf,” Harvard Dataverse, ver. 2.1. ")
             add_link(reference, "Dataset DOI", "https://doi.org/10.7910/DVN/XAOBYW")
+        if include_wheat_diagnostic:
+            reference = doc.add_paragraph("[30] H. Anwar and F. Shafait, “NUST Wheat Rust Disease Dataset,” Zenodo, ver. 1.0. ")
+            add_link(reference, "Dataset DOI", "https://doi.org/10.5281/zenodo.21672928")
         for paragraph in doc.paragraphs[reference_start:]:
             paragraph.paragraph_format.space_after = Pt(0 if include_feature_style else 1 if include_field_v10 else 1.5 if include_field_v9 else 4)
             if include_field_v10:
@@ -615,8 +646,10 @@ if __name__ == "__main__":
     parser.add_argument("--include-bean-rust", action="store_true")
     parser.add_argument("--include-rice-diagnostic", action="store_true")
     parser.add_argument("--include-rice-training", action="store_true")
+    parser.add_argument("--include-wheat-diagnostic", action="store_true")
     arguments = parser.parse_args()
-    rice_diagnostic = arguments.include_rice_diagnostic or arguments.include_rice_training
+    rice_training = arguments.include_rice_training or arguments.include_wheat_diagnostic
+    rice_diagnostic = arguments.include_rice_diagnostic or rice_training
     bean_rust = arguments.include_bean_rust or rice_diagnostic
     feature_style = arguments.include_feature_style or bean_rust
     seasonal = arguments.include_seasonal_corn or feature_style
@@ -627,4 +660,4 @@ if __name__ == "__main__":
     tomato = arguments.include_tomato_transfer or crop_head
     build(arguments.artifact, arguments.output,
           arguments.include_field_followup or tomato, tomato, crop_head, field_v8, field_v9, field_v10,
-          seasonal, feature_style, bean_rust, rice_diagnostic, arguments.include_rice_training)
+          seasonal, feature_style, bean_rust, rice_diagnostic, rice_training, arguments.include_wheat_diagnostic)

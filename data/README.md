@@ -369,3 +369,18 @@ the archive reconciliation, exact source IDs, two condition labels and overlap
 screen. Restore the established releases and the Pretoria originals, then use
 `.venv/bin/python scripts/prepare_decafia_holdout.py`. Keep the resulting
 `leafcheck_decafia_v2` release outside fitting and routine validation.
+
+### Wheat field development and training
+
+The [wheat source audit](../docs/field_optimization/wheat_source_intake.md)
+records the source, label mapping and duplicate checks for two separate
+collections. Long et al. contributes 489 publisher-verified images of
+healthy wheat, brown rust and yellow rust as training-only additions. NUST
+contributes 25 positive-mask stripe-rust development scenes. Preserve
+the NUST publisher test outside the study. Positive masks give a stripe-rust
+presence annotation for the whole image and can coexist with other symptoms.
+
+Use the [matched study instructions](../docs/field_optimization/wheat_field_training_study.md)
+to restore the public files, verify the training manifests and resume the
+control and treatment runs. These sources and configs leave the frozen
+59,008/16,836/8,425 course membership unchanged.

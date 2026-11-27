@@ -65,6 +65,19 @@ def wheat_score(predictor, rows):
     return metrics, predictions
 
 
+def paired_changes(reference, candidate):
+    if [r["sha256"] for r in reference] != [r["sha256"] for r in candidate]:
+        raise ValueError("The paired wheat predictions do not use the same originals")
+    target = Counter()
+    crop = Counter()
+    for before, after in zip(reference, candidate, strict=True):
+        target[(before["predicted"] == TARGET, after["predicted"] == TARGET)] += 1
+        crop[(before["predicted"].startswith("wheat__"), after["predicted"].startswith("wheat__"))] += 1
+    return {name: {"became_correct": counts[False, True], "became_incorrect": counts[True, False],
+                   "both_correct": counts[True, True], "both_incorrect": counts[False, False]}
+            for name, counts in (("target", target), ("crop", crop))}
+
+
 def compare(run, output):
     output.mkdir(parents=True, exist_ok=True)
     result = output / "result.json"
@@ -82,7 +95,7 @@ def compare(run, output):
     if shared[0] != shared[1]:
         raise ValueError("The two training recipes differ beyond the registered intervention")
 
-    results = {}
+    results, wheat_rows = {}, {}
     for name in ("deployed", *ARMS):
         validation, state = None, None
         if name == "deployed":
@@ -104,6 +117,7 @@ def compare(run, output):
         if predictor.classes != frozen["classes"]:
             raise ValueError(f"Class ordering changed for {name}")
         wheat_metrics, wheat_predictions = wheat_score(predictor, wheat)
+        wheat_rows[name] = wheat_predictions
         rice_metrics, rice_predictions = field_score(predictor, rice)
         hashes = {}
         for source, predictions in (("wheat", wheat_predictions), ("rice", rice_predictions)):
@@ -136,6 +150,8 @@ def compare(run, output):
               "rice_transfer": differences["rice_mean_f1"] >= limits["min_rice_mean_f1_delta"]}
     atomic_json(result, {"recorded_utc": utc_now(), "plan_sha256": sha256(PLAN), "device": str(device),
                         "master_fingerprint": frozen["fingerprint"], "results": results, "differences": differences,
+                        "paired_wheat_changes": {name: paired_changes(wheat_rows[name], wheat_rows["new_field"])
+                                                 for name in ("matched_repeat", "deployed")},
                         "checks": checks, "advance": all(checks.values()), "deployment_changed": False,
                         "course_test_opened": False, "publisher_test_opened": False})
     print(differences, checks, flush=True)

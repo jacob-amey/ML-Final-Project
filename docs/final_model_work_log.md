@@ -814,3 +814,22 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   model retained the same 177 scores.
   [Source audit](field_optimization/wheat_source_intake.md) ·
   [Delivery checks](field_optimization/camera_ready_verification.json)
+
+### Wheat field diagnostic and matched scratch training
+
+- The frozen CNN ranked stripe rust first on 8/25 NUST positive-mask
+  development scenes and chose the wrong crop on 12/25. Supplying wheat
+  offline recovered five stripe-rust ranks. Two real files reproduced a
+  correct suggestion and a wrong-crop suggestion in the extracted demo.
+  All 177 API scores matched standalone inference on both files.
+- Verified 489 Long collection images against publisher bytes. Cleared
+  239 yellow-rust, 128 brown-rust and 122 healthy wheat files for one
+  training-only source. The matched run compares the same label exposure
+  with and without the new photos. It keeps a fixed 12-epoch budget and
+  monitors agreed master, NUST and rice development criteria.
+- Rev13 adds the completed NUST diagnostic and measured camera upload
+  changes to the report. The original course evaluation, combined archive
+  and frozen checkpoint remain identified separately.
+  [Study protocol](field_optimization/wheat_field_training_study.md) ·
+  [Upload evidence](field_optimization/nwrd_wheat_packaged_upload.json) ·
+  [Report verification](field_optimization/report_wheat_diagnostic_verification.json)
