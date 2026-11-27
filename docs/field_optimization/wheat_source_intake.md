@@ -63,3 +63,29 @@ estimate disease accuracy on the collection.
 
 [Packaged verification and timings](camera_ready_verification.json) ·
 [Archive identity](camera_ready_archive.json).
+
+## Registered NUST wheat diagnostic
+
+A positive stripe-rust mask supports a presence check for the fixed
+`wheat__yellow_rust` output. The field scenes can show several leaves and
+conditions. This diagnostic tracks rank, crop and suggestion behavior. It
+cannot estimate performance on healthy plants or generalize beyond this
+source. The crop-supplied replay is offline and keeps all inherited wheat
+conditions. The endpoint continues to use automatic crop classification.
+
+Use the publisher's 90 training image and mask pairs for intake only.
+Require a positive binary mask with matching dimensions, exact source bytes,
+known date, and the app's file and pixel limits. Screen raw bytes, corrected
+frame-zero pixels and near repeats against protected sources and within the
+candidate set. Use at most 12 originals per recorded day, ranked by image
+hash. Preserve the 10 publisher test images outside the study. Exclude the
+camera fixture already replayed in the upload investigation. Exclude one
+mismatched mask. The JPEG-only intake excluded MPO camera photos. The final
+intake restores these files using the same frame-zero policy as the app.
+The corrected 25-photo membership spans three days and is pinned before any
+cohort predictions. [Registered membership](../../data/manifests/leafcheck_nwrd_wheat_diagnostic_v1.json).
+
+```sh
+.venv/bin/python scripts/prepare_nwrd_wheat_diagnostic.py --output data/processed/leafcheck_nwrd_wheat_diagnostic_v1
+.venv/bin/python -m leafcheck.nwrd_wheat_diagnostic --output runs/field_v14/nwrd-wheat-diagnostic
+```

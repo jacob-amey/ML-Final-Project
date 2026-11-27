@@ -1,0 +1,2062 @@
+{
+  "source_pin_sha256": "5a06ba276909992ff17403e0b7dac4036ccd1c731f19eba1790b0ab282bba812",
+  "base_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "capture_days": {
+    "2022:03:11": 12,
+    "2022:03:04": 12,
+    "2022:02:17": 1
+  },
+  "records": [
+    {
+      "member": "train/images/100.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:35:05",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "033a5f2ac0e42c0b2b9325cc86260378319150b150a36f08114f83d9d7e6968c",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 59445,
+      "mask_fraction": 0.0037327519169560184,
+      "bytes": 2992082,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/033a5f2ac0e42c0b2b9325cc86260378319150b150a36f08114f83d9d7e6968c.jpg"
+    },
+    {
+      "member": "train/images/71.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:45:09",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "062e35926bccdb0d95574f462bb214f2c318cb3e9921031c1fd343c21c32e9ca",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 28212,
+      "mask_fraction": 0.0017715265721450616,
+      "bytes": 5902392,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/062e35926bccdb0d95574f462bb214f2c318cb3e9921031c1fd343c21c32e9ca.jpg"
+    },
+    {
+      "member": "train/images/92.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:21:50",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "0e8b51499d4c332b9e3374fdad4f766bd14d1de30f910b5b657bb3e97d793845",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 344632,
+      "mask_fraction": 0.021640604906121397,
+      "bytes": 5262558,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/0e8b51499d4c332b9e3374fdad4f766bd14d1de30f910b5b657bb3e97d793845.jpg"
+    },
+    {
+      "member": "train/images/128.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:56:58",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "0eddc6a29f41d01ce5752919038659dcab1dcaafc57310c82b4eb08b9802edf2",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 9843,
+      "mask_fraction": 0.0006180751470871913,
+      "bytes": 5828144,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/0eddc6a29f41d01ce5752919038659dcab1dcaafc57310c82b4eb08b9802edf2.jpg"
+    },
+    {
+      "member": "train/images/72.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:45:16",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "0f58edd22ce547f54c801200bc78dbfe92ae27a9e371578a29cce4d6ee0820da",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 34732,
+      "mask_fraction": 0.0021809393486368314,
+      "bytes": 6355832,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/0f58edd22ce547f54c801200bc78dbfe92ae27a9e371578a29cce4d6ee0820da.jpg"
+    },
+    {
+      "member": "train/images/99.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:38:21",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "155538eae924cd1ae4279117f432b21aeb8604fb94eed33b8ccb75d88e1cc831",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 13101,
+      "mask_fraction": 0.000822655948591821,
+      "bytes": 6822549,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/155538eae924cd1ae4279117f432b21aeb8604fb94eed33b8ccb75d88e1cc831.jpg"
+    },
+    {
+      "member": "train/images/79.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:47:59",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "15fe756683f7381c4d08b09af6a77e8c96f1ba5fa62b426a7b9eda9d7d9bd89e",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 32807,
+      "mask_fraction": 0.002060062110178755,
+      "bytes": 4702887,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/15fe756683f7381c4d08b09af6a77e8c96f1ba5fa62b426a7b9eda9d7d9bd89e.jpg"
+    },
+    {
+      "member": "train/images/5.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:56:12",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "17a6d852a547805f1994b43f93c2d4ae119afd707df4a84efc5695f6a17a21fe",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 42647,
+      "mask_fraction": 0.0017722323803191489,
+      "bytes": 6731411,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/17a6d852a547805f1994b43f93c2d4ae119afd707df4a84efc5695f6a17a21fe.jpg"
+    },
+    {
+      "member": "train/images/87.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:14:01",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "1a038bf6dd8f64f1ccc5460ba76e7273e26e5b5b3ee83988ed7fd0a011be0977",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 36705,
+      "mask_fraction": 0.002304830668885031,
+      "bytes": 6492966,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/1a038bf6dd8f64f1ccc5460ba76e7273e26e5b5b3ee83988ed7fd0a011be0977.jpg"
+    },
+    {
+      "member": "train/images/86.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:21:07",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "25c3d1c774ca51a07e2d6e67338c518e077e6b88dda3ab6a2922c8c921a13c8f",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 82065,
+      "mask_fraction": 0.0051531379605516976,
+      "bytes": 6259674,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/25c3d1c774ca51a07e2d6e67338c518e077e6b88dda3ab6a2922c8c921a13c8f.jpg"
+    },
+    {
+      "member": "train/images/27.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:05:22",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "26cb84967f62df8364ccd0b204e66fd4d452b7f4aa2f5352a0c48e5144e6ce63",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 111703,
+      "mask_fraction": 0.004641913231382979,
+      "bytes": 7264172,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/26cb84967f62df8364ccd0b204e66fd4d452b7f4aa2f5352a0c48e5144e6ce63.jpg"
+    },
+    {
+      "member": "train/images/104.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:02:17 10:24:04",
+      "camera": "PAR-LX1M",
+      "group": "2022:02:17",
+      "sha256": "276cb73ac535e4cb107e7366aa017d28b667d93ae69cedebd960968e235e261d",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 27388,
+      "mask_fraction": 0.0017197848347479425,
+      "bytes": 7771372,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/276cb73ac535e4cb107e7366aa017d28b667d93ae69cedebd960968e235e261d.jpg"
+    },
+    {
+      "member": "train/images/7.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:58:22",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "304047e0abff2f3c66148e70622cc1f118b95283c93966febe248ab76252418f",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 54585,
+      "mask_fraction": 0.002268326130319149,
+      "bytes": 6104866,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/304047e0abff2f3c66148e70622cc1f118b95283c93966febe248ab76252418f.jpg"
+    },
+    {
+      "member": "train/images/26.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:07:12",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "30b0c5d77c2d8f981cf0743878afbf2f42c74716f3e45c83816590165f235a95",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 49109,
+      "mask_fraction": 0.002040766289893617,
+      "bytes": 7599003,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/30b0c5d77c2d8f981cf0743878afbf2f42c74716f3e45c83816590165f235a95.jpg"
+    },
+    {
+      "member": "train/images/139.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:34:20",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "3138480445c16265a3f4c439483312a333729ced242998541f4ea096c8dbf69f",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 161435,
+      "mask_fraction": 0.010137047787262089,
+      "bytes": 5146248,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/3138480445c16265a3f4c439483312a333729ced242998541f4ea096c8dbf69f.jpg"
+    },
+    {
+      "member": "train/images/76.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:47:39",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "318642a9e09d98c82a8ba81a935254a182313aa36ca0ae8df08dc4b5ff714756",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 31905,
+      "mask_fraction": 0.0020034224898726853,
+      "bytes": 5582334,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/318642a9e09d98c82a8ba81a935254a182313aa36ca0ae8df08dc4b5ff714756.jpg"
+    },
+    {
+      "member": "train/images/132.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 11:05:08",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "32222268671453e8b9ac90cd909699d806736188908e3ece034c6be90c956172",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 115307,
+      "mask_fraction": 0.007240515186953446,
+      "bytes": 4589223,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/32222268671453e8b9ac90cd909699d806736188908e3ece034c6be90c956172.jpg"
+    },
+    {
+      "member": "train/images/22.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:58:37",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "369d1dfb34b0279e61c9ee40aa149df30902a8531b4f1e6f60a34daab3e3bb56",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 7520,
+      "mask_fraction": 0.0003125,
+      "bytes": 6423913,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/369d1dfb34b0279e61c9ee40aa149df30902a8531b4f1e6f60a34daab3e3bb56.jpg"
+    },
+    {
+      "member": "train/images/57.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:55:56",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "3c7b87b344adbe0b214750a7bc5cce122459459d31a0e4b0e1f525ad175b8cff",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 25883,
+      "mask_fraction": 0.0010755900930851064,
+      "bytes": 6733781,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/3c7b87b344adbe0b214750a7bc5cce122459459d31a0e4b0e1f525ad175b8cff.jpg"
+    },
+    {
+      "member": "train/images/144.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:44:03",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "3e8287b63e9d964ad10d122755951ba226fdf86ccb2306c1081d0de2c86253a5",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 22993,
+      "mask_fraction": 0.0014438079708397635,
+      "bytes": 5913765,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/3e8287b63e9d964ad10d122755951ba226fdf86ccb2306c1081d0de2c86253a5.jpg"
+    },
+    {
+      "member": "train/images/10.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:00:01",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "3ea1bfefdb89b61b9aacbc4cd50b442cc2ab380cb53b9ef80c27ba3bb503c4ee",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 97191,
+      "mask_fraction": 0.004038854720744681,
+      "bytes": 6946041,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/3ea1bfefdb89b61b9aacbc4cd50b442cc2ab380cb53b9ef80c27ba3bb503c4ee.jpg"
+    },
+    {
+      "member": "train/images/110.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:53:44",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "3f32c47c99ddd7949dc4cf74f2fa9c3801c2b65b1a16e548d158b86eafff7a9a",
+      "size": [
+        2536,
+        4600
+      ],
+      "mask_size": [
+        2536,
+        4600
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 185243,
+      "mask_fraction": 0.015879423261555344,
+      "bytes": 4669777,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/3f32c47c99ddd7949dc4cf74f2fa9c3801c2b65b1a16e548d158b86eafff7a9a.jpg"
+    },
+    {
+      "member": "train/images/146.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:43:46",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "402d56ca66d26d548e0d81d10c5740a38c9a7e54519a04274fcc642628002798",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 66834,
+      "mask_fraction": 0.004196732132523148,
+      "bytes": 3327563,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/402d56ca66d26d548e0d81d10c5740a38c9a7e54519a04274fcc642628002798.jpg"
+    },
+    {
+      "member": "train/images/33.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:14:29",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "4212f5efc6494c7ab539d5a0283b0efbf71523a7650e51f35ef78768955d37a8",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 464810,
+      "mask_fraction": 0.019315575132978723,
+      "bytes": 7706034,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/4212f5efc6494c7ab539d5a0283b0efbf71523a7650e51f35ef78768955d37a8.jpg"
+    },
+    {
+      "member": "train/images/12.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:01:41",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "4c6da0e34454e2d98d824fcbccdfffcf54dd184b0ed43f68a97f1c0be0dcb573",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 9131,
+      "mask_fraction": 0.00037944647606382977,
+      "bytes": 7649224,
+      "path": "data/processed/leafcheck_nwrd_wheat_diagnostic_v1/images/4c6da0e34454e2d98d824fcbccdfffcf54dd184b0ed43f68a97f1c0be0dcb573.jpg"
+    }
+  ],
+  "excluded": [
+    {
+      "member": "train/images/24.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:55:27",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 666469,
+      "mask_fraction": 0.027695686502659574,
+      "bytes": 7181269,
+      "reason": "already_replayed_upload_fixture",
+      "related": ""
+    },
+    {
+      "member": "train/images/101.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "",
+      "camera": "",
+      "group": "unknown",
+      "sha256": "02c06fcce985f65f7029717845c7050a904b8240a0bdfb9f36102c6c489122d3",
+      "size": [
+        3612,
+        3456
+      ],
+      "mask_size": [
+        3593,
+        3435
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": null,
+      "mask_fraction": null,
+      "bytes": 5978822,
+      "reason": "mask_dimensions_or_mode_mismatch",
+      "related": ""
+    },
+    {
+      "member": "train/images/83.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:56:58",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "162e5764fc139587091ac2a25bc8dc32cc1107a099d240f718f31d52d46b39f8",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 9116,
+      "mask_fraction": 0.0005724243666409465,
+      "bytes": 5828144,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/128.jpg"
+    },
+    {
+      "member": "train/images/102.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "",
+      "camera": "",
+      "group": "unknown",
+      "sha256": "1f79463ea572181e5393c6b14a3a210fa6401c96d7ca41e7fd3886b154bbd2aa",
+      "size": [
+        4248,
+        2984
+      ],
+      "mask_size": [
+        4248,
+        2984
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 26058,
+      "mask_fraction": 0.002055690613592645,
+      "bytes": 5791698,
+      "reason": "no_capture_day",
+      "related": ""
+    },
+    {
+      "member": "train/images/69.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:44:36",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "250babfbb39a9fd3901a7f53d5bf5b5cf1aa22e45a48ae2dec82ee232d26c3f1",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 43545,
+      "mask_fraction": 0.0027343373239776233,
+      "bytes": 6145465,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/141.jpg"
+    },
+    {
+      "member": "train/images/78.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:47:49",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "473876f8b96f488531102f653c6f98207d78d8f01b2d14041de897376578928f",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 16512,
+      "mask_fraction": 0.0010368441358024692,
+      "bytes": 6694605,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/90.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:21:41",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "580da9cf1f0dbe24afc1c7c6372518c4a94fa156d09b769be1c906284e530861",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 152912,
+      "mask_fraction": 0.009601859889403291,
+      "bytes": 5087275,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/9.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:59:12",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "5a16105da23e4bc5ad13bf4e0506b9474a2d480d994229eaa9dbe62d3cf2b075",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 92498,
+      "mask_fraction": 0.0038438331117021276,
+      "bytes": 7586002,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/21.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:56:05",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "5c2f14c1410e7153fd5f47c95117e03ff8866c5fcbe211dba42c85507170b151",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 53959,
+      "mask_fraction": 0.0022423121675531916,
+      "bytes": 6431028,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/135.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:35:52",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "5e15d88755b52f21413285ec3a76063c5c9afc6e5c399474675fb1882e9e36f3",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 16594,
+      "mask_fraction": 0.00104199319219393,
+      "bytes": 6474807,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/120.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:55:13",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "645d79e78983de3a06478c4e77ec61f689ee162160f2b12d64832dc2f66c79cd",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 51439,
+      "mask_fraction": 0.003230028191711677,
+      "bytes": 6978177,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/141.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:44:36",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "69812520399633157ee078ddcb4ca930c52b3572b10a74004d530304466041b8",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 75918,
+      "mask_fraction": 0.004767147111304012,
+      "bytes": 6145465,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/84.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:56:12",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "6f80458586b7ed1c3bea05e3b6f334018e0274ce976cee1c3e7b96b29597ab6f",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 133455,
+      "mask_fraction": 0.008380089277102624,
+      "bytes": 7568909,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/30.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:16:14",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "70ef95c1185159fc6f0bbc5be7955f55a58ae6bd72fff7a8b8c199fc3006eb93",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 63972,
+      "mask_fraction": 0.002658410904255319,
+      "bytes": 6200337,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/111.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:53:49",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "7594f8c8e6eb7a83b0edffd337f00172c40ba6cbf2ae78d5fc19c87506aec917",
+      "size": [
+        4608,
+        2909
+      ],
+      "mask_size": [
+        4608,
+        2909
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 186816,
+      "mask_fraction": 0.013936633436461556,
+      "bytes": 4780116,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/75.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:47:33",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "77fb6c54951ef39a3edeadb0481519ecd62ea871abf19ce5d77452a6a091539d",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 15715,
+      "mask_fraction": 0.0009867978194122943,
+      "bytes": 5799662,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/58.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 09:54:10",
+      "camera": "NIKON D3200",
+      "group": "2022:03:11",
+      "sha256": "7d914af21d78f0c4796ac739e793552433a89a26751bdec9325f40e76b920f51",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 200544,
+      "mask_fraction": 0.00833377659574468,
+      "bytes": 6877585,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/130.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:55:33",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "7db82fcb8c9dfd3d3aa03ad4d8dfcff65f2e2699caefc105ac7f849ce608928f",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 66286,
+      "mask_fraction": 0.004162321365419238,
+      "bytes": 5927118,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/124.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:57:49",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "7f4c9ae0b1f08fbf32b3f975d5bdc42a96160045ae6248f943fb2babcde80a14",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 151596,
+      "mask_fraction": 0.009519223813657407,
+      "bytes": 5364228,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/64.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 09:55:24",
+      "camera": "NIKON D3200",
+      "group": "2022:03:11",
+      "sha256": "89064009976962372c79c1d93f0810b45f4eedb1056010a03331c68c9a190208",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 307969,
+      "mask_fraction": 0.012797913896276596,
+      "bytes": 7403875,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/2.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:56:35",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "8b47d8cf4aa0876e5e5c68001f22ab6b396912aac572bbe4f6e0423ac67bb018",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 28217,
+      "mask_fraction": 0.0011725814494680852,
+      "bytes": 6615038,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/137.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:35:05",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "8d808a9e4111ac13fb45a134fdc32c2f28e9dcfd6e32ddd576116475a8ad0254",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 82571,
+      "mask_fraction": 0.0051849114060892485,
+      "bytes": 2992082,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/100.jpg"
+    },
+    {
+      "member": "train/images/122.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:58:03",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "9117b96615723cc43000bea6276bf38bd896b42b64243bfd95d660d2c97fe57d",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 85380,
+      "mask_fraction": 0.005361297984182099,
+      "bytes": 6866193,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/60.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 09:54:37",
+      "camera": "NIKON D3200",
+      "group": "2022:03:11",
+      "sha256": "914d9fffe98ef755492d114748733735b9e397ad01438f8ea2eaed18a81fcd42",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 89221,
+      "mask_fraction": 0.0037076545877659573,
+      "bytes": 6322926,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/31.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:08:29",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "92b3655bedbfd1fb3f4465f76c5e317d1610ccbaa9505da4b55d660708bb80af",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 41970,
+      "mask_fraction": 0.0017440990691489362,
+      "bytes": 6919495,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/96.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:14:01",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "9dfb95a449c54d7924411d3bed5fc6bca9521e768e2cb0990ea0b789d144c439",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 39151,
+      "mask_fraction": 0.002458423253440072,
+      "bytes": 6492966,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/87.jpg"
+    },
+    {
+      "member": "train/images/15.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:08:52",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "a281c494f2b690a5b988a9401c0264caa709538bbf79263239aa05f0eca757a8",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 25371,
+      "mask_fraction": 0.0010543134973404254,
+      "bytes": 7399326,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/32.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:08:52",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "a281c494f2b690a5b988a9401c0264caa709538bbf79263239aa05f0eca757a8",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 40832,
+      "mask_fraction": 0.0016968085106382979,
+      "bytes": 7399326,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/15.jpg"
+    },
+    {
+      "member": "train/images/98.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:21:33",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "a90d047c72cad0a3931107413dd733d446859c3b7c0da633e263b685c70e8df9",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 50772,
+      "mask_fraction": 0.0031881450135030865,
+      "bytes": 7446319,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/91.jpg"
+    },
+    {
+      "member": "train/images/11.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:01:13",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "ab54fb85a3762f7bc78e1dfe622ada94fcc486d7dd4c389ebbf729a8ba48199f",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 31693,
+      "mask_fraction": 0.0013170295877659574,
+      "bytes": 7218585,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/131.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:55:29",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "add5eb8b06bed585b2434cb2c2733e39d804712222e13c4e4ec2a9b304aa5579",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 52125,
+      "mask_fraction": 0.0032731044439621914,
+      "bytes": 6305409,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/81.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:47:49",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "ae8212f7413b3dee33c001d8b35dcad052a87f5bfcda58d4795c5bd224bf0def",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 15727,
+      "mask_fraction": 0.000987551339859825,
+      "bytes": 6694605,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/78.jpg"
+    },
+    {
+      "member": "train/images/103.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "",
+      "camera": "",
+      "group": "unknown",
+      "sha256": "af8ee025228a25b34a107cd30f10f5629ab0ac04a9553d3d1bfd8c70b1db5ff2",
+      "size": [
+        3456,
+        3584
+      ],
+      "mask_size": [
+        3456,
+        3584
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 15575,
+      "mask_fraction": 0.0012574372468171296,
+      "bytes": 6178339,
+      "reason": "no_capture_day",
+      "related": ""
+    },
+    {
+      "member": "train/images/142.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:44:27",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "b176342fae8a372d69c98f3bea6341589fea474719bf217c1f2a15d8abbe903b",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 55763,
+      "mask_fraction": 0.0035015467263052984,
+      "bytes": 5833644,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/93.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:22:07",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "b26214bc5f31390abaab841e4803bddf8229eb3218efd0d0ec927652d8b40132",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 37393,
+      "mask_fraction": 0.0023480325078768004,
+      "bytes": 5205929,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/73.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:47:15",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "b3700ee8e06c7a2543a2c2fee9b47367ac80b0a1a5be3bc0fa69d14c2beca369",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 12682,
+      "mask_fraction": 0.0007963455262988683,
+      "bytes": 7063729,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/118.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:55:25",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "b4f7d0aeca109eb887b5b584371dc9308526ea68b65956bc3e2917130a45432f",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 106977,
+      "mask_fraction": 0.006717446409625772,
+      "bytes": 5285925,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/19.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:55:05",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "bb760d00201eb28205e2bd1728b8b0e81458dd1b92711bf9e4cd655eeb5a3177",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 719154,
+      "mask_fraction": 0.029885056515957447,
+      "bytes": 7554806,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/114.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:54:16",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "bea2de1df516e222cd4bd6bed065c5eecb2d80cecfd047ad23ffce782ece4ab5",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 57499,
+      "mask_fraction": 0.0036105560177147633,
+      "bytes": 4960698,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/91.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:21:33",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "c552dc2a0fee6f9275dc8b8842f52949199d07b382b1aaf8c5a96e931e27c021",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 74118,
+      "mask_fraction": 0.004654119044174383,
+      "bytes": 7446319,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/95.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:22:30",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "c68590616d72ab973f2a1671524d372dc22eb141b65c6875670ccc753a7a4535",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 322792,
+      "mask_fraction": 0.020269197691615226,
+      "bytes": 5577158,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/109.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:53:41",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "c93d5a8e2c61a2df23e1a6e05ea96c78354ab03f8245a5e62b5ab94eec76defd",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 265621,
+      "mask_fraction": 0.016679237899466307,
+      "bytes": 5942912,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/134.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:36:11",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "c98dbebb0af2999d1a41017f145dc5fcba35642c2b026bcd027756d071da1648",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 31378,
+      "mask_fraction": 0.0019703303835519547,
+      "bytes": 6489508,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/121.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:55:17",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "c9e2a4ca9096eb5c4a7d130f920c195d481ff0bb7c2dbdfeccc72c1e68822f93",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 118220,
+      "mask_fraction": 0.007423432275591564,
+      "bytes": 5754762,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/119.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:55:19",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "cb842216aedb6a59117426b70bbe20bfbdec8c1110fc5b8bd82906ec666cf5cf",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 97472,
+      "mask_fraction": 0.0061205954218107,
+      "bytes": 5290228,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/3.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 11:08:36",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "d25d26c013eb4f40d808c1e9570eb965deb9a43f646806dd227815b8f7158417",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 116132,
+      "mask_fraction": 0.004825964095744681,
+      "bytes": 7702174,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/13.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 09:56:27",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "d395b3058dca6a277991328d653b2a34953b16dc372b64c57d69a5fa501ec671",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 20000,
+      "mask_fraction": 0.0008311170212765958,
+      "bytes": 6928129,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/14.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:16:21",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "d873165ab894b00afe677dc1af15bfabcafa31655fa7a35501dac8bbc56fb8ad",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 62034,
+      "mask_fraction": 0.002577875664893617,
+      "bytes": 6329738,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/150.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:43:20",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "def49cfd46dddf817f8e5db8e46bfcbb960bb9623886d19f79a3be3d82486afc",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 53584,
+      "mask_fraction": 0.0033647199717078188,
+      "bytes": 6592135,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/113.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:54:22",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "df3c6a3252fef2ca46c08ef76bc00f685ad888020423dd2aa2a9f560b08b58d9",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 54854,
+      "mask_fraction": 0.0034444675524048355,
+      "bytes": 5564855,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/133.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 11:05:02",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "df446287367f68d16baa531e623b16795b77bbf9c97131af02b3e9f93674662e",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 55017,
+      "mask_fraction": 0.00345470287181713,
+      "bytes": 4288930,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/88.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:13:57",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "df4ec7b75eecef2be4e05b3fd9c71453a8443e363e52218ef0c13eb4b12047b2",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 33101,
+      "mask_fraction": 0.0020785233611432612,
+      "bytes": 6550103,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/145.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:43:56",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "e172b54da9406e81a0ff2332a43df1ad513c2c8e74b2c89a1e6ccb97cab3fbaa",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 37428,
+      "mask_fraction": 0.0023502302758487653,
+      "bytes": 5431465,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/149.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:38:21",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "e5f8b274ff763300645ad80421685cbb39d5a212a032314251441985c8233757",
+      "size": [
+        3424,
+        3968
+      ],
+      "mask_size": [
+        3424,
+        3968
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 18993,
+      "mask_fraction": 0.001397938767146518,
+      "bytes": 5683193,
+      "reason": "new_cluster_repeated_view",
+      "related": "nwrd:train/images/99.jpg"
+    },
+    {
+      "member": "train/images/85.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:21:09",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "e6eae1531b438d42316130334528750c00b0ec1a81ddb336494407102fa22d7d",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 129087,
+      "mask_fraction": 0.008105807834201388,
+      "bytes": 7352778,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/61.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 09:54:50",
+      "camera": "NIKON D3200",
+      "group": "2022:03:11",
+      "sha256": "e73b3af780231f4b24b965b024225755740dd1a2cee0ed98de2b56e8536ea2d2",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 88890,
+      "mask_fraction": 0.00369389960106383,
+      "bytes": 6898132,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/74.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:47:19",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "efaba47b58adb10f7a1d7053b4bdfd1ebb4c82a3d225455cee6eb35f86ac9bc9",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 13098,
+      "mask_fraction": 0.0008224675684799383,
+      "bytes": 6948707,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/94.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 11:22:37",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "f00dcf749b3069ee9dc7a46c9200d4660ec55e385ec9bd3d77a8b383da9625d4",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 310770,
+      "mask_fraction": 0.019514295789930556,
+      "bytes": 3990348,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/140.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:34:17",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "f03fc406cdb9b4f433d9197da2938bf3711318ce6917e2645b85a2e0adf1760d",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 100091,
+      "mask_fraction": 0.006285051259484311,
+      "bytes": 4785828,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/117.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:53:52",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "f08c90eb393e673b402126362613ca1b5e2048549b100890a24dd14c8b13aa67",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 378725,
+      "mask_fraction": 0.02378141929092721,
+      "bytes": 5396788,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/138.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:36:45",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "f11cecfa031dec3f9ea049fa82f4b0c817ee57277e638b2516d157623757b392",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 408716,
+      "mask_fraction": 0.025664655269418725,
+      "bytes": 2736717,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/129.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:55:36",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "f5dfe534efbd057732fad9b2ab2c4186a84fbc3bd2be457d227e1aa2761cc9d5",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 96478,
+      "mask_fraction": 0.006058178811406893,
+      "bytes": 5854195,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/136.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:11 10:35:14",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:11",
+      "sha256": "f7343bfa10d4fa9bd3e8ef1f586d95e77c7c9b70a805cb7658c30e57de7e61d4",
+      "size": [
+        4608,
+        3456
+      ],
+      "mask_size": [
+        4608,
+        3456
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 84315,
+      "mask_fraction": 0.005294423044463734,
+      "bytes": 2901579,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/28.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:07:36",
+      "camera": "NIKON D3200",
+      "group": "2022:03:04",
+      "sha256": "fa12ce140d5a630092b50c913a17e86b5ab6e777a1cf709e2555a6904d4a22b8",
+      "size": [
+        6016,
+        4000
+      ],
+      "mask_size": [
+        6016,
+        4000
+      ],
+      "format": "MPO",
+      "frames": 2,
+      "mask_pixels": 137896,
+      "mask_fraction": 0.005730385638297872,
+      "bytes": 7274747,
+      "reason": "capture_day_quota",
+      "related": ""
+    },
+    {
+      "member": "train/images/125.jpg",
+      "class_name": "wheat__yellow_rust",
+      "date": "2022:03:04 10:57:42",
+      "camera": "PAR-LX1M",
+      "group": "2022:03:04",
+      "sha256": "ff7340c1fd45bd0991ea3294c15778649c54354bb9c931eefc083e0464f26f55",
+      "size": [
+        3456,
+        4608
+      ],
+      "mask_size": [
+        3456,
+        4608
+      ],
+      "format": "JPEG",
+      "frames": 1,
+      "mask_pixels": 92823,
+      "mask_fraction": 0.005828669041763117,
+      "bytes": 6293282,
+      "reason": "capture_day_quota",
+      "related": ""
+    }
+  ],
+  "visual_radius": 4,
+  "test_members_used": 0,
+  "role": "source-specific positive-mask development diagnostic only, zero training role",
+  "target": "Presence of visible stripe rust annotation in wheat scene. No healthy negatives or exclusive single-leaf labels."
+}
