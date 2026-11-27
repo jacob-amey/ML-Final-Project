@@ -5,6 +5,11 @@ time limit. Open the slides and stage the installed demo in advance. Keep one
 authorized JPEG or PNG ready for file selection. The two included fixtures
 work offline if a personal photo is unavailable.
 
+For the current rehearsal, use `artifacts/LeafCheck-camera-ready-demo-v2.zip`
+and the packaged launcher. This archive retains the model and scores from
+the original course submission and accepts photos up to 25 megapixels.
+The button becomes available when the selected preview is ready.
+
 | Elapsed | Speaker | What to show |
 | --- | --- | --- |
 | 0:00–1:00 | Jacob | Define the one-photo task and inherited labels. Show the 177-label grouped split and why known related images stay together. |
@@ -40,6 +45,11 @@ explanation for the model’s choice.
 - **What is a 98.2% model score?** It is an uncalibrated score used to rank the
   supported inherited labels. The saved mistake illustrates that a high score
   can accompany an incorrect prediction.
+- **Why keep the course model after the wheat trial?** Adding screened wheat
+  photos helped overall validation in the matched 12-epoch study. The target
+  field count only tied deployment and the wheat classes lost validation
+  macro-F1. The release or model changes were governed by the fixed decision
+  criteria before training. [Completed wheat comparison](field_optimization/wheat_field_training_study.md).
 
 Local technical rehearsal was verified. Student rehearsal and attendance
 await the teammates’ confirmation.

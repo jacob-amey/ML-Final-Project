@@ -76,6 +76,13 @@ scenes. The primary effect estimate comes from the matched training run.
 
 [Measurement record](rice_framing_audit.json).
 
+The [Indian Rice Disease Dataset](https://doi.org/10.21227/4rmf-gd63)
+is a separate brown-spot and healthy collection, annotated by domain
+experts. Its public catalog declares CC BY 4.0 and lists a 24.02 MB
+sample archive and an annotation CSV. The publisher requires a login to
+retrieve the files. It remains a candidate for a separate confirmation
+source, with image overlap and available capture groups still to verify.
+
 ## Registered learning comparison
 
 Use the same 160-pixel custom residual CNN, random seed 434 and twelve

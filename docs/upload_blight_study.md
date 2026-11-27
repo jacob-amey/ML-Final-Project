@@ -76,6 +76,14 @@ diagnoses and the specific causes of their predictions remain unverified.
 | Sheikh validation PNG `a4cc9c83…` | Tomato early blight | Rice leaf blast, 94.8%, verified in API |
 | Banu `IMG_6758.jpg`, 4284 × 5712 | Tomato late blight | Rejected both times. API response corrected from generic HTTP 400 to HTTP 413 with the existing 24-megapixel limit. |
 
+The current 25-megapixel package accepts that same 4.0 MB Banu original.
+The browser displayed its native 4,284 × 5,712 preview and the final CNN
+withheld a suggestion. Standalone and API inference agreed on all 177
+scores. The internal top rank was cherry leaf spot at 21.4%. The two
+three-label pilots displayed early blight at 61.7% and 80.4%. These are
+observations for one field-development photo under the Banu source label.
+[Exact upload replay](field_optimization/tomato_native_upload_replay.json).
+
 The Bugwood photo is attributed to Edward Sikora, Auburn University,
 Bugwood.org, CC BY 3.0. [Catalog source](https://www.ipmimages.org/browse/image/1568028)
 

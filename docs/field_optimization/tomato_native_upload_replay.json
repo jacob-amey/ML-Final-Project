@@ -1,0 +1,56 @@
+{
+  "recorded_utc": "2026-11-27T18:12:40.361982+00:00",
+  "app_revision": "1057c2fd63ee1a12",
+  "archive_sha256": "7ffc39c07a7846a685811850bbabf95d3b9afbf3eed5289afec31846a20c2bcd",
+  "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "source": "https://data.mendeley.com/datasets/sd5m3mgvvx/1",
+  "source_file": "IMG_6758.jpg",
+  "source_credit": "Ayesha Banu and Riad Hossain, CC BY 4.0",
+  "source_role": "Already-scored field development fixture. App functionality replay.",
+  "inherited_label": "tomato__late_blight",
+  "image_sha256": "6fb3fbb49bce4e3ba7a25bea54de0189d0fccecb93ffff0352b399c500918f5a",
+  "bytes": 4008491,
+  "dimensions": [
+    4284,
+    5712
+  ],
+  "pixels": 24470208,
+  "previous_browser": {
+    "file_sha256": "6fb3fbb49bce4e3ba7a25bea54de0189d0fccecb93ffff0352b399c500918f5a",
+    "check": "oversized original",
+    "observed": "Choose a photo at 24 megapixels or less. Export a smaller copy if needed.",
+    "compare_enabled": false
+  },
+  "previous_evidence_sha256": "34349c781bb5d0c594e4ccefb88e31fc21696c3605b57396f38a585cd214c76f",
+  "http_status": 200,
+  "api_score_difference": 0.0,
+  "full_scores_compared": 177,
+  "http_wall_seconds_during_training": 1.7323947080003563,
+  "browser": {
+    "native_preview_dimensions_visible": true,
+    "comparison_completed": true,
+    "final_result": "Uncertain result",
+    "small_cnn": "Early blight, 61.7%",
+    "starter_300": "Tomato, early blight, 80.4%",
+    "create_ml": "Tomato, Septoria leaf spot, 55.4%"
+  },
+  "models": {
+    "final177": {
+      "label": "cherry__leaf_spot",
+      "score": 0.2136528193950653,
+      "decision": "uncertain"
+    },
+    "cnn": {
+      "label": "early_blight",
+      "score": 0.6172240376472473
+    },
+    "starter300": {
+      "label": "tomato__early_blight",
+      "score": 0.8035851716995239
+    },
+    "createml": {
+      "label": "tomato__septoria_leaf_spot",
+      "score": 0.5536447167396545
+    }
+  }
+}
