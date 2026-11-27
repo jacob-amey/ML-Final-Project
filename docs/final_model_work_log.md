@@ -850,3 +850,20 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   the 24.06-megapixel wheat fixture.
   [Archive](field_optimization/upload_selection_archive.json) ·
   [Reproducible verification](field_optimization/upload_selection_verification.json)
+
+### Wheat selection and Paddy Doctor training
+
+- Both 12-epoch wheat arms completed and reloaded. The 489 new photos
+  raised matched master validation macro-F1 from 0.481938 to 0.499599.
+  Stripe-rust top ranks on NUST rose from 6/25 to 8/25 and wrong crops
+  fell from 16 to 13. The deployed model already scored 8/25 and made 12
+  wrong-crop predictions. Master wheat macro-F1 fell by 0.017831. The
+  candidate missed three advancement guards, so the app retains its
+  published model. [Paired wheat result](field_optimization/wheat_field_study_result.json).
+- The BRRI sample had isolated leaves against plain backgrounds and
+  remains outside the field experiment. The separate Paddy Doctor
+  release supplied 800 screened photographs across healthy and brown
+  spot from a natural field collection. Their training role stays
+  separate from the earlier development sources. The matching runs use
+  59,808 examples per epoch and remain under one local accelerator owner.
+  [Paddy Doctor protocol](field_optimization/paddy_doctor_field_study.md).

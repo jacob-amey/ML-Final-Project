@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T17:48:21.450978+00:00",
+  "updated_utc": "2026-11-27T18:01:24.248939+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -19,7 +19,8 @@
     "runs/field_v13/rice-study",
     "runs/field_v13/rice-centers",
     "runs/field_v13/rice-regions/evaluation",
-    "runs/field_v14/nwrd-wheat-diagnostic"
+    "runs/field_v14/nwrd-wheat-diagnostic",
+    "runs/field_v14/wheat-study"
   ],
   "active_training": true,
   "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev13.docx",
@@ -36,8 +37,8 @@
     "Hossain",
     "CoffeeLeaf-CO v2"
   ],
-  "best_next_question": "Does adding independently sourced field photos of wheat improve stripe-rust retrieval compared with equal exposure to the same labels?",
-  "next_action": "Verify the running wheat comparison and execute the resulting decision. The next independent rice trial is preregistered and waits for the accelerator.",
+  "best_next_question": "Does the screened Paddy Doctor input improve healthy rice and brown-spot transfer under matched label exposure?",
+  "next_action": "Monitor the Paddy Doctor control, treatment, and validation. Reconcile completed outputs before the registered acceptance decision.",
   "latest_demo": "artifacts/LeafCheck-camera-ready-demo-v2.zip",
   "demo_sha256": "7ffc39c07a7846a685811850bbabf95d3b9afbf3eed5289afec31846a20c2bcd",
   "latest_potato_result": {
@@ -209,18 +210,16 @@
     "camera_http_median_speedup_fraction": 0.311941489814467
   },
   "active_experiment": {
-    "run": "runs/field_v14/wheat-study",
-    "plan": "configs/leafcheck_wheat_field_study_v1.json",
-    "plan_sha256": "2a849633385e56e2e6fe456adb065bae06c46a3cee0469580f98ed851151b760",
+    "run": "runs/field_v14/paddy-study",
+    "plan": "configs/leafcheck_paddy_field_study_v1.json",
+    "plan_sha256": "612707b8d3d507fe575cec295fb677e321294cfac1662b888bbf59b61a77cfcb",
     "device": "mps",
-    "local_owner": "screen 16571.leafcheck-wheat-study",
-    "trainer_at_check": 17407,
-    "active_arm_at_check": "new_field",
-    "checkpoint": "runs/field_v14/wheat-study/new_field/last.pt",
-    "resume_command": ".venv/bin/python scripts/run_wheat_field_study.py --run runs/field_v14/wheat-study",
-    "driver_log": "runs/field_v14/wheat-study/driver.log",
-    "recovery": "Confirm the registered owner stopped before invoking the same command. The driver reuses complete arms and resumes incomplete arms from last.pt.",
-    "completed_control_hash": "61bc6120e719e52d0de46686845971bd69dcbba5bd52c9fc43742b4d3611c64e"
+    "local_owner": "screen 18340.leafcheck-paddy-study",
+    "trainer_at_check": 18345,
+    "active_arm_at_check": "matched_repeat",
+    "checkpoint": "runs/field_v14/paddy-study/matched_repeat/last.pt",
+    "resume_command": ".venv/bin/python scripts/run_paddy_field_study.py --run runs/field_v14/paddy-study",
+    "driver_log": "runs/field_v14/paddy-study/driver.log"
   },
   "latest_nwrd_diagnostic": {
     "evidence": "docs/field_optimization/nwrd_wheat_diagnostic_result.json",
@@ -237,16 +236,16 @@
     "website_tests_passed": 20,
     "upload_state_tests_passed": 5
   },
-  "next_registered_experiment": {
-    "plan": "configs/leafcheck_paddy_field_study_v1.json",
-    "plan_sha256": "612707b8d3d507fe575cec295fb677e321294cfac1662b888bbf59b61a77cfcb",
-    "run": "runs/field_v14/paddy-study",
-    "source_count": 800,
-    "source_role": "experimental training only",
-    "run_command": ".venv/bin/python scripts/run_paddy_field_study.py --run runs/field_v14/paddy-study"
-  },
   "latest_rice_intake": {
     "brri": "docs/field_optimization/brri_rice_preflight.json",
     "paddy_doctor": "docs/field_optimization/paddy_doctor_release.json"
+  },
+  "latest_wheat_study": {
+    "evidence": "docs/field_optimization/wheat_field_study_result.json",
+    "control_master_macro_f1": 0.48193806733218797,
+    "addition_master_macro_f1": 0.4995986151987896,
+    "addition_nust_top1": 8,
+    "nust_size": 25,
+    "advanced": false
   }
 }

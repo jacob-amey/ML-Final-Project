@@ -59,3 +59,46 @@ Use it once in a new reproduction checkout. If registered configuration
 files are already present, the builder can verify them when restoring the
 training archive. The run command uses one writer, reloads completed work,
 and resumes incomplete training from the saved optimizer and random states.
+
+## Verified result and decision
+
+Both arms completed 12 epochs and 5,580 optimizer updates on the Mac's MPS
+device. The control took 19.99 minutes and the Long addition took 19.62
+minutes. Both retained epoch 12 and passed checkpoint reload. The table uses
+the same eight-view scoring policy in all rows. The deployed reference had
+the longer course training schedule and 224-pixel inputs.
+
+| Model | Master validation macro-F1 | Master correct / 16,836 | Master wheat macro-F1 | NUST stripe rust first / 25 | NUST wrong crop / 25 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Deployed course reference | 0.649221 | 15,111 | — | 8 | 12 |
+| Same-label repeat control | 0.481938 | 13,688 | 0.529131 | 6 | 16 |
+| Long field addition | 0.499599 | 13,839 | 0.511300 | 8 | 13 |
+
+Master accuracy gained 0.90 percentage points and cross-entropy fell from
+0.67129 to 0.62999 with the new photos. The wheat mean fell by 0.01783.
+Healthy wheat F1 changed from 0.9064 to 0.8786 and brown rust from 0.8000 to
+0.7830. The smallest-support wheat labels contributed some of the largest
+changes. Bacterial leaf streak fell from 0.0909 to zero on 21 validation
+images. Head scab gained 0.0652 on 56 images and stem rust gained 0.0643 on
+28 images. Per-class outcomes remain noisy for rare labels.
+
+Three stripe-rust scenes changed from incorrect to correct and one changed
+from correct to incorrect relative to the matched control. The two net
+gains came from one capture day. Relative to the deployed model, four scenes
+became correct and four became incorrect. Top-three stripe-rust retrieval
+was 8/25 for the control, 12/25 for the candidate and 15/25 for deployment.
+The rice guard improved by 0.02741 mean source macro-F1 against the control.
+This result describes one small positive-mask wheat collection.
+
+The candidate missed three preregistered guards. Its stripe-rust count
+gained two over the required four and tied the deployed reference against
+a required three additional hits. The wheat validation decline exceeded the
+0.010 limit. The full-data deployed reference remains in the app. Research
+continues with the separate [Paddy Doctor comparison](paddy_doctor_field_study.md).
+
+The [result receipt](wheat_field_study_result.json) contains both checkpoint
+hashes, training status, every guard, the paired changes and prediction
+hashes. Recompute the counts and macro-F1 from `comparison/` in the run
+folder. Use the 16,836 master validation IDs, 25 registered NUST images and
+257 registered rice images. The course and publisher test sets stay sealed
+from this experiment.
