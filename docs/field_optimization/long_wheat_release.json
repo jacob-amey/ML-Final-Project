@@ -1,0 +1,17 @@
+{
+  "version": "leafcheck_long_wheat_training_v1",
+  "base_release": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "candidates": 489,
+  "files_sha256": {
+    "manifest.csv": "cc7da307082dd050ea7e276fa67179712295f6995638f08de3b07a440b067241",
+    "source.json": "24ee48db296e9933d06efa0882ab6f1acca6bed430e019c9408939860d969bf3",
+    "source_files.csv": "39d7b7a9909d74bc31249f097c7d024bbf0e3799e7a194a14056c171a6744996"
+  },
+  "train_only_counts": {
+    "wheat__brown_rust": 128,
+    "wheat__healthy": 122,
+    "wheat__yellow_rust": 239
+  },
+  "exclusions": {},
+  "fingerprint": "79ab3d1bfad9f6b865c368f7cb6171de583e2d85e0c45cd7392c6d231efd8902"
+}

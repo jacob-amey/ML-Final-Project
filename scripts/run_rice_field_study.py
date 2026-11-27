@@ -20,7 +20,7 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def assert_no_writer(run):
+def assert_no_writer(run, evaluator):
     processes = subprocess.check_output(["ps", "-axo", "command"], text=True)
     for arm in ARMS:
         directory = run / arm
@@ -30,7 +30,7 @@ def assert_no_writer(run):
                    (row.endswith(marker) or marker + " " in row) for row in processes.splitlines()):
                 raise RuntimeError(f"Another trainer owns {directory}")
     for form in (run, run.relative_to(ROOT)):
-        if any(" -m leafcheck.evaluate_rice_field_study " in row and f" --run {form} " in row
+        if any(f" -m {evaluator} " in row and f" --run {form} " in row
                for row in processes.splitlines()):
             raise RuntimeError(f"Another evaluator owns {run}")
 
@@ -60,24 +60,24 @@ def finish_arm(run, arm, config):
         raise RuntimeError(f"{arm} is incomplete. Resume only after reviewing its checkpoint.")
 
 
-def run_study(run):
+def run_study(run, plan_path=PLAN, evaluator="leafcheck.evaluate_rice_field_study"):
     if not run.is_relative_to(ROOT):
         raise ValueError("Choose a local study run directory in the repository")
     run.mkdir(parents=True, exist_ok=True)
     with (run / ".sequence.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        assert_no_writer(run)
-        plan = read(PLAN)
+        assert_no_writer(run, evaluator)
+        plan = read(plan_path)
         result = run / "comparison/result.json"
         for arm in ARMS:
             finish_arm(run, arm, ROOT / plan["configs"][arm])
         if result.exists():
-            if read(result)["plan_sha256"] != sha256(PLAN):
+            if read(result)["plan_sha256"] != sha256(plan_path):
                 raise ValueError("Existing comparison uses a different registered plan")
             print(f"Reusing completed comparison at {result}", flush=True)
             return
         relative = str(run.relative_to(ROOT))
-        workflow.command(["-u", "-m", "leafcheck.evaluate_rice_field_study", "--run", relative,
+        workflow.command(["-u", "-m", evaluator, "--run", relative,
                           "--output", relative + "/comparison"], run / "comparison.log")
         if not result.is_file():
             raise RuntimeError("Evaluation ended without its result receipt")

@@ -1,0 +1,3441 @@
+{
+  "base_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "role": "experimental training only",
+  "source_split": "train",
+  "source": "Long et al. Wheat Disease Dataset Small, CC BY 4.0",
+  "source_fingerprint": "79ab3d1bfad9f6b865c368f7cb6171de583e2d85e0c45cd7392c6d231efd8902",
+  "class_names": [
+    "wheat__brown_rust",
+    "wheat__healthy",
+    "wheat__yellow_rust"
+  ],
+  "archive": {
+    "path": "data/processed/leafcheck_wheat_field_study_v1/training.zip",
+    "sha256": "8e6845f807d97ed4514f65000cc5e00a9ad0643e8149bb2539a8028d07c8dea9"
+  },
+  "members": [
+    {
+      "member": "train/wheat__brown_rust/0021b291f9bda69e6d2412864d02032060f8cc8fea37cba7dcf48eae56b4d1cd.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "0021b291f9bda69e6d2412864d02032060f8cc8fea37cba7dcf48eae56b4d1cd",
+      "source_locator": "BrownRust/BrownRust1206.png:BrownRust1206",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/0037a0cd495208ac516916f101a3b9fdcd99d76c1f6d1f71bb38d2ed02ef3ed9.png",
+      "class_name": "wheat__healthy",
+      "sha256": "0037a0cd495208ac516916f101a3b9fdcd99d76c1f6d1f71bb38d2ed02ef3ed9",
+      "source_locator": "Healthy/Healthy1019.png:Healthy1019",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/02539998575b62bc50c00e311a99ab6f4485a27e1c248fe3d291f91b883a318b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "02539998575b62bc50c00e311a99ab6f4485a27e1c248fe3d291f91b883a318b",
+      "source_locator": "YellowRust/YellowRust1295.png:YellowRust1295",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/030bee80b916f4d423b17de6c4f129e24956c0a1226a273e2c831d26081fc6c0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "030bee80b916f4d423b17de6c4f129e24956c0a1226a273e2c831d26081fc6c0",
+      "source_locator": "YellowRust/YellowRust3896.png:YellowRust3896",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/046df342f863b6be585f84321d897998bae54e8ec6a75cc981ce9e8aee0a62ef.png",
+      "class_name": "wheat__healthy",
+      "sha256": "046df342f863b6be585f84321d897998bae54e8ec6a75cc981ce9e8aee0a62ef",
+      "source_locator": "Healthy/Healthy1878.png:Healthy1878",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/05042640f203d4767c18344d4e4ce538bd345cb5fce7201487d1d827f623cf8c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "05042640f203d4767c18344d4e4ce538bd345cb5fce7201487d1d827f623cf8c",
+      "source_locator": "YellowRust/YellowRust1145.png:YellowRust1145",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/050bee7f078ee60836796c1228f83a12b85b3aa1f98ecc98b146aae1ca00f7ad.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "050bee7f078ee60836796c1228f83a12b85b3aa1f98ecc98b146aae1ca00f7ad",
+      "source_locator": "YellowRust/YellowRust132.png:YellowRust132",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/052c674021dc079ad8609d2007af5d021308bd5c92fef8d46eb3be193b6a9af3.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "052c674021dc079ad8609d2007af5d021308bd5c92fef8d46eb3be193b6a9af3",
+      "source_locator": "BrownRust/BrownRust1470.png:BrownRust1470",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/065c6d05c2d9fae47c005a50f8d687ca303ba271043653b8cace3bce3764364c.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "065c6d05c2d9fae47c005a50f8d687ca303ba271043653b8cace3bce3764364c",
+      "source_locator": "BrownRust/BrownRust949.png:BrownRust949",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/06feeae38d09a2519ab3b2a75d0b522d821f30f38352a2349f0425798e546ebc.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "06feeae38d09a2519ab3b2a75d0b522d821f30f38352a2349f0425798e546ebc",
+      "source_locator": "BrownRust/BrownRust1889.png:BrownRust1889",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/082682842e7a1621ada8ffbe6a6449dfcd1d01b069b3e64dc6ea48becdf53455.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "082682842e7a1621ada8ffbe6a6449dfcd1d01b069b3e64dc6ea48becdf53455",
+      "source_locator": "BrownRust/BrownRust1364.png:BrownRust1364",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/085f0b3fae9c92d79a7a2105708dd64ba9b886d6c8b48c3497b25cbaef0a5f4a.png",
+      "class_name": "wheat__healthy",
+      "sha256": "085f0b3fae9c92d79a7a2105708dd64ba9b886d6c8b48c3497b25cbaef0a5f4a",
+      "source_locator": "Healthy/Healthy1226.png:Healthy1226",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/088ae046d9c4539137b0b1f79ad566986d60c57106b02fb762d6b80c4e81b718.png",
+      "class_name": "wheat__healthy",
+      "sha256": "088ae046d9c4539137b0b1f79ad566986d60c57106b02fb762d6b80c4e81b718",
+      "source_locator": "Healthy/Healthy1065.png:Healthy1065",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/08d899379bf54521c0ad23863de8ae0010e982cf5b28cd932258ecd1524ad221.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "08d899379bf54521c0ad23863de8ae0010e982cf5b28cd932258ecd1524ad221",
+      "source_locator": "BrownRust/BrownRust793.png:BrownRust793",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/0996017bfe38e01787738e5e20668665bf5e86ed8715edb227a4d992b6b17701.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "0996017bfe38e01787738e5e20668665bf5e86ed8715edb227a4d992b6b17701",
+      "source_locator": "YellowRust/YellowRust4087.png:YellowRust4087",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/099c502dbb5531dc7d31cc0d79801efc95bdcbd435a37114c6dc94a8816114b1.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "099c502dbb5531dc7d31cc0d79801efc95bdcbd435a37114c6dc94a8816114b1",
+      "source_locator": "BrownRust/BrownRust2331.png:BrownRust2331",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/0a56ba3e7532457b89ea8a4dee57c5d2551dfe9a96025a6589a3a1bb8cbdea85.png",
+      "class_name": "wheat__healthy",
+      "sha256": "0a56ba3e7532457b89ea8a4dee57c5d2551dfe9a96025a6589a3a1bb8cbdea85",
+      "source_locator": "Healthy/Healthy1177.png:Healthy1177",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/0a7181e866877d76fba901d85b715956901bd0874d1cc192464285dc07d25fc6.png",
+      "class_name": "wheat__healthy",
+      "sha256": "0a7181e866877d76fba901d85b715956901bd0874d1cc192464285dc07d25fc6",
+      "source_locator": "Healthy/Healthy500.png:Healthy500",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/0a9ca23fe537bc849c1b0e03655570315884eb6a352a7a039fa5bb99f264f050.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "0a9ca23fe537bc849c1b0e03655570315884eb6a352a7a039fa5bb99f264f050",
+      "source_locator": "YellowRust/YellowRust2058.png:YellowRust2058",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/0abe0573a650a7040613cfea0d1686b5d3e1767e5f8ebc609743c41dead26a83.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "0abe0573a650a7040613cfea0d1686b5d3e1767e5f8ebc609743c41dead26a83",
+      "source_locator": "BrownRust/BrownRust1840.png:BrownRust1840",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/0af29e867f51e276c24b13c1e9d4e17b1b4898134a917200a68438d3a357b386.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "0af29e867f51e276c24b13c1e9d4e17b1b4898134a917200a68438d3a357b386",
+      "source_locator": "YellowRust/YellowRust198.png:YellowRust198",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/0c3eb72b02629ea7478105bbdf56fc7488237075420c5909ec9cc15c530eff98.png",
+      "class_name": "wheat__healthy",
+      "sha256": "0c3eb72b02629ea7478105bbdf56fc7488237075420c5909ec9cc15c530eff98",
+      "source_locator": "Healthy/Healthy692.png:Healthy692",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/0c873a2686b96bfe5b41bcd6590143c1492e13f751a5b9cd285defa3e8c6ba4c.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "0c873a2686b96bfe5b41bcd6590143c1492e13f751a5b9cd285defa3e8c6ba4c",
+      "source_locator": "BrownRust/BrownRust592.png:BrownRust592",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/0d1e20eab8c0f20b365ac8e17471a9e92b1331c00e76b63a43102fd9d9f1b061.png",
+      "class_name": "wheat__healthy",
+      "sha256": "0d1e20eab8c0f20b365ac8e17471a9e92b1331c00e76b63a43102fd9d9f1b061",
+      "source_locator": "Healthy/Healthy2037.png:Healthy2037",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/0da66b34fd94323224b64afadada6f1831fd8a278f36f89776bd56f9d848cb30.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "0da66b34fd94323224b64afadada6f1831fd8a278f36f89776bd56f9d848cb30",
+      "source_locator": "YellowRust/YellowRust1899.png:YellowRust1899",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/0dbcb03bbdfc5c01533c4cb469ae171d7393d10f4ca35d0865e139aae3e64ec2.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "0dbcb03bbdfc5c01533c4cb469ae171d7393d10f4ca35d0865e139aae3e64ec2",
+      "source_locator": "BrownRust/BrownRust763.png:BrownRust763",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/0e1f6905b1293df7977dc2ec8db2e0dce79c9973e97c80c3930e6bf80a79cd81.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "0e1f6905b1293df7977dc2ec8db2e0dce79c9973e97c80c3930e6bf80a79cd81",
+      "source_locator": "BrownRust/BrownRust2213.png:BrownRust2213",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/0e9d87f0eec95e1d09620c8161ccb3789e7d220c2b3e79a509ef7d5998aeb57c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "0e9d87f0eec95e1d09620c8161ccb3789e7d220c2b3e79a509ef7d5998aeb57c",
+      "source_locator": "YellowRust/YellowRust2513.png:YellowRust2513",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/0f537b7bd74de2d3c3cdf22a94475ba2d234c7d59e00e3a9a9a0d68ef4281317.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "0f537b7bd74de2d3c3cdf22a94475ba2d234c7d59e00e3a9a9a0d68ef4281317",
+      "source_locator": "YellowRust/YellowRust3523.png:YellowRust3523",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/0fa0fca950d3d626abfa026454e543a0f3797e3303a21801e24b99ea4f5ef28c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "0fa0fca950d3d626abfa026454e543a0f3797e3303a21801e24b99ea4f5ef28c",
+      "source_locator": "YellowRust/YellowRust2123.png:YellowRust2123",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/102af4bbea24651e351612a919728f1c23405a54eb630c6812aa47a1f62f54d3.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "102af4bbea24651e351612a919728f1c23405a54eb630c6812aa47a1f62f54d3",
+      "source_locator": "YellowRust/YellowRust300.png:YellowRust300",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/10323a40e9637c761ea8741978ed8434f1a85fb3d87b2d226c83d510110aba62.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "10323a40e9637c761ea8741978ed8434f1a85fb3d87b2d226c83d510110aba62",
+      "source_locator": "BrownRust/BrownRust523.png:BrownRust523",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/104fc9bc1edae118649442eea474c37740a258084a8ea2fd0e156970ca183672.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "104fc9bc1edae118649442eea474c37740a258084a8ea2fd0e156970ca183672",
+      "source_locator": "BrownRust/BrownRust1138.png:BrownRust1138",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/10609a78c45052de4ddc56ab61907fdcfd03a906fd2ee2b556cbfb4948bcfefc.png",
+      "class_name": "wheat__healthy",
+      "sha256": "10609a78c45052de4ddc56ab61907fdcfd03a906fd2ee2b556cbfb4948bcfefc",
+      "source_locator": "Healthy/Healthy538.png:Healthy538",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/10c865f2fc896eda39b13d852f1b21de4cb0b06e46509f527e74f6a1a93faff0.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "10c865f2fc896eda39b13d852f1b21de4cb0b06e46509f527e74f6a1a93faff0",
+      "source_locator": "BrownRust/BrownRust1823.png:BrownRust1823",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/112bb8da246adfde771469f94c687ec54bdbae5753002558845d5bf57338b824.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "112bb8da246adfde771469f94c687ec54bdbae5753002558845d5bf57338b824",
+      "source_locator": "BrownRust/BrownRust298.png:BrownRust298",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1149128d928bffbb22e2f70c3d25b01011d5d7f958ffddded011c1deb9fcb5ff.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1149128d928bffbb22e2f70c3d25b01011d5d7f958ffddded011c1deb9fcb5ff",
+      "source_locator": "Healthy/Healthy61.png:Healthy61",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/11538716a2a7071370a43a0badabaef496eeabf1aed88d823fec50aa3ea9b967.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "11538716a2a7071370a43a0badabaef496eeabf1aed88d823fec50aa3ea9b967",
+      "source_locator": "BrownRust/BrownRust1215.png:BrownRust1215",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1155ba4876dbeefb000fac24c14c191c3e800ebade2e95eb09386148d72a23e3.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1155ba4876dbeefb000fac24c14c191c3e800ebade2e95eb09386148d72a23e3",
+      "source_locator": "Healthy/Healthy1475.png:Healthy1475",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1157ec630ed485a3c189a293067b7772888dd23dbfb7fac6becc25015f6af8f6.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1157ec630ed485a3c189a293067b7772888dd23dbfb7fac6becc25015f6af8f6",
+      "source_locator": "Healthy/Healthy296.png:Healthy296",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1169e8b75ed739c1d72fa319c3d65a9b618e7c9fb7980cccf0409e99f862b61d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1169e8b75ed739c1d72fa319c3d65a9b618e7c9fb7980cccf0409e99f862b61d",
+      "source_locator": "YellowRust/YellowRust3037.png:YellowRust3037",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1172a9068e10b01ab51c3e3e8dfe1a0eaedf2a270128b62818b87204195a022b.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1172a9068e10b01ab51c3e3e8dfe1a0eaedf2a270128b62818b87204195a022b",
+      "source_locator": "Healthy/Healthy1784.png:Healthy1784",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/121d653db727674834ab097465149d2adec41cc8b8748539e298528e08b1f06b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "121d653db727674834ab097465149d2adec41cc8b8748539e298528e08b1f06b",
+      "source_locator": "YellowRust/YellowRust1175.png:YellowRust1175",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/138e11c6561a9da9e25ba137aa6b1edb6981491b0dd8d8861ff79f3a9a8a97d5.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "138e11c6561a9da9e25ba137aa6b1edb6981491b0dd8d8861ff79f3a9a8a97d5",
+      "source_locator": "YellowRust/YellowRust3004.png:YellowRust3004",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/13db5d6b3c89338ec629e5f6bcb2b709bb389a78670ffb5287286e9fe769865d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "13db5d6b3c89338ec629e5f6bcb2b709bb389a78670ffb5287286e9fe769865d",
+      "source_locator": "YellowRust/YellowRust2777.png:YellowRust2777",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/153d09a6f67b9ef90a37f3c8849af7ec21588f38f0021d9f5b24f25b10ea5128.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "153d09a6f67b9ef90a37f3c8849af7ec21588f38f0021d9f5b24f25b10ea5128",
+      "source_locator": "YellowRust/YellowRust1395.png:YellowRust1395",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/16973fcb6acaa646e03fb4b2e60103bf0e6fdf4650ac8ff1e8eac5ed3a32a52c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "16973fcb6acaa646e03fb4b2e60103bf0e6fdf4650ac8ff1e8eac5ed3a32a52c",
+      "source_locator": "YellowRust/YellowRust58.png:YellowRust58",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/16e76fd320ecfe7af31c011435c39fc562c1bcbf0408a77b180c112dceb78a9f.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "16e76fd320ecfe7af31c011435c39fc562c1bcbf0408a77b180c112dceb78a9f",
+      "source_locator": "YellowRust/YellowRust3658.png:YellowRust3658",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/17217c28bf52f1af0289925f7d1db810ddf29df7bba5dea6638e18a4447dceae.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "17217c28bf52f1af0289925f7d1db810ddf29df7bba5dea6638e18a4447dceae",
+      "source_locator": "YellowRust/YellowRust3821.png:YellowRust3821",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/17aa01e37c0dab859d7742238ae0343b88a6bc8cee69f128bc1e49bbf5dcc606.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "17aa01e37c0dab859d7742238ae0343b88a6bc8cee69f128bc1e49bbf5dcc606",
+      "source_locator": "YellowRust/YellowRust2542.png:YellowRust2542",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/189f0aaee1c5ffc3c86736459c7cc64acacd0bb7663ece7cd3fd88a187b5ada1.png",
+      "class_name": "wheat__healthy",
+      "sha256": "189f0aaee1c5ffc3c86736459c7cc64acacd0bb7663ece7cd3fd88a187b5ada1",
+      "source_locator": "Healthy/Healthy1201.png:Healthy1201",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/18a4e26b5fc784ae41303e8b374d23083b4fb19e38da3c33b6fac7bde8c4a7b6.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "18a4e26b5fc784ae41303e8b374d23083b4fb19e38da3c33b6fac7bde8c4a7b6",
+      "source_locator": "YellowRust/YellowRust1810.png:YellowRust1810",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/18ac1e0779a1d14426803afb88783426a75144db44641af6b6dc5c2a0990b39b.png",
+      "class_name": "wheat__healthy",
+      "sha256": "18ac1e0779a1d14426803afb88783426a75144db44641af6b6dc5c2a0990b39b",
+      "source_locator": "Healthy/Healthy2030.png:Healthy2030",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/18bcd68f34762b2618a2942839279ce1a141d93fac093faa1e7ef6d0f47de3c6.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "18bcd68f34762b2618a2942839279ce1a141d93fac093faa1e7ef6d0f47de3c6",
+      "source_locator": "YellowRust/YellowRust1744.png:YellowRust1744",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/18e1e9777bfb36439dd6dd9dba36a6c8027a9a99daae5e9c4e463cc7f13128e5.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "18e1e9777bfb36439dd6dd9dba36a6c8027a9a99daae5e9c4e463cc7f13128e5",
+      "source_locator": "YellowRust/YellowRust2201.png:YellowRust2201",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/19e14ffa44e109f99594a4a4a6f1daac5e2c348a88315b7b3e1fea11a67a7103.png",
+      "class_name": "wheat__healthy",
+      "sha256": "19e14ffa44e109f99594a4a4a6f1daac5e2c348a88315b7b3e1fea11a67a7103",
+      "source_locator": "Healthy/Healthy1961.png:Healthy1961",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1a05410225628d62a0b2d613ddf3d94119b6c129945c593258b895e06f52babe.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1a05410225628d62a0b2d613ddf3d94119b6c129945c593258b895e06f52babe",
+      "source_locator": "Healthy/Healthy14.png:Healthy14",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/1a4b54304a4d7f415d5923b0a577f5a9c654f70e59c06a53c831fd9bc73f975f.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "1a4b54304a4d7f415d5923b0a577f5a9c654f70e59c06a53c831fd9bc73f975f",
+      "source_locator": "BrownRust/BrownRust145.png:BrownRust145",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1ab9de1c471e124fafc4680108d989f930462a44a6104181ae0c2ec792da143c.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1ab9de1c471e124fafc4680108d989f930462a44a6104181ae0c2ec792da143c",
+      "source_locator": "Healthy/Healthy2254.png:Healthy2254",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1aff3102a472e771c380d6242bcd4250c098f57d8dfa636d902e56cb8ef154f0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1aff3102a472e771c380d6242bcd4250c098f57d8dfa636d902e56cb8ef154f0",
+      "source_locator": "YellowRust/YellowRust2663.png:YellowRust2663",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1b02577c82d454b92335c534bd45b1d11520662bfa39a70450ea3de469a6c26e.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1b02577c82d454b92335c534bd45b1d11520662bfa39a70450ea3de469a6c26e",
+      "source_locator": "Healthy/Healthy1410.png:Healthy1410",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1b81069a34dad4ea5a997c2598c1257a398cc22fd6e953aad411b18c2e750e95.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1b81069a34dad4ea5a997c2598c1257a398cc22fd6e953aad411b18c2e750e95",
+      "source_locator": "YellowRust/YellowRust3750.png:YellowRust3750",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1c15743aad0547e134a4796ae19576801e15a4578fcd6221e6aeeda542de18c4.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1c15743aad0547e134a4796ae19576801e15a4578fcd6221e6aeeda542de18c4",
+      "source_locator": "YellowRust/YellowRust1834.png:YellowRust1834",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/1c2b7fffb1967ab81e8924ed7a38a91ee4d12007834aa9e013a147524e64b332.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "1c2b7fffb1967ab81e8924ed7a38a91ee4d12007834aa9e013a147524e64b332",
+      "source_locator": "BrownRust/BrownRust1018.png:BrownRust1018",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1ca79d2d932b5678e166bca38f6abff943337533224c49e23769b60dfbea3cc3.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1ca79d2d932b5678e166bca38f6abff943337533224c49e23769b60dfbea3cc3",
+      "source_locator": "YellowRust/YellowRust1118.png:YellowRust1118",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1ddc1df3fab724d31629cf1d249844e3b46d07afc1395056bfdbff634badcb69.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1ddc1df3fab724d31629cf1d249844e3b46d07afc1395056bfdbff634badcb69",
+      "source_locator": "YellowRust/YellowRust2668.png:YellowRust2668",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/1e57d5ea5d12224d624881f16a6e62764def6dc19ab695365abde1d072ed7b4b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "1e57d5ea5d12224d624881f16a6e62764def6dc19ab695365abde1d072ed7b4b",
+      "source_locator": "BrownRust/BrownRust841.png:BrownRust841",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1ec437b50f78737b0c28882a4f082738646ac532d6d5e50dd09ea7e1768604cd.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1ec437b50f78737b0c28882a4f082738646ac532d6d5e50dd09ea7e1768604cd",
+      "source_locator": "YellowRust/YellowRust1067.png:YellowRust1067",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/1f9958da2f82cc65440da8600e9a124487488876698f2a4b55eec1580f57ac02.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "1f9958da2f82cc65440da8600e9a124487488876698f2a4b55eec1580f57ac02",
+      "source_locator": "YellowRust/YellowRust3325.png:YellowRust3325",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/1fae521f262d2b001bb491566a7af187825e9b9e14d4c39993bc1d105584a4eb.png",
+      "class_name": "wheat__healthy",
+      "sha256": "1fae521f262d2b001bb491566a7af187825e9b9e14d4c39993bc1d105584a4eb",
+      "source_locator": "Healthy/Healthy2150.png:Healthy2150",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/1fb4e50940cb46dc94594787b7240e473a6c3e96f2a87cacb9997a499b1f9f42.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "1fb4e50940cb46dc94594787b7240e473a6c3e96f2a87cacb9997a499b1f9f42",
+      "source_locator": "BrownRust/BrownRust1261.png:BrownRust1261",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/1fe561306f1881e4fcd3266855f1799cd5bf2b56e98c756b9d345dafd6b8292a.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "1fe561306f1881e4fcd3266855f1799cd5bf2b56e98c756b9d345dafd6b8292a",
+      "source_locator": "BrownRust/BrownRust288.png:BrownRust288",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/21448e6e2d50abe9574e051f77046393a00748c33c604677a488ba6a686654f0.png",
+      "class_name": "wheat__healthy",
+      "sha256": "21448e6e2d50abe9574e051f77046393a00748c33c604677a488ba6a686654f0",
+      "source_locator": "Healthy/Healthy1507.png:Healthy1507",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/214afcda81881945f0e246c0cc3fa2e7ebcb0c36e13e8df2baa87c44c09a722e.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "214afcda81881945f0e246c0cc3fa2e7ebcb0c36e13e8df2baa87c44c09a722e",
+      "source_locator": "YellowRust/YellowRust201.png:YellowRust201",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/21a7e5d04ecbb1e7dcde2291622b942a91c603c3e92fb86b992cfdd15357310c.png",
+      "class_name": "wheat__healthy",
+      "sha256": "21a7e5d04ecbb1e7dcde2291622b942a91c603c3e92fb86b992cfdd15357310c",
+      "source_locator": "Healthy/Healthy1413.png:Healthy1413",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/21dd88feee6d4e379cf954adec92b167095f489ad898f035e559db9fb415ba95.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "21dd88feee6d4e379cf954adec92b167095f489ad898f035e559db9fb415ba95",
+      "source_locator": "BrownRust/BrownRust2167.png:BrownRust2167",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/22ad218337cd3b2f4494ba66fba7cdff6bf5e213602429183563b58e825e1cf7.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "22ad218337cd3b2f4494ba66fba7cdff6bf5e213602429183563b58e825e1cf7",
+      "source_locator": "YellowRust/YellowRust2700.png:YellowRust2700",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/22b7317859273c11722a14229c5b74a47320de29b2bec34a0153cd5c7f6de9bb.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "22b7317859273c11722a14229c5b74a47320de29b2bec34a0153cd5c7f6de9bb",
+      "source_locator": "YellowRust/YellowRust630.png:YellowRust630",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/22b85e61787944205c85977fd52d4b08415340be4aeeb502add72d1d19a7479f.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "22b85e61787944205c85977fd52d4b08415340be4aeeb502add72d1d19a7479f",
+      "source_locator": "YellowRust/YellowRust1089.png:YellowRust1089",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/23c4ec6ebdfab90448b2bc52bea790549f0b613b675714353b9d8c089b79af59.png",
+      "class_name": "wheat__healthy",
+      "sha256": "23c4ec6ebdfab90448b2bc52bea790549f0b613b675714353b9d8c089b79af59",
+      "source_locator": "Healthy/Healthy2012.png:Healthy2012",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/24645e96c55430f7e763f80380683d495fe05895bd065ea702a4552020898965.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "24645e96c55430f7e763f80380683d495fe05895bd065ea702a4552020898965",
+      "source_locator": "YellowRust/YellowRust3042.png:YellowRust3042",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/246fc6529086c0093a9c4ab88aa34c0a50c06399d5676b9b7e4265faf31b8fab.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "246fc6529086c0093a9c4ab88aa34c0a50c06399d5676b9b7e4265faf31b8fab",
+      "source_locator": "YellowRust/YellowRust3552.png:YellowRust3552",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/24907cb9233a6c9f5a0c1210eb01e223cfe712c52126aad38079c4c065ff6a02.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "24907cb9233a6c9f5a0c1210eb01e223cfe712c52126aad38079c4c065ff6a02",
+      "source_locator": "YellowRust/YellowRust3856.png:YellowRust3856",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/24e87dc8de7004cf87abbe1cd7635ea55ec287c09d8d37cf7b608b9f0df24e06.png",
+      "class_name": "wheat__healthy",
+      "sha256": "24e87dc8de7004cf87abbe1cd7635ea55ec287c09d8d37cf7b608b9f0df24e06",
+      "source_locator": "Healthy/Healthy2161.png:Healthy2161",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/2572ef096b186f61ea48b94f79713f6c96d3e014977d643382daec047bc3ee0e.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "2572ef096b186f61ea48b94f79713f6c96d3e014977d643382daec047bc3ee0e",
+      "source_locator": "BrownRust/BrownRust1325.png:BrownRust1325",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/25c35632140d6962e994d65a68b66aaee2ad4e488e443238bd8f361061041eb7.png",
+      "class_name": "wheat__healthy",
+      "sha256": "25c35632140d6962e994d65a68b66aaee2ad4e488e443238bd8f361061041eb7",
+      "source_locator": "Healthy/Healthy1435.png:Healthy1435",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/25e227f4391593361a87b9248f597a959bba03364e0dd8ad4a74415dcdf6cefb.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "25e227f4391593361a87b9248f597a959bba03364e0dd8ad4a74415dcdf6cefb",
+      "source_locator": "BrownRust/BrownRust741.png:BrownRust741",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2722c0de84258e078ea5627b0b351e215df5e96cc58ad35b1aae05199797d3d2.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2722c0de84258e078ea5627b0b351e215df5e96cc58ad35b1aae05199797d3d2",
+      "source_locator": "YellowRust/YellowRust1600.png:YellowRust1600",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/276f06e21fbaebce646fe315c5f71196d9bef8f10d44a6274e0fc259a03266f4.png",
+      "class_name": "wheat__healthy",
+      "sha256": "276f06e21fbaebce646fe315c5f71196d9bef8f10d44a6274e0fc259a03266f4",
+      "source_locator": "Healthy/Healthy166.png:Healthy166",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/2924cc93239159f895ea4787da592535adc910736ed7ccef785777099fc71dcc.png",
+      "class_name": "wheat__healthy",
+      "sha256": "2924cc93239159f895ea4787da592535adc910736ed7ccef785777099fc71dcc",
+      "source_locator": "Healthy/Healthy1110.png:Healthy1110",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2965cc712b2ee36f2e3b82e56f84bcb61fe97b8b0a0363cd445c5ba0f0b8ed77.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2965cc712b2ee36f2e3b82e56f84bcb61fe97b8b0a0363cd445c5ba0f0b8ed77",
+      "source_locator": "YellowRust/YellowRust2385.png:YellowRust2385",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/29dfc819e9df55ede1c5a9fee167563e1601e73a8851c5e8fe8fa885c2c42b5a.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "29dfc819e9df55ede1c5a9fee167563e1601e73a8851c5e8fe8fa885c2c42b5a",
+      "source_locator": "YellowRust/YellowRust835.png:YellowRust835",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/29f5b4130ccd7525a89e4d41e7504e6d309a9aa2fc19918dfec9a4196b92f090.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "29f5b4130ccd7525a89e4d41e7504e6d309a9aa2fc19918dfec9a4196b92f090",
+      "source_locator": "YellowRust/YellowRust2719.png:YellowRust2719",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2a6a5bdca2f077273838deab79007012ac938e53800633b8d778c364ddfa6d25.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2a6a5bdca2f077273838deab79007012ac938e53800633b8d778c364ddfa6d25",
+      "source_locator": "YellowRust/YellowRust1371.png:YellowRust1371",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/2b70b1f023a5aee73f8d06f79782b282dca0e4286ebfb1b78ff400cc2016f97d.png",
+      "class_name": "wheat__healthy",
+      "sha256": "2b70b1f023a5aee73f8d06f79782b282dca0e4286ebfb1b78ff400cc2016f97d",
+      "source_locator": "Healthy/Healthy26.png:Healthy26",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/2bb4cf8e3c656b670f349b4ba74a8b349075f7e7f95bb301347fc627f4ec9b9f.png",
+      "class_name": "wheat__healthy",
+      "sha256": "2bb4cf8e3c656b670f349b4ba74a8b349075f7e7f95bb301347fc627f4ec9b9f",
+      "source_locator": "Healthy/Healthy1481.png:Healthy1481",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/2bc316a658df8620b1eff1d86b91fcda3460fb79a04a40b661b3f8bd5c3bd857.png",
+      "class_name": "wheat__healthy",
+      "sha256": "2bc316a658df8620b1eff1d86b91fcda3460fb79a04a40b661b3f8bd5c3bd857",
+      "source_locator": "Healthy/Healthy2065.png:Healthy2065",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2c0f5f2a8166c35d1427aae25cfa69c4a1b1536856226352d536050995bc0afa.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2c0f5f2a8166c35d1427aae25cfa69c4a1b1536856226352d536050995bc0afa",
+      "source_locator": "YellowRust/YellowRust227.png:YellowRust227",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2d7a264324f5edc942b9009853c020ce772f89e8b31884c9152d4b12168e90cf.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2d7a264324f5edc942b9009853c020ce772f89e8b31884c9152d4b12168e90cf",
+      "source_locator": "YellowRust/YellowRust114.png:YellowRust114",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2e5ab2faee6e7043a50beb756000e465979be164621a44b8eba9243d9fc59373.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2e5ab2faee6e7043a50beb756000e465979be164621a44b8eba9243d9fc59373",
+      "source_locator": "YellowRust/YellowRust4203.png:YellowRust4203",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2ef54dc41ae59834d25bf800ee3049ca2189a59b5d5c67bcff7bdd3a12c1c768.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2ef54dc41ae59834d25bf800ee3049ca2189a59b5d5c67bcff7bdd3a12c1c768",
+      "source_locator": "YellowRust/YellowRust865.png:YellowRust865",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2f862b02c8a8553f14f018c01dceb83cf9d635c7458336ef58c6a48687413b21.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2f862b02c8a8553f14f018c01dceb83cf9d635c7458336ef58c6a48687413b21",
+      "source_locator": "YellowRust/YellowRust4353.png:YellowRust4353",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/2f864861e96213bdcd1993dfc8304359acb14a4cd8b59908b1130553551e38f5.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "2f864861e96213bdcd1993dfc8304359acb14a4cd8b59908b1130553551e38f5",
+      "source_locator": "BrownRust/BrownRust476.png:BrownRust476",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2fe10125613b39d658ec0df59321c6170ab834addc6cb64326ec562d0bf65a53.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2fe10125613b39d658ec0df59321c6170ab834addc6cb64326ec562d0bf65a53",
+      "source_locator": "YellowRust/YellowRust2430.png:YellowRust2430",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/2ffb1067048dc169e91db672492ccf23297a8dee0bb473c3d5edd6c6d7c01de8.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "2ffb1067048dc169e91db672492ccf23297a8dee0bb473c3d5edd6c6d7c01de8",
+      "source_locator": "YellowRust/YellowRust4014.png:YellowRust4014",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/305100dbcc34ebeb9e3220682ba207b32601e0e14b15cb895f9e48a8d8089123.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "305100dbcc34ebeb9e3220682ba207b32601e0e14b15cb895f9e48a8d8089123",
+      "source_locator": "YellowRust/YellowRust1200.png:YellowRust1200",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/30a950223ce01cbee2ffce7346506c85a8756ee77141bfb0cd41a07d1a02356c.png",
+      "class_name": "wheat__healthy",
+      "sha256": "30a950223ce01cbee2ffce7346506c85a8756ee77141bfb0cd41a07d1a02356c",
+      "source_locator": "Healthy/Healthy972.png:Healthy972",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/31a189801cc5d08efd423b49d2cdae2a852e89c6f1f51f6486ebda2df9dd3d4d.png",
+      "class_name": "wheat__healthy",
+      "sha256": "31a189801cc5d08efd423b49d2cdae2a852e89c6f1f51f6486ebda2df9dd3d4d",
+      "source_locator": "Healthy/Healthy2152.png:Healthy2152",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/31b4ce3a744e860ece8c3f9daf8f34d2d191ab18fbbbe3e3d0653f8873940dd1.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "31b4ce3a744e860ece8c3f9daf8f34d2d191ab18fbbbe3e3d0653f8873940dd1",
+      "source_locator": "BrownRust/BrownRust645.png:BrownRust645",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/32027aa812091c45cd7f10a85c3eec49d3ae750ac8c20fcb8cfcc8fc35662b13.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "32027aa812091c45cd7f10a85c3eec49d3ae750ac8c20fcb8cfcc8fc35662b13",
+      "source_locator": "YellowRust/YellowRust127.png:YellowRust127",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/32288f75146e8df6df7cf7b4ff4bcf6edebc6a4e8fcd1c60d7004a6e581ec31a.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "32288f75146e8df6df7cf7b4ff4bcf6edebc6a4e8fcd1c60d7004a6e581ec31a",
+      "source_locator": "BrownRust/BrownRust2361.png:BrownRust2361",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/328579d461c0f19416bc41171886c88a03c539324c5d5dc9fa179341dd74f144.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "328579d461c0f19416bc41171886c88a03c539324c5d5dc9fa179341dd74f144",
+      "source_locator": "YellowRust/YellowRust2351.png:YellowRust2351",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/32cd00c27e835ba0d0fbd6cab9f7fd61ca3668942133df55ae6f5a74920bd667.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "32cd00c27e835ba0d0fbd6cab9f7fd61ca3668942133df55ae6f5a74920bd667",
+      "source_locator": "YellowRust/YellowRust2291.png:YellowRust2291",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/32dc4a35f34889ad89cb6cbdc0081dffd09444f4cef5140024d3d455a88f00e2.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "32dc4a35f34889ad89cb6cbdc0081dffd09444f4cef5140024d3d455a88f00e2",
+      "source_locator": "YellowRust/YellowRust3835.png:YellowRust3835",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/3329ca9a8c9cb7a6580b0d8ca4ed0b19e208aba0814f8870ad70c83a16dbf500.png",
+      "class_name": "wheat__healthy",
+      "sha256": "3329ca9a8c9cb7a6580b0d8ca4ed0b19e208aba0814f8870ad70c83a16dbf500",
+      "source_locator": "Healthy/Healthy763.png:Healthy763",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/332ceb64d38631cd1120118cf92f025ffe4c1e40cf85fc38b29ac8a6b375b973.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "332ceb64d38631cd1120118cf92f025ffe4c1e40cf85fc38b29ac8a6b375b973",
+      "source_locator": "YellowRust/YellowRust4264.png:YellowRust4264",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/34023c17981220a4fe997517ea9f62a39da53693362a63b30b4f56d25d9d41ee.png",
+      "class_name": "wheat__healthy",
+      "sha256": "34023c17981220a4fe997517ea9f62a39da53693362a63b30b4f56d25d9d41ee",
+      "source_locator": "Healthy/Healthy466.png:Healthy466",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/349f2849fe5ac157878d4e9494001babb49ed9db22d06e9a5b489e577d0cf1af.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "349f2849fe5ac157878d4e9494001babb49ed9db22d06e9a5b489e577d0cf1af",
+      "source_locator": "BrownRust/BrownRust1393.png:BrownRust1393",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/34ad6a014870e43b77a897bb30e2433dc4d3ef54dba1aa6ab7ebedca1225bf11.png",
+      "class_name": "wheat__healthy",
+      "sha256": "34ad6a014870e43b77a897bb30e2433dc4d3ef54dba1aa6ab7ebedca1225bf11",
+      "source_locator": "Healthy/Healthy629.png:Healthy629",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/3559db9a04e968fd02e9a49316ad65e395567e33069e0b36d2a3f5b955c0b6be.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "3559db9a04e968fd02e9a49316ad65e395567e33069e0b36d2a3f5b955c0b6be",
+      "source_locator": "BrownRust/BrownRust1432.png:BrownRust1432",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3562a8a712ac4b1b7faef85135075848302337c4ab341be4a8a4f831a18e627b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3562a8a712ac4b1b7faef85135075848302337c4ab341be4a8a4f831a18e627b",
+      "source_locator": "YellowRust/YellowRust693.png:YellowRust693",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3577895c0c5126738c6006f5a12af80175bdae069649eb340051ebc3bcd94211.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3577895c0c5126738c6006f5a12af80175bdae069649eb340051ebc3bcd94211",
+      "source_locator": "YellowRust/YellowRust1579.png:YellowRust1579",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/35a7f6bf1ec23f67c9faf3b0e4eadbbf49a0577ebb78507493f53e54c1bca223.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "35a7f6bf1ec23f67c9faf3b0e4eadbbf49a0577ebb78507493f53e54c1bca223",
+      "source_locator": "YellowRust/YellowRust4229.png:YellowRust4229",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/36aec3db1359b2fa0591f3dea31ce41b4818026ca44570b09640bce7ed88ffc0.png",
+      "class_name": "wheat__healthy",
+      "sha256": "36aec3db1359b2fa0591f3dea31ce41b4818026ca44570b09640bce7ed88ffc0",
+      "source_locator": "Healthy/Healthy783.png:Healthy783",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/36be1e0e738cb641305124d1e6dca96234768556bea66a3306b646d2f108e38d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "36be1e0e738cb641305124d1e6dca96234768556bea66a3306b646d2f108e38d",
+      "source_locator": "YellowRust/YellowRust502.png:YellowRust502",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/36be725b87168374198ff3a648be8bfdcaa133a3a0e117984d65a6af4e4cdb4e.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "36be725b87168374198ff3a648be8bfdcaa133a3a0e117984d65a6af4e4cdb4e",
+      "source_locator": "YellowRust/YellowRust3800.png:YellowRust3800",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/378bdfb087a3035b0926375dbd4f80ff49c68d034aa04d7ad04566d5cd57fb9e.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "378bdfb087a3035b0926375dbd4f80ff49c68d034aa04d7ad04566d5cd57fb9e",
+      "source_locator": "BrownRust/BrownRust971.png:BrownRust971",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/380349d4217c79231bc05db6f8fcd4a128855c399f4d09b5e3b9ad265c6b5e4d.png",
+      "class_name": "wheat__healthy",
+      "sha256": "380349d4217c79231bc05db6f8fcd4a128855c399f4d09b5e3b9ad265c6b5e4d",
+      "source_locator": "Healthy/Healthy2036.png:Healthy2036",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/385d19aae029aed1206875aa5e5d9ed5f75119af4c2dccd1a92abf283ffe75b4.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "385d19aae029aed1206875aa5e5d9ed5f75119af4c2dccd1a92abf283ffe75b4",
+      "source_locator": "YellowRust/YellowRust3464.png:YellowRust3464",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/38675f4a1d7d63331bbfdf2fec389abda5c0cc52cad1f1fa67f1ab4fc9507520.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "38675f4a1d7d63331bbfdf2fec389abda5c0cc52cad1f1fa67f1ab4fc9507520",
+      "source_locator": "BrownRust/BrownRust2245.png:BrownRust2245",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/38d5691c00f36b4280c3b293826e018703426f7434ceefa036feab8fe07847d2.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "38d5691c00f36b4280c3b293826e018703426f7434ceefa036feab8fe07847d2",
+      "source_locator": "YellowRust/YellowRust3575.png:YellowRust3575",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/38f4578053e02403c1d0ab49026cb4d837e5da0e9e511cf68f1ce0cc4170df74.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "38f4578053e02403c1d0ab49026cb4d837e5da0e9e511cf68f1ce0cc4170df74",
+      "source_locator": "YellowRust/YellowRust3841.png:YellowRust3841",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/39ea54ee12926a61e55ee10f5a717312161561dfb4480a1d82e61d7ca3665564.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "39ea54ee12926a61e55ee10f5a717312161561dfb4480a1d82e61d7ca3665564",
+      "source_locator": "YellowRust/YellowRust3250.png:YellowRust3250",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/3a0e2e2369a8e74d3d95709d208f83a3bb3e924c5b5cf7daa80fda5dbc9b4ca3.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "3a0e2e2369a8e74d3d95709d208f83a3bb3e924c5b5cf7daa80fda5dbc9b4ca3",
+      "source_locator": "BrownRust/BrownRust2151.png:BrownRust2151",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3a74a7f4a1843b7d333906fb334cef218230c29f7893142ba826d0429748b239.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3a74a7f4a1843b7d333906fb334cef218230c29f7893142ba826d0429748b239",
+      "source_locator": "YellowRust/YellowRust2962.png:YellowRust2962",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/3b2b32fdea07cb86940aa432343a91b894d3ac53a9863db47445491acf601d70.png",
+      "class_name": "wheat__healthy",
+      "sha256": "3b2b32fdea07cb86940aa432343a91b894d3ac53a9863db47445491acf601d70",
+      "source_locator": "Healthy/Healthy246.png:Healthy246",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3b9f2f313db5dedaa371e0571596261b72cdee2db5d9af74cfb23e22f9159c17.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3b9f2f313db5dedaa371e0571596261b72cdee2db5d9af74cfb23e22f9159c17",
+      "source_locator": "YellowRust/YellowRust3541.png:YellowRust3541",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/3ba65bcb4dc106cf26e5653d060cbc68efab2a66c3a3217edd2891ffa31c089c.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "3ba65bcb4dc106cf26e5653d060cbc68efab2a66c3a3217edd2891ffa31c089c",
+      "source_locator": "BrownRust/BrownRust2431.png:BrownRust2431",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/3c1333df5704c30a6372bcee59d7dd531fc4f39ce0b26d8d455357dc1530732d.png",
+      "class_name": "wheat__healthy",
+      "sha256": "3c1333df5704c30a6372bcee59d7dd531fc4f39ce0b26d8d455357dc1530732d",
+      "source_locator": "Healthy/Healthy1112.png:Healthy1112",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3d3951f2ca4f62b5647b8731e7ffd51528c68a590579753100177068ab53fd19.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3d3951f2ca4f62b5647b8731e7ffd51528c68a590579753100177068ab53fd19",
+      "source_locator": "YellowRust/YellowRust2657.png:YellowRust2657",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/3d5f28cfcaf94543d7476a86fd7b8da79dd245937076675b459e9ffc23fd540b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "3d5f28cfcaf94543d7476a86fd7b8da79dd245937076675b459e9ffc23fd540b",
+      "source_locator": "BrownRust/BrownRust2288.png:BrownRust2288",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/3d99c47acdf0ee0ea57b7c648bb4168b3bad55059525d7179785bbab608566ef.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "3d99c47acdf0ee0ea57b7c648bb4168b3bad55059525d7179785bbab608566ef",
+      "source_locator": "BrownRust/BrownRust994.png:BrownRust994",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3db51ffdfbf6e115091f8eb853fa56e74f5a6d02668500d36a56b60b105f7b25.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3db51ffdfbf6e115091f8eb853fa56e74f5a6d02668500d36a56b60b105f7b25",
+      "source_locator": "YellowRust/YellowRust3383.png:YellowRust3383",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3e07b21ea461ee4b601edff938e25d89e6acf65e5c720bd03e3a862f7ccecf6d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3e07b21ea461ee4b601edff938e25d89e6acf65e5c720bd03e3a862f7ccecf6d",
+      "source_locator": "YellowRust/YellowRust3951.png:YellowRust3951",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/3e6883f0360a1eebcbb6b93bf39f8f884b4eb430663b99a9ad2394bc9e4a2bc7.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "3e6883f0360a1eebcbb6b93bf39f8f884b4eb430663b99a9ad2394bc9e4a2bc7",
+      "source_locator": "YellowRust/YellowRust1443.png:YellowRust1443",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/40328ae5742411eb4ca669f13182cd8cc73bb13c3607fde52c59a89e4010e509.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "40328ae5742411eb4ca669f13182cd8cc73bb13c3607fde52c59a89e4010e509",
+      "source_locator": "YellowRust/YellowRust1688.png:YellowRust1688",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/4093cca574e2a919626129db001be073778e3442662eb8409d42df3894880ad7.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "4093cca574e2a919626129db001be073778e3442662eb8409d42df3894880ad7",
+      "source_locator": "BrownRust/BrownRust550.png:BrownRust550",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/40ecf280eab50ea39d29595ce0303a7493661884d71af27fa30fd98199dc8c0c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "40ecf280eab50ea39d29595ce0303a7493661884d71af27fa30fd98199dc8c0c",
+      "source_locator": "YellowRust/YellowRust2026.png:YellowRust2026",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/41b0f7634d90bea7bad187a7d1c689ea0cad81838d66be77717f72f6d56fd2ea.png",
+      "class_name": "wheat__healthy",
+      "sha256": "41b0f7634d90bea7bad187a7d1c689ea0cad81838d66be77717f72f6d56fd2ea",
+      "source_locator": "Healthy/Healthy1913.png:Healthy1913",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/41b5acb406d7b704a4e0c81dbef6f794b8d319e3ec3ef3b63cab52b7f980e6c3.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "41b5acb406d7b704a4e0c81dbef6f794b8d319e3ec3ef3b63cab52b7f980e6c3",
+      "source_locator": "YellowRust/YellowRust2134.png:YellowRust2134",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/428050d4d3e7e219c6f9060bc3d43fe84ac2342b57cc8a94d548a8e95ee595bc.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "428050d4d3e7e219c6f9060bc3d43fe84ac2342b57cc8a94d548a8e95ee595bc",
+      "source_locator": "BrownRust/BrownRust141.png:BrownRust141",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/42d61599e9770e8062d375566fdb2ac37a596a33e38611b5c45c7c1e53a94045.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "42d61599e9770e8062d375566fdb2ac37a596a33e38611b5c45c7c1e53a94045",
+      "source_locator": "YellowRust/YellowRust2626.png:YellowRust2626",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/43769243d3ec1b586abd1dd0a1036b8e93ac6e66ca332c4808144247984da6d4.png",
+      "class_name": "wheat__healthy",
+      "sha256": "43769243d3ec1b586abd1dd0a1036b8e93ac6e66ca332c4808144247984da6d4",
+      "source_locator": "Healthy/Healthy533.png:Healthy533",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/457735359000d88dc2fa9f479b98ce1ca7bbb67bd9b431a5f8ef141954dfdef5.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "457735359000d88dc2fa9f479b98ce1ca7bbb67bd9b431a5f8ef141954dfdef5",
+      "source_locator": "YellowRust/YellowRust1627.png:YellowRust1627",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/46160c257cae476987e03d20997c27733997eafed8f19c1353bb1fb953e6418a.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "46160c257cae476987e03d20997c27733997eafed8f19c1353bb1fb953e6418a",
+      "source_locator": "YellowRust/YellowRust1068.png:YellowRust1068",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/46fb2468e554c65ef03efa73db4aec6c6bea0d4a4e23b4550a1a034a38bca91b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "46fb2468e554c65ef03efa73db4aec6c6bea0d4a4e23b4550a1a034a38bca91b",
+      "source_locator": "BrownRust/BrownRust2075.png:BrownRust2075",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/47069b209bac436a05b00930eaad42eec882226b23a4b9aaaa84ad8885a3f00f.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "47069b209bac436a05b00930eaad42eec882226b23a4b9aaaa84ad8885a3f00f",
+      "source_locator": "BrownRust/BrownRust356.png:BrownRust356",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/472756f2fa29a74032bdcb89629ed334a0c8f8d56d2669426668ac17fda8d8eb.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "472756f2fa29a74032bdcb89629ed334a0c8f8d56d2669426668ac17fda8d8eb",
+      "source_locator": "YellowRust/YellowRust1095.png:YellowRust1095",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/473f4c84392158c8c412b2a820f8d1ad9ee4c1ddff18ba53617785a7b3f66551.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "473f4c84392158c8c412b2a820f8d1ad9ee4c1ddff18ba53617785a7b3f66551",
+      "source_locator": "YellowRust/YellowRust3034.png:YellowRust3034",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/47d691f74a885c561e7e966387b45b994e6769a199aebffb2b254216dd06c1a8.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "47d691f74a885c561e7e966387b45b994e6769a199aebffb2b254216dd06c1a8",
+      "source_locator": "BrownRust/BrownRust1055.png:BrownRust1055",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/485347b313bb49fb006549d8b4ba9a380077e46cfca9a1173b825d57ff6fba8c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "485347b313bb49fb006549d8b4ba9a380077e46cfca9a1173b825d57ff6fba8c",
+      "source_locator": "YellowRust/YellowRust2220.png:YellowRust2220",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/48982a753c880e1609731297f415c0ceb859fcad07e3965d1a6ae068a4a07933.png",
+      "class_name": "wheat__healthy",
+      "sha256": "48982a753c880e1609731297f415c0ceb859fcad07e3965d1a6ae068a4a07933",
+      "source_locator": "Healthy/Healthy657.png:Healthy657",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/48c232c3f528a2fb118e33c840cbb7992d2b90b4b72b73188e707014c2e8bbca.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "48c232c3f528a2fb118e33c840cbb7992d2b90b4b72b73188e707014c2e8bbca",
+      "source_locator": "BrownRust/BrownRust173.png:BrownRust173",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/495017d73a16c4a665089248c5a38873a63af1af8c411b2a661a64f30bb61b0d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "495017d73a16c4a665089248c5a38873a63af1af8c411b2a661a64f30bb61b0d",
+      "source_locator": "YellowRust/YellowRust297.png:YellowRust297",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/495f639dedf92d27d70a53073a1b4cb4d39872cf060cc60a474aa50841cfef5b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "495f639dedf92d27d70a53073a1b4cb4d39872cf060cc60a474aa50841cfef5b",
+      "source_locator": "YellowRust/YellowRust4019.png:YellowRust4019",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/49e967a7c9d39280f691274e8d961e9ea0ad08f35522783e56ca3ff87b0a2407.png",
+      "class_name": "wheat__healthy",
+      "sha256": "49e967a7c9d39280f691274e8d961e9ea0ad08f35522783e56ca3ff87b0a2407",
+      "source_locator": "Healthy/Healthy2268.png:Healthy2268",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/49f5d5ff21aa173b94afabdf4f45395533c791978c0ce25e8295c991cb9665b6.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "49f5d5ff21aa173b94afabdf4f45395533c791978c0ce25e8295c991cb9665b6",
+      "source_locator": "YellowRust/YellowRust3885.png:YellowRust3885",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/4a90d418519dfb0b8bec2cfd3e47f42b93102aa261db93ea2982147a1555ebfc.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "4a90d418519dfb0b8bec2cfd3e47f42b93102aa261db93ea2982147a1555ebfc",
+      "source_locator": "YellowRust/YellowRust214.png:YellowRust214",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/4b5ea814e03056d811e90abb8a3c7c3cea2f4d6e103d4a30b7bfc04e27d78987.png",
+      "class_name": "wheat__healthy",
+      "sha256": "4b5ea814e03056d811e90abb8a3c7c3cea2f4d6e103d4a30b7bfc04e27d78987",
+      "source_locator": "Healthy/Healthy57.png:Healthy57",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/4b60984650e1ccc69fbe2c1fa171cba3dac1f13a3aef2c796aa7da218188111e.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "4b60984650e1ccc69fbe2c1fa171cba3dac1f13a3aef2c796aa7da218188111e",
+      "source_locator": "BrownRust/BrownRust2453.png:BrownRust2453",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/4c56b25e52259e4df5e7d675cdf62696f22a8802484728ed0b3812b1369aeec4.png",
+      "class_name": "wheat__healthy",
+      "sha256": "4c56b25e52259e4df5e7d675cdf62696f22a8802484728ed0b3812b1369aeec4",
+      "source_locator": "Healthy/Healthy1298.png:Healthy1298",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/4d95ad4ab2fba7fec222fa4f7ee1dedf9fa7a6cee11e5666072eca7b0bf3d2ab.png",
+      "class_name": "wheat__healthy",
+      "sha256": "4d95ad4ab2fba7fec222fa4f7ee1dedf9fa7a6cee11e5666072eca7b0bf3d2ab",
+      "source_locator": "Healthy/Healthy742.png:Healthy742",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/4e03b9c0a6ed3d94e1e1c9a849953c0617710698c36c20af0313c87189963188.png",
+      "class_name": "wheat__healthy",
+      "sha256": "4e03b9c0a6ed3d94e1e1c9a849953c0617710698c36c20af0313c87189963188",
+      "source_locator": "Healthy/Healthy1453.png:Healthy1453",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/4e608d11215b449933d95fd59243fb0ffcf5a0fa43833a865b33b2a0c47a3b8b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "4e608d11215b449933d95fd59243fb0ffcf5a0fa43833a865b33b2a0c47a3b8b",
+      "source_locator": "YellowRust/YellowRust3137.png:YellowRust3137",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/4ed00844d638930f6449c471ce2de699a357e89b6d29162d8d15e29a6f544cc1.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "4ed00844d638930f6449c471ce2de699a357e89b6d29162d8d15e29a6f544cc1",
+      "source_locator": "YellowRust/YellowRust1287.png:YellowRust1287",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/4f24d377d4293195f9bb70296aef1e055428cd0c54aa7fa203fd134b172810f9.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "4f24d377d4293195f9bb70296aef1e055428cd0c54aa7fa203fd134b172810f9",
+      "source_locator": "YellowRust/YellowRust2606.png:YellowRust2606",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/4f4a870052556b5961763a35875775bf5a289e81a901ef52da27a4d89b2c7cee.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "4f4a870052556b5961763a35875775bf5a289e81a901ef52da27a4d89b2c7cee",
+      "source_locator": "BrownRust/BrownRust1953.png:BrownRust1953",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/4fa6638dde02fd478a117a218188dbcc37615f30a417e0f503269d1c2fbbdda8.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "4fa6638dde02fd478a117a218188dbcc37615f30a417e0f503269d1c2fbbdda8",
+      "source_locator": "YellowRust/YellowRust2799.png:YellowRust2799",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/4fd5fb6c7d7a9709db5b57e4984df0642ae42f31df14e7e1973b0b93d1b37a2c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "4fd5fb6c7d7a9709db5b57e4984df0642ae42f31df14e7e1973b0b93d1b37a2c",
+      "source_locator": "YellowRust/YellowRust1423.png:YellowRust1423",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/50c4b71eb03e9ad406cd00c4a18579fb0e3d220177e715dafe433c0e206b6bce.png",
+      "class_name": "wheat__healthy",
+      "sha256": "50c4b71eb03e9ad406cd00c4a18579fb0e3d220177e715dafe433c0e206b6bce",
+      "source_locator": "Healthy/Healthy1237.png:Healthy1237",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/50e0c209b7ded1eddeb3e7e29172d7ad6e274d476bb94834bf74f4ee5217287a.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "50e0c209b7ded1eddeb3e7e29172d7ad6e274d476bb94834bf74f4ee5217287a",
+      "source_locator": "YellowRust/YellowRust342.png:YellowRust342",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/517a40daa8faae012878847148ca6d8f14560ddafe5ec998ceb8b7e40fa8a466.png",
+      "class_name": "wheat__healthy",
+      "sha256": "517a40daa8faae012878847148ca6d8f14560ddafe5ec998ceb8b7e40fa8a466",
+      "source_locator": "Healthy/Healthy914.png:Healthy914",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/52144960b5eab704b2edee44368c00b6667b5f3aed9c23a7ebd995900ad5fcf4.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "52144960b5eab704b2edee44368c00b6667b5f3aed9c23a7ebd995900ad5fcf4",
+      "source_locator": "BrownRust/BrownRust2378.png:BrownRust2378",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/5246a9a04e0e47f34fe08121e1d0d2851ddc43d267fb28d8986ed783bc578e8a.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "5246a9a04e0e47f34fe08121e1d0d2851ddc43d267fb28d8986ed783bc578e8a",
+      "source_locator": "BrownRust/BrownRust1888.png:BrownRust1888",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/52a66415319b99b6a5e394fc86bdec067a5fc03b79f47e03b8a25026b00f2c3b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "52a66415319b99b6a5e394fc86bdec067a5fc03b79f47e03b8a25026b00f2c3b",
+      "source_locator": "BrownRust/BrownRust511.png:BrownRust511",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/52e6d2eb755ff755f3b1a7c5813b8d99687bcdc353750b0ff594efdce9ac6fee.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "52e6d2eb755ff755f3b1a7c5813b8d99687bcdc353750b0ff594efdce9ac6fee",
+      "source_locator": "YellowRust/YellowRust3089.png:YellowRust3089",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/535728762e8c8961b7fa4cac70713c0829cb106812354145b60efd20a7c2e364.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "535728762e8c8961b7fa4cac70713c0829cb106812354145b60efd20a7c2e364",
+      "source_locator": "YellowRust/YellowRust44.png:YellowRust44",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/5373ae6ba351f8e553323e59dd3ca69499b45f35c85be6e3f889cd58a62e55df.png",
+      "class_name": "wheat__healthy",
+      "sha256": "5373ae6ba351f8e553323e59dd3ca69499b45f35c85be6e3f889cd58a62e55df",
+      "source_locator": "Healthy/Healthy1570.png:Healthy1570",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/537bf48349208c8ed11e5e2eef58c52eb9fce1bd33e2b5da90c87f0f062c1953.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "537bf48349208c8ed11e5e2eef58c52eb9fce1bd33e2b5da90c87f0f062c1953",
+      "source_locator": "BrownRust/BrownRust2461.png:BrownRust2461",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/53b2770f429b97f7fc771b1c2b4d3634e985b638c1db2a50acef5acfe4a75693.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "53b2770f429b97f7fc771b1c2b4d3634e985b638c1db2a50acef5acfe4a75693",
+      "source_locator": "YellowRust/YellowRust1993.png:YellowRust1993",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/53bffe871fd61a8f0d641dc325f5d722baf7cdd4608380bb74d162b37693eef4.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "53bffe871fd61a8f0d641dc325f5d722baf7cdd4608380bb74d162b37693eef4",
+      "source_locator": "YellowRust/YellowRust1677.png:YellowRust1677",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5460c3c1a0d0d5a380571e2043be73cd0ad43dfa49718012f884ffc8a04c025a.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5460c3c1a0d0d5a380571e2043be73cd0ad43dfa49718012f884ffc8a04c025a",
+      "source_locator": "YellowRust/YellowRust2226.png:YellowRust2226",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/550a96b2a68637b0597ecc4e8a6cbaad5b01aad3a4a3e435ac9188a3e476b13e.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "550a96b2a68637b0597ecc4e8a6cbaad5b01aad3a4a3e435ac9188a3e476b13e",
+      "source_locator": "YellowRust/YellowRust3152.png:YellowRust3152",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/55e52f7e0e8c6e84dbd04f640446becd8ecb8abdbc83f884aca8ca9797c3a292.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "55e52f7e0e8c6e84dbd04f640446becd8ecb8abdbc83f884aca8ca9797c3a292",
+      "source_locator": "YellowRust/YellowRust4053.png:YellowRust4053",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5605388ce8bdb21341c3788a4937311d5a4cb14e373e3b80631c1dff768ada67.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5605388ce8bdb21341c3788a4937311d5a4cb14e373e3b80631c1dff768ada67",
+      "source_locator": "YellowRust/YellowRust3061.png:YellowRust3061",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/560abf9f8f3066a71db29745a51feecd6690140d648f081f376b3a409325edb2.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "560abf9f8f3066a71db29745a51feecd6690140d648f081f376b3a409325edb2",
+      "source_locator": "BrownRust/BrownRust2110.png:BrownRust2110",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/56599542edcd2ee960ba93bd48ba0342e00ca572a8ad501db9f09ef6e074ece8.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "56599542edcd2ee960ba93bd48ba0342e00ca572a8ad501db9f09ef6e074ece8",
+      "source_locator": "YellowRust/YellowRust2593.png:YellowRust2593",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/56d6b56f79877fd44d995e3481c9641ca087e0618f22e23ebf7ba450f5f8f813.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "56d6b56f79877fd44d995e3481c9641ca087e0618f22e23ebf7ba450f5f8f813",
+      "source_locator": "BrownRust/BrownRust815.png:BrownRust815",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5807a3d2bfb7bafc3d1d1824236c9d7ae5d4f64d982e3497f5a57cbff800042c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5807a3d2bfb7bafc3d1d1824236c9d7ae5d4f64d982e3497f5a57cbff800042c",
+      "source_locator": "YellowRust/YellowRust504.png:YellowRust504",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/595282b3065cd76f22fbb3913c3e5fdce265dfbd358f6c7661d9a5a0cdf22ddd.png",
+      "class_name": "wheat__healthy",
+      "sha256": "595282b3065cd76f22fbb3913c3e5fdce265dfbd358f6c7661d9a5a0cdf22ddd",
+      "source_locator": "Healthy/Healthy1171.png:Healthy1171",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5977f1713ec3b0ff6c0bc6428ea6fd73715226609e7934d18c21032ac82f5d53.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5977f1713ec3b0ff6c0bc6428ea6fd73715226609e7934d18c21032ac82f5d53",
+      "source_locator": "YellowRust/YellowRust2744.png:YellowRust2744",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5979d334a0dbbe26d984771e49276cdf2014a910641ab94b4d1c9632edfbb958.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5979d334a0dbbe26d984771e49276cdf2014a910641ab94b4d1c9632edfbb958",
+      "source_locator": "YellowRust/YellowRust240.png:YellowRust240",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5ae60270de4dde1c5b3f28c9031a6c34e9b6190883dc18c81257a1605818f215.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5ae60270de4dde1c5b3f28c9031a6c34e9b6190883dc18c81257a1605818f215",
+      "source_locator": "YellowRust/YellowRust3703.png:YellowRust3703",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5b30fd5cac08133eb15400fb950f05c4ae2294d5f68b21b43af1fdf2b5c0afdb.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5b30fd5cac08133eb15400fb950f05c4ae2294d5f68b21b43af1fdf2b5c0afdb",
+      "source_locator": "YellowRust/YellowRust4243.png:YellowRust4243",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5b40b5f06c25c0e75c15545e7ad7e18699af4f2b1144229fcdf276dabe2fc693.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5b40b5f06c25c0e75c15545e7ad7e18699af4f2b1144229fcdf276dabe2fc693",
+      "source_locator": "YellowRust/YellowRust3447.png:YellowRust3447",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/5be675d2f62b88a15acf6c485eff17177290de4a510c17a0c9909bbbc97cf757.png",
+      "class_name": "wheat__healthy",
+      "sha256": "5be675d2f62b88a15acf6c485eff17177290de4a510c17a0c9909bbbc97cf757",
+      "source_locator": "Healthy/Healthy642.png:Healthy642",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5c1ae21ad67459cfa82142177108f7f0d01fbf4506a2d9a443da006d71bf165c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5c1ae21ad67459cfa82142177108f7f0d01fbf4506a2d9a443da006d71bf165c",
+      "source_locator": "YellowRust/YellowRust3397.png:YellowRust3397",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/5ce587152df94a74a3ca7c33ff2d39be78690ca98f63311450fd277f3d573000.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "5ce587152df94a74a3ca7c33ff2d39be78690ca98f63311450fd277f3d573000",
+      "source_locator": "BrownRust/BrownRust604.png:BrownRust604",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/5d268daaef5b33f3fa76a2277ca8d00aadff91773b4c0c6109607363248e3404.png",
+      "class_name": "wheat__healthy",
+      "sha256": "5d268daaef5b33f3fa76a2277ca8d00aadff91773b4c0c6109607363248e3404",
+      "source_locator": "Healthy/Healthy0.png:Healthy0",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/5d40fbf25d45a1331e035200ed031c534c9d540c04372b9339ca4f156be96454.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "5d40fbf25d45a1331e035200ed031c534c9d540c04372b9339ca4f156be96454",
+      "source_locator": "BrownRust/BrownRust1814.png:BrownRust1814",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5d9779772165bc82cfdd39f612e5ecc915465aafb8a605a84424f362c65d3933.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5d9779772165bc82cfdd39f612e5ecc915465aafb8a605a84424f362c65d3933",
+      "source_locator": "YellowRust/YellowRust3917.png:YellowRust3917",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5dec021b8b3b56b72f98d9babb093836fd355ef892a55c89da015a35cf498944.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5dec021b8b3b56b72f98d9babb093836fd355ef892a55c89da015a35cf498944",
+      "source_locator": "YellowRust/YellowRust1003.png:YellowRust1003",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5e10e502d8e781234091509badbc5b59a42133661c564de2b751fee9abe55531.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5e10e502d8e781234091509badbc5b59a42133661c564de2b751fee9abe55531",
+      "source_locator": "YellowRust/YellowRust2999.png:YellowRust2999",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/5fc5ce26b827b5f67a0da500c1bd923e8b70fe9d223331a71729170e6afaefac.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "5fc5ce26b827b5f67a0da500c1bd923e8b70fe9d223331a71729170e6afaefac",
+      "source_locator": "YellowRust/YellowRust2560.png:YellowRust2560",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/5ffa2316895692115a86b25173f78a415e5c65e36b2e446948589c0d6cba7dd9.png",
+      "class_name": "wheat__healthy",
+      "sha256": "5ffa2316895692115a86b25173f78a415e5c65e36b2e446948589c0d6cba7dd9",
+      "source_locator": "Healthy/Healthy613.png:Healthy613",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/6045a625f3a322e0080db5350c0863a9db067c7a7904e5ffc09b7fec2f275405.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "6045a625f3a322e0080db5350c0863a9db067c7a7904e5ffc09b7fec2f275405",
+      "source_locator": "BrownRust/BrownRust107.png:BrownRust107",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/60b9ef756c02507f2fe19433fd63d28faec1563d6fae0c3e6efabfa09a634df9.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "60b9ef756c02507f2fe19433fd63d28faec1563d6fae0c3e6efabfa09a634df9",
+      "source_locator": "YellowRust/YellowRust3210.png:YellowRust3210",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/6109b0020de3ba24b9258f471de338cefa54687b5cc1cb97a992ad6f383196ee.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "6109b0020de3ba24b9258f471de338cefa54687b5cc1cb97a992ad6f383196ee",
+      "source_locator": "BrownRust/BrownRust398.png:BrownRust398",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/6122d5f332362a1c7eb3d97660d4a2361d7fe6dd938fef30a2c68000a46002b0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "6122d5f332362a1c7eb3d97660d4a2361d7fe6dd938fef30a2c68000a46002b0",
+      "source_locator": "YellowRust/YellowRust806.png:YellowRust806",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/61ca3a9a92f033e6029e570343feb87b05cfa1d6c04061224895f2749936ca8e.png",
+      "class_name": "wheat__healthy",
+      "sha256": "61ca3a9a92f033e6029e570343feb87b05cfa1d6c04061224895f2749936ca8e",
+      "source_locator": "Healthy/Healthy175.png:Healthy175",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/61fd7035158565e63a19fedefedb5efe0469d877334c6bf54f759892636ba5b7.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "61fd7035158565e63a19fedefedb5efe0469d877334c6bf54f759892636ba5b7",
+      "source_locator": "YellowRust/YellowRust3539.png:YellowRust3539",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/635cdcb4061603f3f71096dd58599a5ca42155b812534639649a2bf2c9fce2a0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "635cdcb4061603f3f71096dd58599a5ca42155b812534639649a2bf2c9fce2a0",
+      "source_locator": "YellowRust/YellowRust2877.png:YellowRust2877",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/63d73012e6fabace28437f02b94f77401f0526dafa1f4a3fc63887645e3608db.png",
+      "class_name": "wheat__healthy",
+      "sha256": "63d73012e6fabace28437f02b94f77401f0526dafa1f4a3fc63887645e3608db",
+      "source_locator": "Healthy/Healthy2201.png:Healthy2201",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/63e5c9f12befd73bc3caead93267f9576108dce99e709cc9948d19fd1d5fabfa.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "63e5c9f12befd73bc3caead93267f9576108dce99e709cc9948d19fd1d5fabfa",
+      "source_locator": "YellowRust/YellowRust40.png:YellowRust40",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/64635770ba05f3e358c9dd2fabaa2cb3bec152759e9ebbafd2fa5d99a011f76a.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "64635770ba05f3e358c9dd2fabaa2cb3bec152759e9ebbafd2fa5d99a011f76a",
+      "source_locator": "BrownRust/BrownRust2179.png:BrownRust2179",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/64eeeaac85a496be262e56d4e43a0d4f8c80f21dc859c7e5f3a6464f6e06e148.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "64eeeaac85a496be262e56d4e43a0d4f8c80f21dc859c7e5f3a6464f6e06e148",
+      "source_locator": "BrownRust/BrownRust442.png:BrownRust442",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/656ae8e090afd94cd1e8b8c03d77f24b740dd623d759fc63b61ec6e438d391f0.png",
+      "class_name": "wheat__healthy",
+      "sha256": "656ae8e090afd94cd1e8b8c03d77f24b740dd623d759fc63b61ec6e438d391f0",
+      "source_locator": "Healthy/Healthy554.png:Healthy554",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/6630699d1eac7003796c05e35fdcd5787a23288a91fbd369f631ee7cfdd4243f.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "6630699d1eac7003796c05e35fdcd5787a23288a91fbd369f631ee7cfdd4243f",
+      "source_locator": "BrownRust/BrownRust1147.png:BrownRust1147",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/663227c8e606b77043fe1890aaa569a568f773c43ca459f42aa3df1f9bb6fa23.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "663227c8e606b77043fe1890aaa569a568f773c43ca459f42aa3df1f9bb6fa23",
+      "source_locator": "YellowRust/YellowRust3952.png:YellowRust3952",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/668a585c015b5daedc2cae0ab42cae5790ec2c48aa21f816ef636f64be181f2e.png",
+      "class_name": "wheat__healthy",
+      "sha256": "668a585c015b5daedc2cae0ab42cae5790ec2c48aa21f816ef636f64be181f2e",
+      "source_locator": "Healthy/Healthy1084.png:Healthy1084",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/6717f08e14371184f1ae037fc72b0bebd51f2008cfbb0df5ab0dd7bf17f470f4.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "6717f08e14371184f1ae037fc72b0bebd51f2008cfbb0df5ab0dd7bf17f470f4",
+      "source_locator": "BrownRust/BrownRust335.png:BrownRust335",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/673c029f538994acd64abb8fc8e71941a52bc13fd60360964c81d0e18a30b957.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "673c029f538994acd64abb8fc8e71941a52bc13fd60360964c81d0e18a30b957",
+      "source_locator": "YellowRust/YellowRust3531.png:YellowRust3531",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/6805115d02630a42c230711f478d5336208706918fb4dc520a516259c28b8eb2.png",
+      "class_name": "wheat__healthy",
+      "sha256": "6805115d02630a42c230711f478d5336208706918fb4dc520a516259c28b8eb2",
+      "source_locator": "Healthy/Healthy724.png:Healthy724",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/6883e62445513f71ea8a828c959a7f3d158ec7b2bd3e6f556e9c844a3574b126.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "6883e62445513f71ea8a828c959a7f3d158ec7b2bd3e6f556e9c844a3574b126",
+      "source_locator": "BrownRust/BrownRust1166.png:BrownRust1166",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/68bf59d1ece231ed372dad9ea6b6750f70479930a2885698d178832f2e44e838.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "68bf59d1ece231ed372dad9ea6b6750f70479930a2885698d178832f2e44e838",
+      "source_locator": "YellowRust/YellowRust1493.png:YellowRust1493",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/68c94bdb75216c771d1a2be31ae52daff3e209d4b206bf12ca0c0545ef77c563.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "68c94bdb75216c771d1a2be31ae52daff3e209d4b206bf12ca0c0545ef77c563",
+      "source_locator": "BrownRust/BrownRust720.png:BrownRust720",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/68d4177c700ee7c6840dc9ece83bba4c7188c8752440ba1e65ee059a172dcddb.png",
+      "class_name": "wheat__healthy",
+      "sha256": "68d4177c700ee7c6840dc9ece83bba4c7188c8752440ba1e65ee059a172dcddb",
+      "source_locator": "Healthy/Healthy124.png:Healthy124",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/68f66d84d89d139d2c9b066619cfb2dd0e4de44b53edd1464b4a4d8d036cda6c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "68f66d84d89d139d2c9b066619cfb2dd0e4de44b53edd1464b4a4d8d036cda6c",
+      "source_locator": "YellowRust/YellowRust3125.png:YellowRust3125",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/6999e4ce9748baee41552af601c60f989b3bc9a5b738da6407bff564d5ea9e86.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "6999e4ce9748baee41552af601c60f989b3bc9a5b738da6407bff564d5ea9e86",
+      "source_locator": "YellowRust/YellowRust738.png:YellowRust738",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/6b77ceb2ee0d2af0ad0d4e0fc9c5886ef6e2f982b1ea41387c901aa34e24ea19.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "6b77ceb2ee0d2af0ad0d4e0fc9c5886ef6e2f982b1ea41387c901aa34e24ea19",
+      "source_locator": "YellowRust/YellowRust482.png:YellowRust482",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/6b7a7c5345abd221bd9b328c3757726b741eb8da452affd612a5b09ff3f98ad7.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "6b7a7c5345abd221bd9b328c3757726b741eb8da452affd612a5b09ff3f98ad7",
+      "source_locator": "YellowRust/YellowRust2878.png:YellowRust2878",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/6b9b85655c9149eb23c6c0b40f0bc75abfcae604f3b40d98bc2544790c389f7e.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "6b9b85655c9149eb23c6c0b40f0bc75abfcae604f3b40d98bc2544790c389f7e",
+      "source_locator": "YellowRust/YellowRust1558.png:YellowRust1558",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/6c3cce7a27cefb38d03bff461a429ee5ac2fa1b070c6015de67c07648f8ec256.png",
+      "class_name": "wheat__healthy",
+      "sha256": "6c3cce7a27cefb38d03bff461a429ee5ac2fa1b070c6015de67c07648f8ec256",
+      "source_locator": "Healthy/Healthy1598.png:Healthy1598",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/6f5f0c3601008442b3f5db4d74b76978023d06780b7f68799fa253a0ffef6335.png",
+      "class_name": "wheat__healthy",
+      "sha256": "6f5f0c3601008442b3f5db4d74b76978023d06780b7f68799fa253a0ffef6335",
+      "source_locator": "Healthy/Healthy1393.png:Healthy1393",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/6fa0552e65b7c3e90b863ee769a7623915fbb6ff384d4dca171264cc6a982173.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "6fa0552e65b7c3e90b863ee769a7623915fbb6ff384d4dca171264cc6a982173",
+      "source_locator": "YellowRust/YellowRust679.png:YellowRust679",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/6ffb1d94c53fa6e61aa1a7105cb1b1da337224a1d931bbab1d7ae2f917152546.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "6ffb1d94c53fa6e61aa1a7105cb1b1da337224a1d931bbab1d7ae2f917152546",
+      "source_locator": "BrownRust/BrownRust679.png:BrownRust679",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/705b8123f8ff4011694588a3f436cb32a361f88613b24dd5e04bbe3eb4b5337f.png",
+      "class_name": "wheat__healthy",
+      "sha256": "705b8123f8ff4011694588a3f436cb32a361f88613b24dd5e04bbe3eb4b5337f",
+      "source_locator": "Healthy/Healthy2251.png:Healthy2251",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/733262a6ca01de3759ef8ff8bc583b33b4f5cb091a6cce40ce1b5e8e18b72021.png",
+      "class_name": "wheat__healthy",
+      "sha256": "733262a6ca01de3759ef8ff8bc583b33b4f5cb091a6cce40ce1b5e8e18b72021",
+      "source_locator": "Healthy/Healthy1280.png:Healthy1280",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/734f5136550189426ffec5f692f10e89d943d09cce93c6c29f5683f2c9631de4.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "734f5136550189426ffec5f692f10e89d943d09cce93c6c29f5683f2c9631de4",
+      "source_locator": "YellowRust/YellowRust1753.png:YellowRust1753",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/736fac106ccc90fde248747083d64ba9fa3d68c6b0f4e7a2b8bdc8714c052cbf.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "736fac106ccc90fde248747083d64ba9fa3d68c6b0f4e7a2b8bdc8714c052cbf",
+      "source_locator": "YellowRust/YellowRust1915.png:YellowRust1915",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/7384290c445e5a2bcdd0183fb379f99c7972089e34083fe639851edbb388e8d8.png",
+      "class_name": "wheat__healthy",
+      "sha256": "7384290c445e5a2bcdd0183fb379f99c7972089e34083fe639851edbb388e8d8",
+      "source_locator": "Healthy/Healthy1270.png:Healthy1270",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/74d6a9b04d7396d24e6b59cf695e7dcfe4b835ef42d4110fca7668d35c90eab0.png",
+      "class_name": "wheat__healthy",
+      "sha256": "74d6a9b04d7396d24e6b59cf695e7dcfe4b835ef42d4110fca7668d35c90eab0",
+      "source_locator": "Healthy/Healthy780.png:Healthy780",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/74eee49097e4a8a7e79eff8cd76d533f16023132860cd32701a59aee551cf841.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "74eee49097e4a8a7e79eff8cd76d533f16023132860cd32701a59aee551cf841",
+      "source_locator": "YellowRust/YellowRust3422.png:YellowRust3422",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/755c0604496b78f3cf9c005e1b1b3a682e31452182b8b4504533859e04f3ea50.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "755c0604496b78f3cf9c005e1b1b3a682e31452182b8b4504533859e04f3ea50",
+      "source_locator": "BrownRust/BrownRust1248.png:BrownRust1248",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/7626db5ca35104f1dae3778be26e2e843c7337e649ddf82b7730c8e949447d0a.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "7626db5ca35104f1dae3778be26e2e843c7337e649ddf82b7730c8e949447d0a",
+      "source_locator": "BrownRust/BrownRust257.png:BrownRust257",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/777ab411be63103bcb4303f5aea2b44db3f8c04ad37795f61f421b2f04e314ad.png",
+      "class_name": "wheat__healthy",
+      "sha256": "777ab411be63103bcb4303f5aea2b44db3f8c04ad37795f61f421b2f04e314ad",
+      "source_locator": "Healthy/Healthy1042.png:Healthy1042",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/781c6211d9222d3643fbffcae721d1be1125e52e48c043d030ddf07ea8ef47b0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "781c6211d9222d3643fbffcae721d1be1125e52e48c043d030ddf07ea8ef47b0",
+      "source_locator": "YellowRust/YellowRust2661.png:YellowRust2661",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/79a98fc359b6230357b7e7e8767bc678ec27b4538c7d2a21c697162e6baa4079.png",
+      "class_name": "wheat__healthy",
+      "sha256": "79a98fc359b6230357b7e7e8767bc678ec27b4538c7d2a21c697162e6baa4079",
+      "source_locator": "Healthy/Healthy383.png:Healthy383",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/79c31de919633a0d4a8f85942b24a86942119a79dbd2632564fa91d2cd8795a7.png",
+      "class_name": "wheat__healthy",
+      "sha256": "79c31de919633a0d4a8f85942b24a86942119a79dbd2632564fa91d2cd8795a7",
+      "source_locator": "Healthy/Healthy17.png:Healthy17",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/7a332899674bfd96818491273702a1eb159792cec8cd791e2c1dc889bcde0da7.png",
+      "class_name": "wheat__healthy",
+      "sha256": "7a332899674bfd96818491273702a1eb159792cec8cd791e2c1dc889bcde0da7",
+      "source_locator": "Healthy/Healthy4.png:Healthy4",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/7be45cad05ab022bbae3abd8ead7744eb0bb2682860283644f6c7761f06b0662.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "7be45cad05ab022bbae3abd8ead7744eb0bb2682860283644f6c7761f06b0662",
+      "source_locator": "BrownRust/BrownRust660.png:BrownRust660",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/7c734728cd73a32b92bbe06a21b2b5def09d70dc5aaf7e49b02f197df14e0539.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "7c734728cd73a32b92bbe06a21b2b5def09d70dc5aaf7e49b02f197df14e0539",
+      "source_locator": "BrownRust/BrownRust693.png:BrownRust693",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/7db55a548f806af9a47142dc0702acda864650d2e2609952405db069730032d1.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "7db55a548f806af9a47142dc0702acda864650d2e2609952405db069730032d1",
+      "source_locator": "BrownRust/BrownRust174.png:BrownRust174",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/7e1368b07c365c03d4d62f12931d6495bfdcb425b842c277ca15798b3b465b8a.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "7e1368b07c365c03d4d62f12931d6495bfdcb425b842c277ca15798b3b465b8a",
+      "source_locator": "YellowRust/YellowRust2324.png:YellowRust2324",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/7e47c298dbd297720d3e4cc50404fd4920c0c4c89297fca384c2cbaacaca61a1.png",
+      "class_name": "wheat__healthy",
+      "sha256": "7e47c298dbd297720d3e4cc50404fd4920c0c4c89297fca384c2cbaacaca61a1",
+      "source_locator": "Healthy/Healthy936.png:Healthy936",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/7e8142e9d495a48d77c8c5aaf04da28df01261f0b142cf43a6fee79d6cbbcef2.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "7e8142e9d495a48d77c8c5aaf04da28df01261f0b142cf43a6fee79d6cbbcef2",
+      "source_locator": "YellowRust/YellowRust3742.png:YellowRust3742",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/7eb8f990e49b76088f5b46cabe857387936a09a83e2efc366fccb68bcc81eefa.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "7eb8f990e49b76088f5b46cabe857387936a09a83e2efc366fccb68bcc81eefa",
+      "source_locator": "BrownRust/BrownRust824.png:BrownRust824",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/8059d8c754c46d870002c3f0c9896c9648b15e8bfe49fe90c942252b35ef007b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "8059d8c754c46d870002c3f0c9896c9648b15e8bfe49fe90c942252b35ef007b",
+      "source_locator": "YellowRust/YellowRust2083.png:YellowRust2083",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/80a804730d8f889baa412b0041b4da558b2049400cf34ea01d8802b5a0bba7b0.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "80a804730d8f889baa412b0041b4da558b2049400cf34ea01d8802b5a0bba7b0",
+      "source_locator": "BrownRust/BrownRust429.png:BrownRust429",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/80ae4877656e31bea2f644b3e3ae8f200d399cb6fff5f8180305705b61808e2d.png",
+      "class_name": "wheat__healthy",
+      "sha256": "80ae4877656e31bea2f644b3e3ae8f200d399cb6fff5f8180305705b61808e2d",
+      "source_locator": "Healthy/Healthy134.png:Healthy134",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/81355d2b4167201d7b4ac755dfec1c8afcf8f7c4d556043e62ec9baea2370c1c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "81355d2b4167201d7b4ac755dfec1c8afcf8f7c4d556043e62ec9baea2370c1c",
+      "source_locator": "YellowRust/YellowRust829.png:YellowRust829",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/814c7873cc3aee5e5a594b7ad5adec9de44b789beb336529eadc17a181783d24.png",
+      "class_name": "wheat__healthy",
+      "sha256": "814c7873cc3aee5e5a594b7ad5adec9de44b789beb336529eadc17a181783d24",
+      "source_locator": "Healthy/Healthy1843.png:Healthy1843",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/81730b468a5ba9ab058e381fc13293d5be2c922ccb01e8660c71c9002efc6119.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "81730b468a5ba9ab058e381fc13293d5be2c922ccb01e8660c71c9002efc6119",
+      "source_locator": "BrownRust/BrownRust1920.png:BrownRust1920",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/818cbf6bfd13e0d4ea71c45097e111bb730d290ffb10e7c7b9ab20da8448de35.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "818cbf6bfd13e0d4ea71c45097e111bb730d290ffb10e7c7b9ab20da8448de35",
+      "source_locator": "BrownRust/BrownRust2357.png:BrownRust2357",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/81ae71e151bb113db655951845bb40cc936b8bf92f3c089c6e9a10eb9c56af10.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "81ae71e151bb113db655951845bb40cc936b8bf92f3c089c6e9a10eb9c56af10",
+      "source_locator": "BrownRust/BrownRust876.png:BrownRust876",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/82dbd138792f29219490e7f2fb49bd1b761683b2d510425cb1accd075b8975b6.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "82dbd138792f29219490e7f2fb49bd1b761683b2d510425cb1accd075b8975b6",
+      "source_locator": "YellowRust/YellowRust561.png:YellowRust561",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/836c84b5f4f05707e1a84aae5d6554d8d457aadaa2b01c1e196b544afe05806f.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "836c84b5f4f05707e1a84aae5d6554d8d457aadaa2b01c1e196b544afe05806f",
+      "source_locator": "YellowRust/YellowRust1386.png:YellowRust1386",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/83eef37c65b71bb690b875f5137142bbca0fce2d6e93a7eb91cab75bbf74db6c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "83eef37c65b71bb690b875f5137142bbca0fce2d6e93a7eb91cab75bbf74db6c",
+      "source_locator": "YellowRust/YellowRust1455.png:YellowRust1455",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/849498c350b902108a8eb5c35f3074abd5fd8aa0be809c315014b70ab4afccf7.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "849498c350b902108a8eb5c35f3074abd5fd8aa0be809c315014b70ab4afccf7",
+      "source_locator": "BrownRust/BrownRust2062.png:BrownRust2062",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/8696e5ade4e35c12329d15867bdbea03352278d06da4f57415d228402cbc0805.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "8696e5ade4e35c12329d15867bdbea03352278d06da4f57415d228402cbc0805",
+      "source_locator": "BrownRust/BrownRust1647.png:BrownRust1647",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/87120722725ef604e3582c6b0ddb9574ef331434a8e733305c9d8bc5f9484331.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "87120722725ef604e3582c6b0ddb9574ef331434a8e733305c9d8bc5f9484331",
+      "source_locator": "YellowRust/YellowRust2899.png:YellowRust2899",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/873dcafb6b38854ddc5a62138499ef1f42af6b2c1ecf8039889777eb593d01ae.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "873dcafb6b38854ddc5a62138499ef1f42af6b2c1ecf8039889777eb593d01ae",
+      "source_locator": "BrownRust/BrownRust1772.png:BrownRust1772",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/87a7c7a51fe34d22e5ace73b5c7ad72fd7e82ca07fcfd42f3c3c6f63f3862957.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "87a7c7a51fe34d22e5ace73b5c7ad72fd7e82ca07fcfd42f3c3c6f63f3862957",
+      "source_locator": "BrownRust/BrownRust156.png:BrownRust156",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/8940c8b00a522155ae9336314033c0e80f23209649711ef1b46b796fad99e32b.png",
+      "class_name": "wheat__healthy",
+      "sha256": "8940c8b00a522155ae9336314033c0e80f23209649711ef1b46b796fad99e32b",
+      "source_locator": "Healthy/Healthy1339.png:Healthy1339",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/8acffae3efd406576e32ee02fb9d9baa31b2bf642bdee215bc304f5c1a39a509.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "8acffae3efd406576e32ee02fb9d9baa31b2bf642bdee215bc304f5c1a39a509",
+      "source_locator": "BrownRust/BrownRust91.png:BrownRust91",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/8c02fb24a17ff7f39382576a3c0a749e530871d5750d2c894e1cb4d7832aac4b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "8c02fb24a17ff7f39382576a3c0a749e530871d5750d2c894e1cb4d7832aac4b",
+      "source_locator": "BrownRust/BrownRust921.png:BrownRust921",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/8cc8997d0ca14e87c26bbfe41ec3cab9fc6e8d95953062d58f4ceaf589491d20.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "8cc8997d0ca14e87c26bbfe41ec3cab9fc6e8d95953062d58f4ceaf589491d20",
+      "source_locator": "YellowRust/YellowRust3716.png:YellowRust3716",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/8d7c3eb4b4e228baefdfd23eca3f65471b15cbd259c0ec7f7bb5d5856f9a23dd.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "8d7c3eb4b4e228baefdfd23eca3f65471b15cbd259c0ec7f7bb5d5856f9a23dd",
+      "source_locator": "YellowRust/YellowRust532.png:YellowRust532",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/903dc8a37008e3e7c0cae866f68c93ef527ae96a9ffb3905f56630d50a6c86c2.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "903dc8a37008e3e7c0cae866f68c93ef527ae96a9ffb3905f56630d50a6c86c2",
+      "source_locator": "YellowRust/YellowRust972.png:YellowRust972",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9076900cc67661053876c91bd66632617a34e56a907254f70459cff3b7b483d1.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9076900cc67661053876c91bd66632617a34e56a907254f70459cff3b7b483d1",
+      "source_locator": "YellowRust/YellowRust1809.png:YellowRust1809",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/90bebbe81cdb837c640d4a5e59493e859f4f3385c2b6a6ab9f652fbb1c5b8c8d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "90bebbe81cdb837c640d4a5e59493e859f4f3385c2b6a6ab9f652fbb1c5b8c8d",
+      "source_locator": "YellowRust/YellowRust1639.png:YellowRust1639",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/91462f0b091b0356006da2d4a0504a659a1aad55fa173d0836ee5a797075f63c.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "91462f0b091b0356006da2d4a0504a659a1aad55fa173d0836ee5a797075f63c",
+      "source_locator": "BrownRust/BrownRust983.png:BrownRust983",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/9151a0f2aa9a353fc7c2d5f2af283a984508c75c265e14134f8d637438d60472.png",
+      "class_name": "wheat__healthy",
+      "sha256": "9151a0f2aa9a353fc7c2d5f2af283a984508c75c265e14134f8d637438d60472",
+      "source_locator": "Healthy/Healthy1743.png:Healthy1743",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/92e7d4aa755c5e098eeb06de26e74f51aec2c79e908edae5a33c882e5b60e787.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "92e7d4aa755c5e098eeb06de26e74f51aec2c79e908edae5a33c882e5b60e787",
+      "source_locator": "YellowRust/YellowRust72.png:YellowRust72",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/93327bea996e06f6a84b6f3d6d1f858377033a0b785000206b4cd57ce78e4068.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "93327bea996e06f6a84b6f3d6d1f858377033a0b785000206b4cd57ce78e4068",
+      "source_locator": "YellowRust/YellowRust196.png:YellowRust196",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9383bad48442b72ec79c54df886353105384be8323d7dd9fef26454ba0e07193.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9383bad48442b72ec79c54df886353105384be8323d7dd9fef26454ba0e07193",
+      "source_locator": "YellowRust/YellowRust3759.png:YellowRust3759",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/93ab39f5f72f29f35c844239ee98d0f26c8fd5985e9fff1e5c8098741c7c0eca.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "93ab39f5f72f29f35c844239ee98d0f26c8fd5985e9fff1e5c8098741c7c0eca",
+      "source_locator": "YellowRust/YellowRust2840.png:YellowRust2840",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/94496194235392553c08c8fdf04c75e820376d23acfa8b54962437dcf1281bfc.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "94496194235392553c08c8fdf04c75e820376d23acfa8b54962437dcf1281bfc",
+      "source_locator": "YellowRust/YellowRust3298.png:YellowRust3298",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/953f25cf8f05d8b870fc59361b37103c961b8ba3a93beef1e8af0c550479fcc4.png",
+      "class_name": "wheat__healthy",
+      "sha256": "953f25cf8f05d8b870fc59361b37103c961b8ba3a93beef1e8af0c550479fcc4",
+      "source_locator": "Healthy/Healthy1928.png:Healthy1928",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/97a72d5197c3cd0c654b8eb8a753dca8f3902a0434b8f1cfffe5a67a38ecb495.png",
+      "class_name": "wheat__healthy",
+      "sha256": "97a72d5197c3cd0c654b8eb8a753dca8f3902a0434b8f1cfffe5a67a38ecb495",
+      "source_locator": "Healthy/Healthy1850.png:Healthy1850",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/97b5293d8e6e5b91fe0bd50aa20a086b0d3d286407e6f638c5ad93e6530d6511.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "97b5293d8e6e5b91fe0bd50aa20a086b0d3d286407e6f638c5ad93e6530d6511",
+      "source_locator": "YellowRust/YellowRust2468.png:YellowRust2468",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/980140a9a516ea7a7cb92a3f34640486162eb17b3dff06d42bfca9b542424b5c.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "980140a9a516ea7a7cb92a3f34640486162eb17b3dff06d42bfca9b542424b5c",
+      "source_locator": "BrownRust/BrownRust1997.png:BrownRust1997",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/983c38a1ce8f560d5642de971048f0ab616839b48f4660c2d333a2b16f2fc887.png",
+      "class_name": "wheat__healthy",
+      "sha256": "983c38a1ce8f560d5642de971048f0ab616839b48f4660c2d333a2b16f2fc887",
+      "source_locator": "Healthy/Healthy1526.png:Healthy1526",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/99e2c17d6e152f7df6ba95e70d8a8fad8a765317cb022b820bcc24ec9a648d2d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "99e2c17d6e152f7df6ba95e70d8a8fad8a765317cb022b820bcc24ec9a648d2d",
+      "source_locator": "YellowRust/YellowRust1923.png:YellowRust1923",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9ac9d4745ae80ae84a3ce320f2d5a35ed6b7877c41c9c603fe5d9f01b4a692f4.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9ac9d4745ae80ae84a3ce320f2d5a35ed6b7877c41c9c603fe5d9f01b4a692f4",
+      "source_locator": "YellowRust/YellowRust2222.png:YellowRust2222",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9b68d2f521a6a01d43637d4218b85bdaed701d2ef6c1ef4536d0f9aa40b42f5b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9b68d2f521a6a01d43637d4218b85bdaed701d2ef6c1ef4536d0f9aa40b42f5b",
+      "source_locator": "YellowRust/YellowRust2757.png:YellowRust2757",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9b85a9625c0a88cf76d5a1ef82a683b26ad53cfcae48b54ec64416e39ffca3a0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9b85a9625c0a88cf76d5a1ef82a683b26ad53cfcae48b54ec64416e39ffca3a0",
+      "source_locator": "YellowRust/YellowRust4143.png:YellowRust4143",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9d432cd27294ddcd86d09bfb84d8d89a3002596d07f44191723c58eb69eb13ea.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9d432cd27294ddcd86d09bfb84d8d89a3002596d07f44191723c58eb69eb13ea",
+      "source_locator": "YellowRust/YellowRust1046.png:YellowRust1046",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9f158dbf5e76d2269e9d32d165ef307e9a7e50800af3e22e36052ed4a4bc83d2.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9f158dbf5e76d2269e9d32d165ef307e9a7e50800af3e22e36052ed4a4bc83d2",
+      "source_locator": "YellowRust/YellowRust478.png:YellowRust478",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9f32aff432213567aeb9b2343e5ea16a9819cab18aa8d2670c69a3c858125788.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9f32aff432213567aeb9b2343e5ea16a9819cab18aa8d2670c69a3c858125788",
+      "source_locator": "YellowRust/YellowRust3165.png:YellowRust3165",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9f7791b0e6bd0b11ef5eb23013500bf7cd0c630cf7d978ef1eecf137532eddd6.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9f7791b0e6bd0b11ef5eb23013500bf7cd0c630cf7d978ef1eecf137532eddd6",
+      "source_locator": "YellowRust/YellowRust2502.png:YellowRust2502",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/9fa1078646c7efe480706b9a341cbc22aa55302d29cd35be37612d2fa52cef43.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "9fa1078646c7efe480706b9a341cbc22aa55302d29cd35be37612d2fa52cef43",
+      "source_locator": "YellowRust/YellowRust4056.png:YellowRust4056",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/a0239f6b57e61a785f806884eede9ee7241631d52f6a67a00c01992b50a07bcf.png",
+      "class_name": "wheat__healthy",
+      "sha256": "a0239f6b57e61a785f806884eede9ee7241631d52f6a67a00c01992b50a07bcf",
+      "source_locator": "Healthy/Healthy1688.png:Healthy1688",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a057b4e7aaa6daeb52726c2f2dc353817eea4aa5fa9df1ede81bcf1326b913da.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a057b4e7aaa6daeb52726c2f2dc353817eea4aa5fa9df1ede81bcf1326b913da",
+      "source_locator": "YellowRust/YellowRust1110.png:YellowRust1110",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/a11c2adf8bb3405284d17ebb3ef0282126b69217c3ddc2593daf9542bc930300.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "a11c2adf8bb3405284d17ebb3ef0282126b69217c3ddc2593daf9542bc930300",
+      "source_locator": "BrownRust/BrownRust407.png:BrownRust407",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a1cda3d32a44f9df6b0b1a77fd24622aa53b7463394ba44a7952fd3636551568.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a1cda3d32a44f9df6b0b1a77fd24622aa53b7463394ba44a7952fd3636551568",
+      "source_locator": "YellowRust/YellowRust2405.png:YellowRust2405",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a219191ac912d2eabf223e1f1e7aa4eba2d18585ca0852a91a487f14c03dc93d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a219191ac912d2eabf223e1f1e7aa4eba2d18585ca0852a91a487f14c03dc93d",
+      "source_locator": "YellowRust/YellowRust1402.png:YellowRust1402",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a3189bb06ccfdd007763e667b520b7453ab4571f246c5cdb184bb5f35a2f353e.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a3189bb06ccfdd007763e667b520b7453ab4571f246c5cdb184bb5f35a2f353e",
+      "source_locator": "YellowRust/YellowRust3421.png:YellowRust3421",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a371ff67783a1c96c9c803d0a90e91b92fadf20ffa71e33deb24ebe05320ae05.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a371ff67783a1c96c9c803d0a90e91b92fadf20ffa71e33deb24ebe05320ae05",
+      "source_locator": "YellowRust/YellowRust1769.png:YellowRust1769",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a3c31fc91c0abcb6bef8c9c169388916e9ca083f86a9a721d9f46d2b9742ff18.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a3c31fc91c0abcb6bef8c9c169388916e9ca083f86a9a721d9f46d2b9742ff18",
+      "source_locator": "YellowRust/YellowRust3483.png:YellowRust3483",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a4683e47c1750acc72fb7ff6eb9f8e182597a1c9c882d947060dca2b88ae4801.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a4683e47c1750acc72fb7ff6eb9f8e182597a1c9c882d947060dca2b88ae4801",
+      "source_locator": "YellowRust/YellowRust2114.png:YellowRust2114",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/a468f31468f90d98647f78595bfc57fa4b0e095ce63718966271f156f021b70c.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "a468f31468f90d98647f78595bfc57fa4b0e095ce63718966271f156f021b70c",
+      "source_locator": "BrownRust/BrownRust1719.png:BrownRust1719",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/a644add4e53532f3a8d6f0435cfdb4cc9007e344b9956fd776ab4c5d446001a1.png",
+      "class_name": "wheat__healthy",
+      "sha256": "a644add4e53532f3a8d6f0435cfdb4cc9007e344b9956fd776ab4c5d446001a1",
+      "source_locator": "Healthy/Healthy1711.png:Healthy1711",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/a655619b02c8f75f165289959d5c355cc3d4df357db53f0f0e908e3956e91a27.png",
+      "class_name": "wheat__healthy",
+      "sha256": "a655619b02c8f75f165289959d5c355cc3d4df357db53f0f0e908e3956e91a27",
+      "source_locator": "Healthy/Healthy1534.png:Healthy1534",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a80a73d2f57100a4a0f7edd5341875e761571df3cbee4d28c491fd10207a690d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a80a73d2f57100a4a0f7edd5341875e761571df3cbee4d28c491fd10207a690d",
+      "source_locator": "YellowRust/YellowRust3259.png:YellowRust3259",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/a80bc6fade990fd4c5baf1fb529903087f7d396d9e0bac868b4b62238f017e30.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "a80bc6fade990fd4c5baf1fb529903087f7d396d9e0bac868b4b62238f017e30",
+      "source_locator": "BrownRust/BrownRust1119.png:BrownRust1119",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/a8400919f9e1b17b532df96ba93085182edf956940b0332b256e14c8eafbdc72.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "a8400919f9e1b17b532df96ba93085182edf956940b0332b256e14c8eafbdc72",
+      "source_locator": "BrownRust/BrownRust998.png:BrownRust998",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/a8d85318b32905196823c51d843e6ffdda71ad6ccd1816851cbc9774fd680eb6.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "a8d85318b32905196823c51d843e6ffdda71ad6ccd1816851cbc9774fd680eb6",
+      "source_locator": "YellowRust/YellowRust2167.png:YellowRust2167",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/a9bfef10e74ae22c329073160bffee83d7473c1b70638a0563b59c28686b4028.png",
+      "class_name": "wheat__healthy",
+      "sha256": "a9bfef10e74ae22c329073160bffee83d7473c1b70638a0563b59c28686b4028",
+      "source_locator": "Healthy/Healthy728.png:Healthy728",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/aaedadd121a93c5195a3e319324566e147bee6d460eea8fa317c178ff8dbb72b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "aaedadd121a93c5195a3e319324566e147bee6d460eea8fa317c178ff8dbb72b",
+      "source_locator": "YellowRust/YellowRust2187.png:YellowRust2187",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/ab01a6d807c543a4cc75a4dc86b60123ee2cca76046b1ddd2a9ea0277952bbdb.png",
+      "class_name": "wheat__healthy",
+      "sha256": "ab01a6d807c543a4cc75a4dc86b60123ee2cca76046b1ddd2a9ea0277952bbdb",
+      "source_locator": "Healthy/Healthy420.png:Healthy420",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/ab7ee71fc7bff5b77d09cac5e34ca1d96b9a1315f36e569d048dfadf0c6dc84d.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "ab7ee71fc7bff5b77d09cac5e34ca1d96b9a1315f36e569d048dfadf0c6dc84d",
+      "source_locator": "BrownRust/BrownRust1339.png:BrownRust1339",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/ac51827268f364ded113456507e03aef9289ccdb72b8fc67c7331e5f4c641f4d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "ac51827268f364ded113456507e03aef9289ccdb72b8fc67c7331e5f4c641f4d",
+      "source_locator": "YellowRust/YellowRust2512.png:YellowRust2512",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/ad6559aabb711bab5eb93f2c7e3362a7ee5b200562de2a7d96bd7f82f2ca2b23.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "ad6559aabb711bab5eb93f2c7e3362a7ee5b200562de2a7d96bd7f82f2ca2b23",
+      "source_locator": "YellowRust/YellowRust3947.png:YellowRust3947",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/ad680b35aa2ba1bf086a1aa9e6c75a5692a7e29e60c1f5d1159defbb1024eaee.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "ad680b35aa2ba1bf086a1aa9e6c75a5692a7e29e60c1f5d1159defbb1024eaee",
+      "source_locator": "YellowRust/YellowRust3665.png:YellowRust3665",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/ad7f0f566d1b5a00a1f3c67982a549da19c08b62acfb5fe7745c6c82a0ea38a8.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "ad7f0f566d1b5a00a1f3c67982a549da19c08b62acfb5fe7745c6c82a0ea38a8",
+      "source_locator": "BrownRust/BrownRust890.png:BrownRust890",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/adc1531c76397b7bfe97ff880e48dc442fff2376a5f38c2e3bb34b4163a16f12.png",
+      "class_name": "wheat__healthy",
+      "sha256": "adc1531c76397b7bfe97ff880e48dc442fff2376a5f38c2e3bb34b4163a16f12",
+      "source_locator": "Healthy/Healthy90.png:Healthy90",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b06db8b14c9583fa52e8f541f001d17982bdd210c05baecfedc07eb016fd4fee.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b06db8b14c9583fa52e8f541f001d17982bdd210c05baecfedc07eb016fd4fee",
+      "source_locator": "YellowRust/YellowRust2940.png:YellowRust2940",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b0b375a9a0cdf0d7b08eecb9fe2556529a91dc707932e8aab13164d2f958a082.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b0b375a9a0cdf0d7b08eecb9fe2556529a91dc707932e8aab13164d2f958a082",
+      "source_locator": "YellowRust/YellowRust2912.png:YellowRust2912",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/b1167aee3dec94f3a47d91a2ff7eed0ead75bb99778f0792fb61e2ee3cefb134.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "b1167aee3dec94f3a47d91a2ff7eed0ead75bb99778f0792fb61e2ee3cefb134",
+      "source_locator": "BrownRust/BrownRust1704.png:BrownRust1704",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/b350246d18802082d4e34c830d59be51005036b07feec266a328130745d4d2a3.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "b350246d18802082d4e34c830d59be51005036b07feec266a328130745d4d2a3",
+      "source_locator": "BrownRust/BrownRust789.png:BrownRust789",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b3c329e7fc7974d9496bbcd6ea099f3f5ea8956e8b1615c3b71fbbafe3529a52.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b3c329e7fc7974d9496bbcd6ea099f3f5ea8956e8b1615c3b71fbbafe3529a52",
+      "source_locator": "YellowRust/YellowRust1929.png:YellowRust1929",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/b3cb71071fd67c6f1aa44bbd90ca6c3b91343b3f42a92081fe056f1935e09fc8.png",
+      "class_name": "wheat__healthy",
+      "sha256": "b3cb71071fd67c6f1aa44bbd90ca6c3b91343b3f42a92081fe056f1935e09fc8",
+      "source_locator": "Healthy/Healthy2229.png:Healthy2229",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b416139fc7d942cf5d91440e4146a211cd8a1ef1ae242d6a6b96e91c533482a2.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b416139fc7d942cf5d91440e4146a211cd8a1ef1ae242d6a6b96e91c533482a2",
+      "source_locator": "YellowRust/YellowRust4383.png:YellowRust4383",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b466868a6a7bef89bdd1d89c8c8b5dc0f73a98255a4cab235772d1f71b1815de.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b466868a6a7bef89bdd1d89c8c8b5dc0f73a98255a4cab235772d1f71b1815de",
+      "source_locator": "YellowRust/YellowRust113.png:YellowRust113",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/b481485bb537a42743523763142559478321ca8033fba5846e3d9b15552b1baf.png",
+      "class_name": "wheat__healthy",
+      "sha256": "b481485bb537a42743523763142559478321ca8033fba5846e3d9b15552b1baf",
+      "source_locator": "Healthy/Healthy1373.png:Healthy1373",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b4a0c352353335549e1a427b0c66798348d3b07e540ce7831f1af9c3827f4f18.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b4a0c352353335549e1a427b0c66798348d3b07e540ce7831f1af9c3827f4f18",
+      "source_locator": "YellowRust/YellowRust957.png:YellowRust957",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/b4e7df63c207e9d3565c0780cba756897f804bbb0c0edaf915de3d657cab792b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "b4e7df63c207e9d3565c0780cba756897f804bbb0c0edaf915de3d657cab792b",
+      "source_locator": "BrownRust/BrownRust1572.png:BrownRust1572",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b4f5a07692110898be82698e8f5b9c984e4e95541272c2fd2404e9429ee9ecf8.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b4f5a07692110898be82698e8f5b9c984e4e95541272c2fd2404e9429ee9ecf8",
+      "source_locator": "YellowRust/YellowRust1651.png:YellowRust1651",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b5545d28d72e770a6ad1deef470da2c5ea0925936b7c0dde097269c3f15d48c4.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b5545d28d72e770a6ad1deef470da2c5ea0925936b7c0dde097269c3f15d48c4",
+      "source_locator": "YellowRust/YellowRust4205.png:YellowRust4205",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/b576630f237f309408bc2a43e12deb2601df467327b57dc897a9697b923cec98.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "b576630f237f309408bc2a43e12deb2601df467327b57dc897a9697b923cec98",
+      "source_locator": "BrownRust/BrownRust2418.png:BrownRust2418",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/b58d8510f6f505333bf8e60cef8d02092ee5c753783c1c583fd3fb52c15c4aa2.png",
+      "class_name": "wheat__healthy",
+      "sha256": "b58d8510f6f505333bf8e60cef8d02092ee5c753783c1c583fd3fb52c15c4aa2",
+      "source_locator": "Healthy/Healthy1893.png:Healthy1893",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b5bd7c3f3841cb9a469315e00c326a8e45b90363df2655528e6eab6d0fb09045.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b5bd7c3f3841cb9a469315e00c326a8e45b90363df2655528e6eab6d0fb09045",
+      "source_locator": "YellowRust/YellowRust2938.png:YellowRust2938",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b6dac5524d8fbd236156e4c5d86844d6a5f817de0045d8fff1072935656419b7.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b6dac5524d8fbd236156e4c5d86844d6a5f817de0045d8fff1072935656419b7",
+      "source_locator": "YellowRust/YellowRust2292.png:YellowRust2292",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b71c6a442cadf71a2dd3f656a0b09e11d4b08eb75d23193b60746ed80a8d7f6d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b71c6a442cadf71a2dd3f656a0b09e11d4b08eb75d23193b60746ed80a8d7f6d",
+      "source_locator": "YellowRust/YellowRust3011.png:YellowRust3011",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/b7a5fed3fd9e1ac337973e9b4fc8c7dbefa49cc4374504ad6bd42845a487b1c6.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "b7a5fed3fd9e1ac337973e9b4fc8c7dbefa49cc4374504ad6bd42845a487b1c6",
+      "source_locator": "BrownRust/BrownRust705.png:BrownRust705",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/b7c8cff30c93dc6b737806285ef97cafd9ca098420d9c4a86169d6603a10cef7.png",
+      "class_name": "wheat__healthy",
+      "sha256": "b7c8cff30c93dc6b737806285ef97cafd9ca098420d9c4a86169d6603a10cef7",
+      "source_locator": "Healthy/Healthy2208.png:Healthy2208",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b81b1530819b98cb3ea8b11382f5ca917b079fadbfa9781e7269181be222c67f.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b81b1530819b98cb3ea8b11382f5ca917b079fadbfa9781e7269181be222c67f",
+      "source_locator": "YellowRust/YellowRust1329.png:YellowRust1329",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/b8d09d9f031b9fafe3d1438df171babd73e7b55477766c4a1ae29fec558d5657.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "b8d09d9f031b9fafe3d1438df171babd73e7b55477766c4a1ae29fec558d5657",
+      "source_locator": "BrownRust/BrownRust644.png:BrownRust644",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/b9634f767b47bf4907d24d5d3af21db19e0af4bdc1c7ab333443bdac95bc8fc1.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "b9634f767b47bf4907d24d5d3af21db19e0af4bdc1c7ab333443bdac95bc8fc1",
+      "source_locator": "YellowRust/YellowRust3621.png:YellowRust3621",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/ba589d9dd384a8a93dfcd5477ef325ef7ea455a721ae35c3994a95dc224977eb.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "ba589d9dd384a8a93dfcd5477ef325ef7ea455a721ae35c3994a95dc224977eb",
+      "source_locator": "YellowRust/YellowRust2370.png:YellowRust2370",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/baabb4db869ffabb2de8f58655c4b4e98d17c58002bf0d3d4ef5e9489bda0bfb.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "baabb4db869ffabb2de8f58655c4b4e98d17c58002bf0d3d4ef5e9489bda0bfb",
+      "source_locator": "YellowRust/YellowRust4177.png:YellowRust4177",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/bab30c77da037c8619a2b2a2786fb17a859ea3b7957f9f71904e37d3c40ade0a.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "bab30c77da037c8619a2b2a2786fb17a859ea3b7957f9f71904e37d3c40ade0a",
+      "source_locator": "BrownRust/BrownRust622.png:BrownRust622",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/bafe648d646134d971a7cca563251e4b07de0a346f848fa51b816d84cbc33da3.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "bafe648d646134d971a7cca563251e4b07de0a346f848fa51b816d84cbc33da3",
+      "source_locator": "YellowRust/YellowRust4359.png:YellowRust4359",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/bb4882238c4957856a1f4fa35f8af0186ecca400a9b607bead745aaada7408a0.png",
+      "class_name": "wheat__healthy",
+      "sha256": "bb4882238c4957856a1f4fa35f8af0186ecca400a9b607bead745aaada7408a0",
+      "source_locator": "Healthy/Healthy1888.png:Healthy1888",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/bca84bbe3580ed2e49d340489dab3c88b193a41a1acd699f20925e018d0d388d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "bca84bbe3580ed2e49d340489dab3c88b193a41a1acd699f20925e018d0d388d",
+      "source_locator": "YellowRust/YellowRust4085.png:YellowRust4085",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/be00a02ddc081fca32992bda51ee5683d6fe91f71039919ed4b2fc25e8f664e8.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "be00a02ddc081fca32992bda51ee5683d6fe91f71039919ed4b2fc25e8f664e8",
+      "source_locator": "YellowRust/YellowRust4336.png:YellowRust4336",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/bea748b6df1fc60be6cbf7c7f2682915bc1b1e450f0de34709d781d05d3d3466.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "bea748b6df1fc60be6cbf7c7f2682915bc1b1e450f0de34709d781d05d3d3466",
+      "source_locator": "BrownRust/BrownRust2092.png:BrownRust2092",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/bebbf19b9a7c6909d715b3a49ee1b6fdd9f8f37fa9845eb92373e2c0d1d1139d.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "bebbf19b9a7c6909d715b3a49ee1b6fdd9f8f37fa9845eb92373e2c0d1d1139d",
+      "source_locator": "BrownRust/BrownRust1795.png:BrownRust1795",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/bf32f23014b25e6f512df2035c2b3cbe26dde63ebc60136026d86a310dbaefd5.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "bf32f23014b25e6f512df2035c2b3cbe26dde63ebc60136026d86a310dbaefd5",
+      "source_locator": "YellowRust/YellowRust76.png:YellowRust76",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/bf8e0093d9da1be55a0792aca4d5abbfa2fb85422061d6192b1e49b3f54f5e91.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "bf8e0093d9da1be55a0792aca4d5abbfa2fb85422061d6192b1e49b3f54f5e91",
+      "source_locator": "YellowRust/YellowRust3752.png:YellowRust3752",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/bffea38bf1534e3fd74a752efb70d05aab2fdda442e321355ba0985ffeba45dc.png",
+      "class_name": "wheat__healthy",
+      "sha256": "bffea38bf1534e3fd74a752efb70d05aab2fdda442e321355ba0985ffeba45dc",
+      "source_locator": "Healthy/Healthy1318.png:Healthy1318",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/c02c8427088ef028168b8b0e2095a68e8292b7c60b2da64937907f70571d304c.png",
+      "class_name": "wheat__healthy",
+      "sha256": "c02c8427088ef028168b8b0e2095a68e8292b7c60b2da64937907f70571d304c",
+      "source_locator": "Healthy/Healthy2146.png:Healthy2146",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/c041bd5b4b6ae3e71f047b2fc92002130988e66a07e68c38c9e3ec54086078ca.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "c041bd5b4b6ae3e71f047b2fc92002130988e66a07e68c38c9e3ec54086078ca",
+      "source_locator": "YellowRust/YellowRust621.png:YellowRust621",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/c2a8a75d9c969742364809d4d8fb9fd6fa59cc43b4fe445d3b89f87791c88ede.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "c2a8a75d9c969742364809d4d8fb9fd6fa59cc43b4fe445d3b89f87791c88ede",
+      "source_locator": "YellowRust/YellowRust3192.png:YellowRust3192",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/c33299c6234bfdc23728ff4d073450c73210f19b14aed483d3c71ed5f0153128.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "c33299c6234bfdc23728ff4d073450c73210f19b14aed483d3c71ed5f0153128",
+      "source_locator": "BrownRust/BrownRust2002.png:BrownRust2002",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/c3399271917014dcf7166858d26f9e5fbcad08432adcc9188caee575617a18da.png",
+      "class_name": "wheat__healthy",
+      "sha256": "c3399271917014dcf7166858d26f9e5fbcad08432adcc9188caee575617a18da",
+      "source_locator": "Healthy/Healthy13.png:Healthy13",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/c33a9e8b771acaeea411e5669a65705d7cb9f45b40a3f5d66f7d3dab9f7038f1.png",
+      "class_name": "wheat__healthy",
+      "sha256": "c33a9e8b771acaeea411e5669a65705d7cb9f45b40a3f5d66f7d3dab9f7038f1",
+      "source_locator": "Healthy/Healthy1606.png:Healthy1606",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/c41cfd27575e34f06ce6c880ea1ff0b0eea3d654dabc1f2e0c260713562bc6c4.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "c41cfd27575e34f06ce6c880ea1ff0b0eea3d654dabc1f2e0c260713562bc6c4",
+      "source_locator": "YellowRust/YellowRust1464.png:YellowRust1464",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/c42cb1a5b8c2d53237bbb4f23813f87bfd2715304f6993d9186aa69b488deac9.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "c42cb1a5b8c2d53237bbb4f23813f87bfd2715304f6993d9186aa69b488deac9",
+      "source_locator": "BrownRust/BrownRust1238.png:BrownRust1238",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/c4e000e0f11245bbefdec026c3e650bc616059fec4bb01f2facf5b9e9b736306.png",
+      "class_name": "wheat__healthy",
+      "sha256": "c4e000e0f11245bbefdec026c3e650bc616059fec4bb01f2facf5b9e9b736306",
+      "source_locator": "Healthy/Healthy264.png:Healthy264",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/c63f3f83ae32e8dd97200a828c06dade644d70e6286ea5c300e38b44b1ee61a0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "c63f3f83ae32e8dd97200a828c06dade644d70e6286ea5c300e38b44b1ee61a0",
+      "source_locator": "YellowRust/YellowRust476.png:YellowRust476",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/c71327af86526a411a8db53690585b2008aa0f3549e13b29b1ee266c00e4438e.png",
+      "class_name": "wheat__healthy",
+      "sha256": "c71327af86526a411a8db53690585b2008aa0f3549e13b29b1ee266c00e4438e",
+      "source_locator": "Healthy/Healthy1565.png:Healthy1565",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/c75e90e4bad9fcbf8f637d87063cb778ed05e4f6576d25e4d3e36db3bd40b620.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "c75e90e4bad9fcbf8f637d87063cb778ed05e4f6576d25e4d3e36db3bd40b620",
+      "source_locator": "BrownRust/BrownRust324.png:BrownRust324",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/c7e2a59b1dcc777607bf66c1cb8c6d07eb31e4715d121206b8f13743c93ba7d5.png",
+      "class_name": "wheat__healthy",
+      "sha256": "c7e2a59b1dcc777607bf66c1cb8c6d07eb31e4715d121206b8f13743c93ba7d5",
+      "source_locator": "Healthy/Healthy1311.png:Healthy1311",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/c814d7e39c3cecec70aa919355574a91fdc0c82260010e293ad292f6d1f98b91.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "c814d7e39c3cecec70aa919355574a91fdc0c82260010e293ad292f6d1f98b91",
+      "source_locator": "YellowRust/YellowRust3516.png:YellowRust3516",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/c83926fac20f523bd7ef2cebad35eb47bf62e0aeaa04bc48e4bad1567192abc2.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "c83926fac20f523bd7ef2cebad35eb47bf62e0aeaa04bc48e4bad1567192abc2",
+      "source_locator": "BrownRust/BrownRust1317.png:BrownRust1317",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/c8517558aff5c41f4f5b23787ebd83d690944401ff136d3dc033d6bc7e141c2c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "c8517558aff5c41f4f5b23787ebd83d690944401ff136d3dc033d6bc7e141c2c",
+      "source_locator": "YellowRust/YellowRust4139.png:YellowRust4139",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/caea5ae38dddbf505d8948b11f6874996a93026fcb718c99f45df2fdd0d118b1.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "caea5ae38dddbf505d8948b11f6874996a93026fcb718c99f45df2fdd0d118b1",
+      "source_locator": "YellowRust/YellowRust2440.png:YellowRust2440",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/cb6c68c83cda68e9d0f1d28a3637c7b20c68a0a87afefae068496b29dbf2a76b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "cb6c68c83cda68e9d0f1d28a3637c7b20c68a0a87afefae068496b29dbf2a76b",
+      "source_locator": "BrownRust/BrownRust862.png:BrownRust862",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/cb7f1492b6012eb8a03c0cf092301bda510643ac6820c50b417b0a56a682d364.png",
+      "class_name": "wheat__healthy",
+      "sha256": "cb7f1492b6012eb8a03c0cf092301bda510643ac6820c50b417b0a56a682d364",
+      "source_locator": "Healthy/Healthy1756.png:Healthy1756",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/cbfeec415d6421032c61e0c5de36aca164af74f6046ba518203b91088b9255d7.png",
+      "class_name": "wheat__healthy",
+      "sha256": "cbfeec415d6421032c61e0c5de36aca164af74f6046ba518203b91088b9255d7",
+      "source_locator": "Healthy/Healthy2137.png:Healthy2137",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/cc62bf564ba38f5af4e4c54845029424a2b63fc97f7ece5a4bfda6e79277797b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "cc62bf564ba38f5af4e4c54845029424a2b63fc97f7ece5a4bfda6e79277797b",
+      "source_locator": "BrownRust/BrownRust1696.png:BrownRust1696",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/ccc416b79a073f614ba0999f198a65560d5d1b06390b9194cc7db2637dc9aa3f.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "ccc416b79a073f614ba0999f198a65560d5d1b06390b9194cc7db2637dc9aa3f",
+      "source_locator": "YellowRust/YellowRust989.png:YellowRust989",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/cd1f3c6ed79ee6108721c225d916738a693266ce54f93210233e715e4682155c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "cd1f3c6ed79ee6108721c225d916738a693266ce54f93210233e715e4682155c",
+      "source_locator": "YellowRust/YellowRust1237.png:YellowRust1237",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/cd59166512c07951bf91f35003ffc5ca0706f47ce8e3cd39642b0b2627b5e251.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "cd59166512c07951bf91f35003ffc5ca0706f47ce8e3cd39642b0b2627b5e251",
+      "source_locator": "YellowRust/YellowRust535.png:YellowRust535",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/cde9747c302a776e837ffee02e88bb6b905faccba6c37f57fe5e4ff37fa368ce.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "cde9747c302a776e837ffee02e88bb6b905faccba6c37f57fe5e4ff37fa368ce",
+      "source_locator": "YellowRust/YellowRust2042.png:YellowRust2042",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/ced2f053635edcbf0223104a7e643548853fcd1a2b82779e8839536802f71ad7.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "ced2f053635edcbf0223104a7e643548853fcd1a2b82779e8839536802f71ad7",
+      "source_locator": "YellowRust/YellowRust3817.png:YellowRust3817",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/cf5f2f2e2be9ece4079a5e6a7c2a34f5215ade8fe508b47e745cd300c2e5a05b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "cf5f2f2e2be9ece4079a5e6a7c2a34f5215ade8fe508b47e745cd300c2e5a05b",
+      "source_locator": "BrownRust/BrownRust777.png:BrownRust777",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/cf70076d4c1a50dada6ae0cf49997bc0bbb864f110db6d5730bbbb79eb52ad64.png",
+      "class_name": "wheat__healthy",
+      "sha256": "cf70076d4c1a50dada6ae0cf49997bc0bbb864f110db6d5730bbbb79eb52ad64",
+      "source_locator": "Healthy/Healthy34.png:Healthy34",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d020057bfc5f2ea9802e43a96090c1504169cd6ea45ff992552b8ec07330d484.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d020057bfc5f2ea9802e43a96090c1504169cd6ea45ff992552b8ec07330d484",
+      "source_locator": "BrownRust/BrownRust1377.png:BrownRust1377",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/d0957f28b2b1078826e4da4fac4d8d7f0f01c4a43c67a4533dc09a40ffeb8bfe.png",
+      "class_name": "wheat__healthy",
+      "sha256": "d0957f28b2b1078826e4da4fac4d8d7f0f01c4a43c67a4533dc09a40ffeb8bfe",
+      "source_locator": "Healthy/Healthy492.png:Healthy492",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/d11fb24ef6cb9f3b6fc16251393002037828e6eb1b4fc73c06dda5d6f01c2d62.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "d11fb24ef6cb9f3b6fc16251393002037828e6eb1b4fc73c06dda5d6f01c2d62",
+      "source_locator": "YellowRust/YellowRust1928.png:YellowRust1928",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d1fbb7b5f6a1e3bec66843ca6efc111e5edf03e2685ad71d4057f43ec37916d6.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d1fbb7b5f6a1e3bec66843ca6efc111e5edf03e2685ad71d4057f43ec37916d6",
+      "source_locator": "BrownRust/BrownRust1080.png:BrownRust1080",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d2253b52263f0a27ee4520a270777beb524c7f1c94607c49de206defbcab3a58.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d2253b52263f0a27ee4520a270777beb524c7f1c94607c49de206defbcab3a58",
+      "source_locator": "BrownRust/BrownRust1508.png:BrownRust1508",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/d24276cd753e628c543c779b1468ea854fc30f67109bd990d8ad2f3855a68753.png",
+      "class_name": "wheat__healthy",
+      "sha256": "d24276cd753e628c543c779b1468ea854fc30f67109bd990d8ad2f3855a68753",
+      "source_locator": "Healthy/Healthy1564.png:Healthy1564",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d2beabfd0c3561b5c316f5587d65b3ba97d4915638b08443bb1dc00c42de6178.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d2beabfd0c3561b5c316f5587d65b3ba97d4915638b08443bb1dc00c42de6178",
+      "source_locator": "BrownRust/BrownRust2485.png:BrownRust2485",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d3b3099c587350808daed58c7bc78cde59b3ef8ebd6d1f7019c4053a44dd10ba.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d3b3099c587350808daed58c7bc78cde59b3ef8ebd6d1f7019c4053a44dd10ba",
+      "source_locator": "BrownRust/BrownRust1614.png:BrownRust1614",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/d3b7c7df6b583b8e30d3100128106396479eb11b4283b388d1b52407f2df0032.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "d3b7c7df6b583b8e30d3100128106396479eb11b4283b388d1b52407f2df0032",
+      "source_locator": "YellowRust/YellowRust3273.png:YellowRust3273",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/d5202efbc95b0094c9bc12564830e8c7d368454f640d9ec8cc81a5666f89e5b9.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "d5202efbc95b0094c9bc12564830e8c7d368454f640d9ec8cc81a5666f89e5b9",
+      "source_locator": "YellowRust/YellowRust3203.png:YellowRust3203",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/d68980a3e23cb73b6b7d223e6695077254a5617ee56f7b738af87498b67f7b44.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "d68980a3e23cb73b6b7d223e6695077254a5617ee56f7b738af87498b67f7b44",
+      "source_locator": "YellowRust/YellowRust3518.png:YellowRust3518",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/d68c0cbb560c7c310741c75b006fb6e567253f688ea90b78688f4aeab93ea837.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "d68c0cbb560c7c310741c75b006fb6e567253f688ea90b78688f4aeab93ea837",
+      "source_locator": "YellowRust/YellowRust3404.png:YellowRust3404",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d68c7b806fee5cbb473e764e327323b3836e9962281772c4e01250dab62b9b4b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d68c7b806fee5cbb473e764e327323b3836e9962281772c4e01250dab62b9b4b",
+      "source_locator": "BrownRust/BrownRust360.png:BrownRust360",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/d6c83790b986a84fe47f4fa8f4a9f0a05bdd2f7ecc1cb29b571cf645d471fbd6.png",
+      "class_name": "wheat__healthy",
+      "sha256": "d6c83790b986a84fe47f4fa8f4a9f0a05bdd2f7ecc1cb29b571cf645d471fbd6",
+      "source_locator": "Healthy/Healthy1640.png:Healthy1640",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d7a189ae4884f2bf6302b078cb05aa36b51fa263139fa1070ed6f39f2cfe1771.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d7a189ae4884f2bf6302b078cb05aa36b51fa263139fa1070ed6f39f2cfe1771",
+      "source_locator": "BrownRust/BrownRust2038.png:BrownRust2038",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d7c49bea2fcf208b2711015932ebb5940e800106f1fb724f3c1985e90a911e53.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d7c49bea2fcf208b2711015932ebb5940e800106f1fb724f3c1985e90a911e53",
+      "source_locator": "BrownRust/BrownRust1935.png:BrownRust1935",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/d8b7d6559a12e166fa7979fa1c2ebd0106322ef1d627c3d4b351fa874fe41c3b.png",
+      "class_name": "wheat__healthy",
+      "sha256": "d8b7d6559a12e166fa7979fa1c2ebd0106322ef1d627c3d4b351fa874fe41c3b",
+      "source_locator": "Healthy/Healthy235.png:Healthy235",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d8f074bf2d203f38d455421f5b4fb48cd84e33762cff7889e66976527ea60577.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d8f074bf2d203f38d455421f5b4fb48cd84e33762cff7889e66976527ea60577",
+      "source_locator": "BrownRust/BrownRust1301.png:BrownRust1301",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/d93afc0aebd9d71c14475639103aa6463c21aa5139fb1453d74eed04135680f3.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "d93afc0aebd9d71c14475639103aa6463c21aa5139fb1453d74eed04135680f3",
+      "source_locator": "BrownRust/BrownRust1599.png:BrownRust1599",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/d9fbc91fb8b13ed8b731c49f152b045c2a390fbb52a10be488f646159d297380.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "d9fbc91fb8b13ed8b731c49f152b045c2a390fbb52a10be488f646159d297380",
+      "source_locator": "YellowRust/YellowRust1433.png:YellowRust1433",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/dac40d2d2167d6fd0198b611d6bcebdba06f9cfa39cfc80251b4aa044e059942.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "dac40d2d2167d6fd0198b611d6bcebdba06f9cfa39cfc80251b4aa044e059942",
+      "source_locator": "BrownRust/BrownRust1522.png:BrownRust1522",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/db53879c99110702700688526db6e638e660c5d8fc4849dd625e0fca6e570b14.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "db53879c99110702700688526db6e638e660c5d8fc4849dd625e0fca6e570b14",
+      "source_locator": "YellowRust/YellowRust3359.png:YellowRust3359",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/dd25c8e896e9633f36b5f368b73192f25da1c74287cfe790c6eaa8aeddaa9190.png",
+      "class_name": "wheat__healthy",
+      "sha256": "dd25c8e896e9633f36b5f368b73192f25da1c74287cfe790c6eaa8aeddaa9190",
+      "source_locator": "Healthy/Healthy219.png:Healthy219",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/dda76a26dde43a17109227dbb17aee2382399fb95392bf4ccc0de3f0125fb232.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "dda76a26dde43a17109227dbb17aee2382399fb95392bf4ccc0de3f0125fb232",
+      "source_locator": "YellowRust/YellowRust4128.png:YellowRust4128",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/de6fa3d8e28095bf7b0e43183515c62e1786aa074d55c8abec213840d3a2357b.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "de6fa3d8e28095bf7b0e43183515c62e1786aa074d55c8abec213840d3a2357b",
+      "source_locator": "BrownRust/BrownRust1353.png:BrownRust1353",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/df15edd260e04d4adac92340b103b2e5313af5071925643f62c863925e800edc.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "df15edd260e04d4adac92340b103b2e5313af5071925643f62c863925e800edc",
+      "source_locator": "BrownRust/BrownRust2220.png:BrownRust2220",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/df94acaffdbf9d452e264a646c3e164900cd0a63b657cb878bbd7c334152e02b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "df94acaffdbf9d452e264a646c3e164900cd0a63b657cb878bbd7c334152e02b",
+      "source_locator": "YellowRust/YellowRust464.png:YellowRust464",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/dfedfb84af307a60371fa44b30593fa13032dab9c68c465acb75c67ee9b1d0dd.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "dfedfb84af307a60371fa44b30593fa13032dab9c68c465acb75c67ee9b1d0dd",
+      "source_locator": "BrownRust/BrownRust1856.png:BrownRust1856",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e0699f4ff1fc36bd67fbae51abfa8b0adfc0f553065526d6308a876df17e3b5d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e0699f4ff1fc36bd67fbae51abfa8b0adfc0f553065526d6308a876df17e3b5d",
+      "source_locator": "YellowRust/YellowRust626.png:YellowRust626",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/e06ca6c5340f61e8c3e4dede5bc3fb23b142f1b33e0545f8b0a6d694428ef787.png",
+      "class_name": "wheat__healthy",
+      "sha256": "e06ca6c5340f61e8c3e4dede5bc3fb23b142f1b33e0545f8b0a6d694428ef787",
+      "source_locator": "Healthy/Healthy159.png:Healthy159",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e074d21580c062c530665b771ea7a816219220c07b88f987dc8fc47d6e9420c3.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e074d21580c062c530665b771ea7a816219220c07b88f987dc8fc47d6e9420c3",
+      "source_locator": "YellowRust/YellowRust1878.png:YellowRust1878",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e3e13201b0c97e0a3d65e318bdbbb26084f1ef311a431d10a562d6a0dced205f.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e3e13201b0c97e0a3d65e318bdbbb26084f1ef311a431d10a562d6a0dced205f",
+      "source_locator": "YellowRust/YellowRust173.png:YellowRust173",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/e4508d8798b3771d746db0035bd772493357a6f39acc937ef46df74f0432bdb7.png",
+      "class_name": "wheat__healthy",
+      "sha256": "e4508d8798b3771d746db0035bd772493357a6f39acc937ef46df74f0432bdb7",
+      "source_locator": "Healthy/Healthy463.png:Healthy463",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e4909efef0c750d1685a3b2bb48c49eb6b7caa0c4adb5de54aad02924a1d13f8.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e4909efef0c750d1685a3b2bb48c49eb6b7caa0c4adb5de54aad02924a1d13f8",
+      "source_locator": "YellowRust/YellowRust2087.png:YellowRust2087",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/e4a0bcd99740d19683f8e29a273b4fd66895a359d21a1a462e6c9dd50eed3455.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "e4a0bcd99740d19683f8e29a273b4fd66895a359d21a1a462e6c9dd50eed3455",
+      "source_locator": "BrownRust/BrownRust501.png:BrownRust501",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/e4c4d126d047d14c6129cc586d0999d74f399e5ed2fd50dfaac9a005128384ab.png",
+      "class_name": "wheat__healthy",
+      "sha256": "e4c4d126d047d14c6129cc586d0999d74f399e5ed2fd50dfaac9a005128384ab",
+      "source_locator": "Healthy/Healthy709.png:Healthy709",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e4f44d4bada80045436b7617f9cf152fd74b895deef4ea5fb5d9f2451cad3546.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e4f44d4bada80045436b7617f9cf152fd74b895deef4ea5fb5d9f2451cad3546",
+      "source_locator": "YellowRust/YellowRust1897.png:YellowRust1897",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/e59ab9dd95e0c782b3409c5f966880d0382ce944827792689f7f92a143893975.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "e59ab9dd95e0c782b3409c5f966880d0382ce944827792689f7f92a143893975",
+      "source_locator": "BrownRust/BrownRust2130.png:BrownRust2130",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/e604128d517a51e42b2eed3630c5318ad04a57533b22929c029b6ec2e8839d25.png",
+      "class_name": "wheat__healthy",
+      "sha256": "e604128d517a51e42b2eed3630c5318ad04a57533b22929c029b6ec2e8839d25",
+      "source_locator": "Healthy/Healthy576.png:Healthy576",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e60db66e04fbb926bcf7fe7ec04769090b59bdc68182f76176fdd83ffd5922cd.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e60db66e04fbb926bcf7fe7ec04769090b59bdc68182f76176fdd83ffd5922cd",
+      "source_locator": "YellowRust/YellowRust782.png:YellowRust782",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e637554829da10f257fdfad517820c847c26e7207c75ec5e14c22d87f0a3111d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e637554829da10f257fdfad517820c847c26e7207c75ec5e14c22d87f0a3111d",
+      "source_locator": "YellowRust/YellowRust3063.png:YellowRust3063",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e6556da69b37c109d68db4be7aa756d79c21d30808df319f4733e1324f9b8cac.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e6556da69b37c109d68db4be7aa756d79c21d30808df319f4733e1324f9b8cac",
+      "source_locator": "YellowRust/YellowRust2786.png:YellowRust2786",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e6a4e3078d351d929d1d1bc8485c6281d10c5b6a8fbad208885524d216a02e7b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e6a4e3078d351d929d1d1bc8485c6281d10c5b6a8fbad208885524d216a02e7b",
+      "source_locator": "YellowRust/YellowRust1010.png:YellowRust1010",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e6bfd43aafbe9b2e81c04c5a3edf5c94e9b482411f3a4a27f3b5f6cc2d2ecd20.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e6bfd43aafbe9b2e81c04c5a3edf5c94e9b482411f3a4a27f3b5f6cc2d2ecd20",
+      "source_locator": "YellowRust/YellowRust3610.png:YellowRust3610",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e6bff2a51c8951421d98f5d8ba9dc3e82692e20685c8be79b1c4d4b3d96d980d.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e6bff2a51c8951421d98f5d8ba9dc3e82692e20685c8be79b1c4d4b3d96d980d",
+      "source_locator": "YellowRust/YellowRust38.png:YellowRust38",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/e7586ea8d6558eb97116aebb641635de7b71571881e381e4d9ca2abf4ce447e8.png",
+      "class_name": "wheat__healthy",
+      "sha256": "e7586ea8d6558eb97116aebb641635de7b71571881e381e4d9ca2abf4ce447e8",
+      "source_locator": "Healthy/Healthy1386.png:Healthy1386",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e7972ac1ad96fb31ca88d9e2e1f119aceb7abbb5ebea960c776e4ca9ee0d631a.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e7972ac1ad96fb31ca88d9e2e1f119aceb7abbb5ebea960c776e4ca9ee0d631a",
+      "source_locator": "YellowRust/YellowRust2280.png:YellowRust2280",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e98a141f6d2457616ff73b3acac35cb814eb4dcd4ca2525d8b4fc202bb06c319.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e98a141f6d2457616ff73b3acac35cb814eb4dcd4ca2525d8b4fc202bb06c319",
+      "source_locator": "YellowRust/YellowRust4356.png:YellowRust4356",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/e99fcb34ba419c4ccab7bfc08ae7c3b6a7e4ac431ed15ad2de5abf1fb7cfc3b7.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "e99fcb34ba419c4ccab7bfc08ae7c3b6a7e4ac431ed15ad2de5abf1fb7cfc3b7",
+      "source_locator": "YellowRust/YellowRust1990.png:YellowRust1990",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/eaafe406a1ec997449d2f1e9ce19adc96f2a6189a23e9fcf138827cd8d02419a.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "eaafe406a1ec997449d2f1e9ce19adc96f2a6189a23e9fcf138827cd8d02419a",
+      "source_locator": "YellowRust/YellowRust1365.png:YellowRust1365",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/ecec7e295db09c21da84947be47a96e102dab83f49971f7b2b8951aca8a2a2b6.png",
+      "class_name": "wheat__healthy",
+      "sha256": "ecec7e295db09c21da84947be47a96e102dab83f49971f7b2b8951aca8a2a2b6",
+      "source_locator": "Healthy/Healthy1483.png:Healthy1483",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/ed8cc22ac3d75bcf197d72a89943c240246c4fb7090590745997bcb47dc1c1b6.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "ed8cc22ac3d75bcf197d72a89943c240246c4fb7090590745997bcb47dc1c1b6",
+      "source_locator": "YellowRust/YellowRust1721.png:YellowRust1721",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/ede835ebec04e5e130bfa7ca18ef4d5a1997be0836591ec491bbec2f10847bb2.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "ede835ebec04e5e130bfa7ca18ef4d5a1997be0836591ec491bbec2f10847bb2",
+      "source_locator": "BrownRust/BrownRust1480.png:BrownRust1480",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/ee40f853092e1f70cf6606f6c4373c6ffa4cc8cb1f7088f629c99c7af91c4853.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "ee40f853092e1f70cf6606f6c4373c6ffa4cc8cb1f7088f629c99c7af91c4853",
+      "source_locator": "BrownRust/BrownRust2301.png:BrownRust2301",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/eeb552a75ab49f474773864d2faa7a6a23c8f141041c414b94688727a8e58e97.png",
+      "class_name": "wheat__healthy",
+      "sha256": "eeb552a75ab49f474773864d2faa7a6a23c8f141041c414b94688727a8e58e97",
+      "source_locator": "Healthy/Healthy446.png:Healthy446",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/ef18d9fe9b49cea084080b9dae19433d8ccd8b42ed7993511c55ff6552de45b8.png",
+      "class_name": "wheat__healthy",
+      "sha256": "ef18d9fe9b49cea084080b9dae19433d8ccd8b42ed7993511c55ff6552de45b8",
+      "source_locator": "Healthy/Healthy1422.png:Healthy1422",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/efdd86e684801157b2e49db6c7d620a3a03a79f2818361e5e5386c985f1d2927.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "efdd86e684801157b2e49db6c7d620a3a03a79f2818361e5e5386c985f1d2927",
+      "source_locator": "BrownRust/BrownRust1812.png:BrownRust1812",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f013b397ea9a9c99666a695cbdfc5035c72d411a45829f647077528ac01e5d14.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f013b397ea9a9c99666a695cbdfc5035c72d411a45829f647077528ac01e5d14",
+      "source_locator": "YellowRust/YellowRust1521.png:YellowRust1521",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f035a46b7d524634ef3ce504db09c69dbaa7bb54fdc08b61bb030603caa5fa79.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f035a46b7d524634ef3ce504db09c69dbaa7bb54fdc08b61bb030603caa5fa79",
+      "source_locator": "YellowRust/YellowRust2249.png:YellowRust2249",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f1cb4d633a3f8f0a7ee97a5ae561126741a68fb86a831eebe3b68e0dd4d19347.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f1cb4d633a3f8f0a7ee97a5ae561126741a68fb86a831eebe3b68e0dd4d19347",
+      "source_locator": "YellowRust/YellowRust3104.png:YellowRust3104",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/f1d152af24be8d785fa1ba220c184019e779441113248463abb552cb7a279aa4.png",
+      "class_name": "wheat__healthy",
+      "sha256": "f1d152af24be8d785fa1ba220c184019e779441113248463abb552cb7a279aa4",
+      "source_locator": "Healthy/Healthy469.png:Healthy469",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f1e430da14b7ead914f234eff961eb9619373041b62e78f9b518fcb93b2f659e.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f1e430da14b7ead914f234eff961eb9619373041b62e78f9b518fcb93b2f659e",
+      "source_locator": "YellowRust/YellowRust3075.png:YellowRust3075",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/f21dc30709fe067e525fe8d70ef59282619b0951441d180237a4aedadaa1b305.png",
+      "class_name": "wheat__healthy",
+      "sha256": "f21dc30709fe067e525fe8d70ef59282619b0951441d180237a4aedadaa1b305",
+      "source_locator": "Healthy/Healthy279.png:Healthy279",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f2d97e88bb68f0426e18b6db1b16193eab9fa0af0e05a57fbf4743ea194910c0.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f2d97e88bb68f0426e18b6db1b16193eab9fa0af0e05a57fbf4743ea194910c0",
+      "source_locator": "YellowRust/YellowRust3966.png:YellowRust3966",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/f2ee7dc5fe67846d985d057b063701a342d646570301efd3efafb6225ddaf0b8.png",
+      "class_name": "wheat__healthy",
+      "sha256": "f2ee7dc5fe67846d985d057b063701a342d646570301efd3efafb6225ddaf0b8",
+      "source_locator": "Healthy/Healthy1352.png:Healthy1352",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/f37a871ac17eaa51dfc8ca1392d496bf1802782ce916b068ab507f125ffab9cd.png",
+      "class_name": "wheat__healthy",
+      "sha256": "f37a871ac17eaa51dfc8ca1392d496bf1802782ce916b068ab507f125ffab9cd",
+      "source_locator": "Healthy/Healthy1738.png:Healthy1738",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/f411657c5f804943bc015cf642ee9565b38a443eb0bdf65df5f0fee579116482.png",
+      "class_name": "wheat__healthy",
+      "sha256": "f411657c5f804943bc015cf642ee9565b38a443eb0bdf65df5f0fee579116482",
+      "source_locator": "Healthy/Healthy1726.png:Healthy1726",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/f5f46d942bf745bcc631da880192364cc04c3d86462d5bbb7f5b8325adba946d.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "f5f46d942bf745bcc631da880192364cc04c3d86462d5bbb7f5b8325adba946d",
+      "source_locator": "BrownRust/BrownRust348.png:BrownRust348",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f667ef4ba92a1edd8bcbc8d4fba26fd38bece81c5ce00914e4d98d3bbab88237.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f667ef4ba92a1edd8bcbc8d4fba26fd38bece81c5ce00914e4d98d3bbab88237",
+      "source_locator": "YellowRust/YellowRust4311.png:YellowRust4311",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/f67955a3cc0e3d71d9e9831382205374e22dc30e26a6b753ad2b0090c7b0212a.png",
+      "class_name": "wheat__healthy",
+      "sha256": "f67955a3cc0e3d71d9e9831382205374e22dc30e26a6b753ad2b0090c7b0212a",
+      "source_locator": "Healthy/Healthy2083.png:Healthy2083",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/f7737a06b53ccaf50ae22495e4d724b86e52c6f9e2b86c81d412d3694c6ffa1d.png",
+      "class_name": "wheat__healthy",
+      "sha256": "f7737a06b53ccaf50ae22495e4d724b86e52c6f9e2b86c81d412d3694c6ffa1d",
+      "source_locator": "Healthy/Healthy845.png:Healthy845",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f7839121e56d9182b683f320e197614fb5233aafc8af1f8b87fb9b01b68974ac.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f7839121e56d9182b683f320e197614fb5233aafc8af1f8b87fb9b01b68974ac",
+      "source_locator": "YellowRust/YellowRust4193.png:YellowRust4193",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/f7da551417c371f07b2466381f31bc8ab9ece66b89587339052f15954a10a0b2.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "f7da551417c371f07b2466381f31bc8ab9ece66b89587339052f15954a10a0b2",
+      "source_locator": "BrownRust/BrownRust859.png:BrownRust859",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/f8e702fd6f4748098f62ca3581955a8e41e1008150405488fe035b83737d526f.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "f8e702fd6f4748098f62ca3581955a8e41e1008150405488fe035b83737d526f",
+      "source_locator": "BrownRust/BrownRust1655.png:BrownRust1655",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f8f7574eff15d3406bc02289ef0955256a3168bbc922c3848b18d2f89a3ec10b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f8f7574eff15d3406bc02289ef0955256a3168bbc922c3848b18d2f89a3ec10b",
+      "source_locator": "YellowRust/YellowRust3656.png:YellowRust3656",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/f902c34daa0c8e4c378c2e001ae60953897aaacbb8464f754317d075f3e4f3cd.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "f902c34daa0c8e4c378c2e001ae60953897aaacbb8464f754317d075f3e4f3cd",
+      "source_locator": "BrownRust/BrownRust2318.png:BrownRust2318",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/f90a839760b05abece16a35084b346a5881a2471ea81ab9921dd42f73c2cb462.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "f90a839760b05abece16a35084b346a5881a2471ea81ab9921dd42f73c2cb462",
+      "source_locator": "BrownRust/BrownRust1506.png:BrownRust1506",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/f90fba05853eaef47493a61e33fb1d69d6020d33714ffa9cf64db6d77cb781eb.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "f90fba05853eaef47493a61e33fb1d69d6020d33714ffa9cf64db6d77cb781eb",
+      "source_locator": "YellowRust/YellowRust3333.png:YellowRust3333",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/fa3e8b7527a0617b0ea90e304fe588a6ef00655d4eb498a3ca9f555ddf664588.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "fa3e8b7527a0617b0ea90e304fe588a6ef00655d4eb498a3ca9f555ddf664588",
+      "source_locator": "BrownRust/BrownRust932.png:BrownRust932",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/fbd37bffc0382e404cedfafc6f13ba7fc212ff2f9122dab58bb7f78b195f92e8.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "fbd37bffc0382e404cedfafc6f13ba7fc212ff2f9122dab58bb7f78b195f92e8",
+      "source_locator": "YellowRust/YellowRust4248.png:YellowRust4248",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/fbffaa42ffbbf5c6f61d61c2775e536fc4aa7dc8de39163dfae9fd3de6d4d511.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "fbffaa42ffbbf5c6f61d61c2775e536fc4aa7dc8de39163dfae9fd3de6d4d511",
+      "source_locator": "YellowRust/YellowRust253.png:YellowRust253",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/fc163a703b3290dc5d266efb62c2ad75e055822eeb50b8f2a4a192e11fbfad2c.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "fc163a703b3290dc5d266efb62c2ad75e055822eeb50b8f2a4a192e11fbfad2c",
+      "source_locator": "YellowRust/YellowRust1798.png:YellowRust1798",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/fc67e6ef12c8711c0a92f89d49df1781cc7b6781783ecdb4d31ae2b7b7bcabc5.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "fc67e6ef12c8711c0a92f89d49df1781cc7b6781783ecdb4d31ae2b7b7bcabc5",
+      "source_locator": "BrownRust/BrownRust1663.png:BrownRust1663",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/fcd9cca0da7ea4ff7914f1ef872c0621c482dbe000567628850db9926cdb8871.png",
+      "class_name": "wheat__healthy",
+      "sha256": "fcd9cca0da7ea4ff7914f1ef872c0621c482dbe000567628850db9926cdb8871",
+      "source_locator": "Healthy/Healthy1610.png:Healthy1610",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/fd10bce28c50ff5ee114b18a935b6d3b5b643930712d54bc4e205c3576f53fdd.png",
+      "class_name": "wheat__healthy",
+      "sha256": "fd10bce28c50ff5ee114b18a935b6d3b5b643930712d54bc4e205c3576f53fdd",
+      "source_locator": "Healthy/Healthy2262.png:Healthy2262",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__yellow_rust/fd7cf840df82f241381b11de8341ab1f7f3dc505c105ca7e5a600d77fe19645b.png",
+      "class_name": "wheat__yellow_rust",
+      "sha256": "fd7cf840df82f241381b11de8341ab1f7f3dc505c105ca7e5a600d77fe19645b",
+      "source_locator": "YellowRust/YellowRust2215.png:YellowRust2215",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/fe085bbea44b44857edbda33746ab3131e8271d71688c799a5c691d798efb18e.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "fe085bbea44b44857edbda33746ab3131e8271d71688c799a5c691d798efb18e",
+      "source_locator": "BrownRust/BrownRust1279.png:BrownRust1279",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__brown_rust/feecbd93a5dd2d9b900c11f367dedda268c237336f91fc0f02b48bdefacdf9e8.png",
+      "class_name": "wheat__brown_rust",
+      "sha256": "feecbd93a5dd2d9b900c11f367dedda268c237336f91fc0f02b48bdefacdf9e8",
+      "source_locator": "BrownRust/BrownRust1682.png:BrownRust1682",
+      "group": "long_wheat:collection"
+    },
+    {
+      "member": "train/wheat__healthy/ffc511557d0d43d28aefb4b719216fcf3f99e810fdc58ccb4a796aea3852e365.png",
+      "class_name": "wheat__healthy",
+      "sha256": "ffc511557d0d43d28aefb4b719216fcf3f99e810fdc58ccb4a796aea3852e365",
+      "source_locator": "Healthy/Healthy1414.png:Healthy1414",
+      "group": "long_wheat:collection"
+    }
+  ]
+}

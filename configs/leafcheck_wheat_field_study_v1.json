@@ -1,0 +1,40 @@
+{
+  "hypothesis": "Field acquisition variety improves stripe-rust retrieval in the NUST collection beyond matching the same label frequency.",
+  "seed": 434,
+  "epochs": 12,
+  "input_size": 160,
+  "configs": {
+    "matched_repeat": "configs/leafcheck_wheat_field_matched_repeat_seed434.json",
+    "new_field": "configs/leafcheck_wheat_field_new_field_seed434.json"
+  },
+  "training": {
+    "path": "data/manifests/leafcheck_wheat_field_training_v1.json",
+    "sha256": "7c5e85571397b5436f684b6696c8ae3b53246d021b325d52093a4b2876e76fdc"
+  },
+  "validation": {
+    "path": "data/manifests/leafcheck_nwrd_wheat_diagnostic_v1.json",
+    "sha256": "b5e44e82951550ea742bc4abb30ee8de7976756a653cbeba8fc854dc7aa927b7"
+  },
+  "rice_guard": {
+    "path": "data/manifests/leafcheck_rice_field_validation_v1.json",
+    "sha256": "cca7362d5f9f284c00431f9b28ce4918e46974f7893f92fa8fc57f5eaa527de1"
+  },
+  "source_counts": {
+    "wheat__brown_rust": 128,
+    "wheat__healthy": 122,
+    "wheat__yellow_rust": 239
+  },
+  "reference_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "selection": "Full 177-label master validation macro-F1, lower validation loss within 1e-6, then earlier epoch. Re-score the chosen epochs with eight-view probabilities.",
+  "advance": {
+    "min_master_macro_f1_delta": -0.005,
+    "min_master_accuracy_delta": -0.005,
+    "min_master_wheat_macro_f1_delta": -0.01,
+    "min_target_count_gain": 4,
+    "min_target_count_vs_deployed": 3,
+    "max_wrong_crop_increase": 0,
+    "max_loss_per_supported_date": 1,
+    "min_rice_mean_f1_delta": -0.025
+  },
+  "decision": "A promising result requires every guard before paired seed replication. A positive-mask, single-source diagnostic is insufficient for deployment. Existing course and publisher test sets stay sealed."
+}
