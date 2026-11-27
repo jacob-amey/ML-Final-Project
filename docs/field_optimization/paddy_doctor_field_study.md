@@ -119,3 +119,13 @@ runs/field_v14/rice-source/arrow-env/bin/python scripts/prepare_paddy_doctor_tra
 
 Restore the earlier rice study images and manifests before overlap screening.
 Use the same run command for recovery when the existing trainer has stopped.
+
+After the automatic comparison, replay the same 257 files with rice
+supplied offline. Contrast the gain in crop recognition with residual
+condition errors across all seven inherited rice labels. The replay also
+checks that CPU automatic labels agree with the saved comparison. This
+descriptive diagnostic has no role in the advancement rule.
+
+```sh
+.venv/bin/python -m leafcheck.evaluate_paddy_field_study --run runs/field_v14/paddy-study --output runs/field_v14/paddy-study/known-crop --given-rice
+```

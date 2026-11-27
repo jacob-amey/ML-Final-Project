@@ -176,7 +176,7 @@ def compare(run, output, plan_path=PLAN):
     print("deltas", gains, "advance", advance, flush=True)
 
 
-def given_rice(run, output):
+def given_rice(run, output, plan_path=PLAN):
     """Measure condition ranking with the reference crop supplied offline."""
     torch.set_num_threads(4)
     output.mkdir(parents=True, exist_ok=True)
@@ -185,9 +185,9 @@ def given_rice(run, output):
         raise FileExistsError(target)
     comparison = run / "comparison/result.json"
     original = read(comparison)
-    if original["plan_sha256"] != sha256(PLAN):
+    if original["plan_sha256"] != sha256(plan_path):
         raise ValueError("The original comparison uses a different plan")
-    _, rows = verify_inputs(read(PLAN), release())
+    _, rows = verify_inputs(read(plan_path), release())
     paths = {"deployed": ARTIFACT, **{name: run / name / "best_model.pt" for name in ARMS}}
     results = {}
     for name, path in paths.items():
