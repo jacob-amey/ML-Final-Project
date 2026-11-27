@@ -128,6 +128,7 @@ descriptive diagnostic has no role in the advancement rule.
 
 ```sh
 .venv/bin/python -m leafcheck.evaluate_paddy_field_study --run runs/field_v14/paddy-study --output runs/field_v14/paddy-study/known-crop --given-rice
+.venv/bin/python scripts/verify_rice_field_comparison.py --run runs/field_v14/paddy-study --plan configs/leafcheck_paddy_field_study_v1.json
 ```
 
 ## Completed comparison
@@ -158,8 +159,10 @@ brown-spot predictions. It did not earn a repeat or deployment.
 | Paddy Doctor | 141/257 | 38 | 3 | 100 | 69 |
 
 Supplying the true crop exposes both failure modes. The treatment still
-missed 49 of 52 brown-spot photos within the seven rice labels. The 52
-come from Hasan alone, so this establishes a source-specific limitation.
+missed 49 of 52 brown-spot photos within the seven rice labels, predicting
+blast for 27 and sheath blight for 22. The 52 come from Hasan alone and
+38 were captured on one recorded day. The three recovered photos span
+two days. This establishes a source-specific limitation.
 The app continues to use the frozen course checkpoint. These two field
 cohorts have guided development and require separate confirmation before
 field gains can support a deployment decision.
