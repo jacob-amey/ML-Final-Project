@@ -13,7 +13,7 @@ const EXAMPLES = [
   { id: 'healthy', name: 'Healthy', image: 'assets/healthy.jpg' },
   { id: 'late_blight', name: 'Late blight', image: 'assets/late_blight.jpg' },
 ];
-const state = { models: {}, cropCoverage: new Map(), connected: false, connecting: false, selected: null, objectURL: null, results: null, busy: false, revision: 0, controller: null };
+const state = { models: {}, cropCoverage: new Map(), connected: false, connecting: false, selected: null, pendingUpload: null, objectURL: null, results: null, busy: false, revision: 0, controller: null };
 const cards = {};
 const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const percent = (value) => `${(Number(value) * 100).toFixed(1)}%`;
@@ -66,10 +66,11 @@ function readyCount() {
 }
 
 function updateControls() {
-  $('#compare-button').disabled = state.busy || !state.selected || !state.connected || readyCount() === 0;
-  $('#crop-context').disabled = !state.selected || !state.connected;
-  $('#compare-label').textContent = state.busy ? 'Comparing your leaf…' : 'Run comparison';
-  $('#export-button').disabled = state.busy || !state.results;
+  const openingPhoto = state.pendingUpload !== null;
+  $('#compare-button').disabled = openingPhoto || state.busy || !state.selected || !state.connected || readyCount() === 0;
+  $('#crop-context').disabled = openingPhoto || !state.selected || !state.connected;
+  $('#compare-label').textContent = openingPhoto ? 'Opening your photo…' : state.busy ? 'Comparing your leaf…' : 'Run comparison';
+  $('#export-button').disabled = openingPhoto || state.busy || !state.results;
   for (const { key } of MODELS) cards[key].classList.toggle('loading', state.busy);
 }
 
@@ -263,6 +264,7 @@ function selectImage(selection, url, description) {
 function chooseExample(id) {
   const example = EXAMPLES.find((item) => item.id === id);
   if (!example) return;
+  state.pendingUpload = null;
   invalidateResults();
   $('#file-input').value = '';
   selectImage({ example, name: example.image.split('/').pop() }, example.image, `${example.description || 'Earlier pilot image; final CNN may have seen it during training'} · Source label: ${prettyLabel(example.actual_class || example.name)}`);
@@ -270,26 +272,36 @@ function chooseExample(id) {
 
 async function acceptFile(file) {
   if (!file) return;
-  if (!['image/jpeg', 'image/png'].includes(file.type)) return message('Choose a JPEG or PNG photo.', true);
-  if (file.size > 10 * 1024 * 1024) return message('This photo is over 10 MB. Choose a smaller photo.', true);
-  const url = URL.createObjectURL(file);
-  const revision = state.revision;
+  const selection = Symbol();
+  state.pendingUpload = selection;
+  updateControls();
+  let url;
   try {
+    if (!['image/jpeg', 'image/png'].includes(file.type)) return message('Choose a JPEG or PNG photo.', true);
+    if (file.size > 10 * 1024 * 1024) return message('This photo is over 10 MB. Choose a smaller photo.', true);
+    url = URL.createObjectURL(file);
     const image = new Image();
     image.src = url;
     await image.decode();
-    if (revision !== state.revision) { URL.revokeObjectURL(url); return; }
+    if (state.pendingUpload !== selection) return;
     if (image.naturalWidth * image.naturalHeight > MAX_UPLOAD_PIXELS) throw new Error('Choose a photo at 25 megapixels or less. Export a smaller copy if needed.');
     invalidateResults();
     selectImage({ file, name: file.name }, url, `${image.naturalWidth} × ${image.naturalHeight} pixels · ${Math.round(file.size / 1024)} KB`);
   } catch (error) {
-    URL.revokeObjectURL(url);
-    message(error.message.startsWith('Choose') ? error.message : 'This image could not be opened. Try another JPEG or PNG.', true);
+    if (state.pendingUpload === selection) {
+      message(error.message.startsWith('Choose') ? error.message : 'This image could not be opened. Try another JPEG or PNG.', true);
+    }
+  } finally {
+    if (url && state.objectURL !== url) URL.revokeObjectURL(url);
+    if (state.pendingUpload === selection) {
+      state.pendingUpload = null;
+      updateControls();
+    }
   }
 }
 
 async function compare() {
-  if (state.busy || !state.selected || !state.connected || !readyCount()) return;
+  if (state.pendingUpload !== null || state.busy || !state.selected || !state.connected || !readyCount()) return;
   const revision = state.revision;
   const selected = state.selected;
   const crop = $('#crop-context').value;
@@ -332,6 +344,7 @@ async function compare() {
 }
 
 function reset() {
+  state.pendingUpload = null;
   invalidateResults();
   $('#crop-context').value = '';
   clearObjectURL();
@@ -353,7 +366,7 @@ function reset() {
 }
 
 function exportResults() {
-  if (!state.results) return;
+  if (state.pendingUpload !== null || !state.results) return;
   const payload = { ...state.results, model_metadata: state.models,
     note: 'Local model predictions. Scores are not calibrated accuracy. The experiments use different training and evaluation datasets.' };
   const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));

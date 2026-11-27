@@ -181,6 +181,7 @@ With the app running, the original research environment can run:
 
 ```sh
 .venv/bin/python -m unittest discover -s leafcheck-demo/tests -v
+node --test leafcheck-demo/tests/test_upload_state.mjs
 ```
 
 The full suite uses the original project’s notebooks, validation data, and
