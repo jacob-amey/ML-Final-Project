@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T18:30:41.341063+00:00",
+  "updated_utc": "2026-11-27T18:34:04.546808+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -23,9 +23,9 @@
     "runs/field_v14/wheat-study",
     "runs/field_v14/paddy-study"
   ],
-  "active_training": false,
-  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev14.docx",
-  "report_sha256": "2f4e99088fc795619e275ed53deeb0c2a646d608bc7eaf29afb794e8fc0b06c9",
+  "active_training": true,
+  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev15.docx",
+  "report_sha256": "3dd8131068369fb7957c29715eb0962e7f039dc9ea103f8d1eec381a57ef2de8",
   "protected_confirmations": [
     "course holdout",
     "PlantDoc",
@@ -39,7 +39,7 @@
     "CoffeeLeaf-CO v2"
   ],
   "best_next_question": "Can two training sources improve automatic brown-spot recognition with the same label exposure?",
-  "next_action": "Start the registered source-mixture arm when the training-loader preflight passes. Reuse the completed Paddy Doctor control.",
+  "next_action": "Monitor the registered source mixture. Reconcile the paired validation before applying the advancement rule.",
   "latest_demo": "artifacts/LeafCheck-camera-ready-demo-v2.zip",
   "demo_sha256": "7ffc39c07a7846a685811850bbabf95d3b9afbf3eed5289afec31846a20c2bcd",
   "latest_potato_result": {
@@ -254,5 +254,20 @@
     "plan_sha256": "d1ce6f216bf1783e5e731c8b08c88008e7919c3ce3fe013e9142ba9052907e57",
     "local_run": "runs/field_v14/rice-source-mix",
     "release": "docs/field_optimization/rice_source_mix_release.json"
+  },
+  "active_experiment": {
+    "run": "runs/field_v14/rice-source-mix",
+    "plan": "configs/leafcheck_rice_source_mix_v1.json",
+    "plan_sha256": "d1ce6f216bf1783e5e731c8b08c88008e7919c3ce3fe013e9142ba9052907e57",
+    "device": "mps",
+    "local_owner": "screen 19795.leafcheck-rice-source-mix",
+    "trainer_at_check": 19800,
+    "active_arm_at_check": "new_field",
+    "checkpoint": "runs/field_v14/rice-source-mix/new_field/last.pt",
+    "resume_command": ".venv/bin/python scripts/run_rice_field_study.py --plan configs/leafcheck_rice_source_mix_v1.json --run runs/field_v14/rice-source-mix",
+    "driver_log": "runs/field_v14/rice-source-mix/driver.log",
+    "training_log": "runs/field_v14/rice-source-mix/new_field.log",
+    "reused_control_hash": "7a7ee5c384ef939243cfc08d8291e4dbdc1e0e797ee2706314798ff2bcb4a858",
+    "preflight": "Confirmed 59,808 aligned labels and 125 changed brown-spot pixel slots through the training loader."
   }
 }

@@ -1,0 +1,17 @@
+{
+  "report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev15.docx",
+  "sha256": "3dd8131068369fb7957c29715eb0962e7f039dc9ea103f8d1eec381a57ef2de8",
+  "rendered_pdf": "runs/field_v14/report-paddy-study-reviewed/LeafCheck_Report_Field_Study_Rev15.pdf",
+  "rendered_pdf_sha256": "78b847e93cd1516867cb65070fd06c1248d3a30ebcf1202dbb06a565e5a8f334",
+  "pages": 10,
+  "page_evidence": "Visually reviewed pages 6 and 10. Eight other page renders match Rev14 byte for byte.",
+  "body_font_pt": 11,
+  "body_line_spacing": 1.15,
+  "margin_inches": 1,
+  "page_numbers": "bottom right",
+  "reference_doi": "10.21227/hz4v-af08",
+  "paddy_comparison_sha256": "553b9f040abb037a2a372565b9f3057ac4789f40919d08f36b98c1f4a27ce25d",
+  "supplied_crop_comparison_sha256": "ec352f11a6abe0220bea7c9b5420d717760351536dfdd125a85584d28e9faf38",
+  "frozen_submission_replaced": false,
+  "checked_utc": "2026-11-27T18:34:04.545973+00:00"
+}

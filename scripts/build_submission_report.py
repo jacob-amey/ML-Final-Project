@@ -257,7 +257,7 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
           include_crop_head=False, include_field_v8=False, include_field_v9=False, include_field_v10=False,
           include_seasonal_corn=False, include_feature_style=False, include_bean_rust=False,
           include_rice_diagnostic=False, include_rice_training=False, include_wheat_diagnostic=False,
-          include_wheat_training=False):
+          include_wheat_training=False, include_paddy_training=False):
     freeze = read(artifact / "freeze.json")
     manifest = read(artifact / "artifact.json")
     assert all(manifest[key] for key in ("final_evaluation_complete", "reference_evaluation_complete", "supplementary_evaluation_complete"))
@@ -389,8 +389,36 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
             f"Across 10 master wheat labels, macro-F1 fell from {before['wheat_macro_f1']:.4f} to {after['wheat_macro_f1']:.4f}. "
             f"{decision} The app retains the full 177-class course checkpoint."
         )
+    if include_paddy_training:
+        evidence = docs / "field_optimization"
+        paddy = read(evidence / "paddy_field_study_result.json")
+        given_rice = read(evidence / "paddy_field_given_rice.json")
+        assert freeze["checkpoint_sha256"] == paddy["results"]["deployed"]["checkpoint_sha256"]
+        assert paddy["source_result_sha256"] == given_rice["comparison_sha256"]
+        assert paddy["independent_verification"]["checkpoint_hashes_and_advancement_rule_reconciled"]
+        control, treatment = (paddy["results"][name] for name in ("matched_repeat", "new_field"))
+        correct = [sum(source["correct"] for source in arm["fields"].values()) for arm in (control, treatment)]
+        support = sum(source["support"] for source in treatment["fields"].values())
+        brown_metrics = next(row for row in treatment["fields"]["hasan"]["represented_classes"]
+                             if row["class_name"] == "rice__brown_spot")
+        brown_automatic = round(brown_metrics["recall"] * brown_metrics["support"])
+        brown = given_rice["independent_verification"]["target_correct_counts"]["new_field"]["rice__brown_spot"]
+        decision = "The pilot cleared its repeat guards." if paddy["advance"] else "The pilot missed its brown-spot guard."
+        doc.add_paragraph(
+            f"Adding 800 Paddy Doctor photos [32] raised matched rice field accuracy from {correct[0]}/{support} "
+            f"to {correct[1]}/{support} and master validation macro-F1 from {control['validation']['macro_f1']:.4f} "
+            f"to {treatment['validation']['macro_f1']:.4f}. On the single brown-spot source, the model got "
+            f"{brown_automatic}/{brown_metrics['support']} right automatically and {brown} with rice supplied. {decision}"
+        )
     doc.add_heading("Discussion and Next Step", level=2)
-    doc.add_paragraph("The gap between accuracy and macro-F1 matters for rare conditions. Some inherited labels describe broad symptoms, and predictions can be sensitive to background and camera conditions. The score ranks supported categories and is uncalibrated. LeafCheck produces one label per photo and cannot establish a diagnosis or reliably identify unfamiliar inputs. Add independently collected, verified photos with specimen and session IDs for rare and poorly represented categories before making stronger field claims.")
+    if include_paddy_training:
+        doc.add_paragraph(
+            "Rare conditions and field scenes remain difficult. The model ranks one inherited label per photo "
+            "with uncalibrated scores. An unfamiliar photo can receive a supported label. Independent, verified "
+            "field photos with specimen and session IDs are needed to assess field transfer."
+        )
+    else:
+        doc.add_paragraph("The gap between accuracy and macro-F1 matters for rare conditions. Some inherited labels describe broad symptoms, and predictions can be sensitive to background and camera conditions. The score ranks supported categories and is uncalibrated. LeafCheck produces one label per photo and cannot establish a diagnosis or reliably identify unfamiliar inputs. Add independently collected, verified photos with specimen and session IDs for rare and poorly represented categories before making stronger field claims.")
 
     if include_field_followup:
         field_followup(doc, docs, freeze, include_crop_head)
@@ -648,6 +676,11 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
             reference = doc.add_paragraph("[31] M. Long, J. Brown, R. Morris, and M. Hartley, ")
             add_link(reference, "“Wheat Disease Dataset – Small,”", "https://doi.org/10.5281/zenodo.7307816")
             reference.add_run(" Zenodo, 2022.")
+        if include_paddy_training:
+            reference = doc.add_paragraph("[32] P. Arjunan, ")
+            add_link(reference, "“Paddy Doctor: A Visual Image Dataset for Automated Paddy Disease Classification and Benchmarking,”",
+                     "https://doi.org/10.21227/hz4v-af08")
+            reference.add_run(" IEEE DataPort, 2022.")
         for paragraph in doc.paragraphs[reference_start:]:
             paragraph.paragraph_format.space_after = Pt(0 if include_feature_style else 1 if include_field_v10 else 1.5 if include_field_v9 else 4)
             if include_wheat_training:
@@ -675,8 +708,10 @@ if __name__ == "__main__":
     parser.add_argument("--include-rice-training", action="store_true")
     parser.add_argument("--include-wheat-diagnostic", action="store_true")
     parser.add_argument("--include-wheat-training", action="store_true")
+    parser.add_argument("--include-paddy-training", action="store_true")
     arguments = parser.parse_args()
-    wheat_diagnostic = arguments.include_wheat_diagnostic or arguments.include_wheat_training
+    wheat_training = arguments.include_wheat_training or arguments.include_paddy_training
+    wheat_diagnostic = arguments.include_wheat_diagnostic or wheat_training
     rice_training = arguments.include_rice_training or wheat_diagnostic
     rice_diagnostic = arguments.include_rice_diagnostic or rice_training
     bean_rust = arguments.include_bean_rust or rice_diagnostic
@@ -690,4 +725,4 @@ if __name__ == "__main__":
     build(arguments.artifact, arguments.output,
           arguments.include_field_followup or tomato, tomato, crop_head, field_v8, field_v9, field_v10,
           seasonal, feature_style, bean_rust, rice_diagnostic, rice_training, wheat_diagnostic,
-          arguments.include_wheat_training)
+          wheat_training, arguments.include_paddy_training)
