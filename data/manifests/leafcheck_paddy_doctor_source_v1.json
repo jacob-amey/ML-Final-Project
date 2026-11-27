@@ -1,0 +1,28 @@
+{
+  "version": "leafcheck_paddy_doctor_source_v1",
+  "publisher": "IEEE DataPort",
+  "original_doi": "10.21227/hz4v-af08",
+  "original_citation": "https://paddydoc.github.io/dataset/",
+  "license": "CC BY 4.0",
+  "license_record": "https://api.datacite.org/dois/10.21227/hz4v-af08",
+  "mirror": "Project-AgML/paddy_disease_classification",
+  "mirror_revision": "e7cd4e729b637a24d3b66fbf3cf2ead4761d5c33",
+  "role": "Candidate training source only. Never use this collection as a field evaluation cohort for a model trained with it.",
+  "candidates": {"brown_spot": 965, "normal": 1764},
+  "exact_label_map": {"brown_spot": "rice__brown_spot", "normal": "rice__healthy"},
+  "ordinal_bins_per_label": 20,
+  "max_files_per_bin": 20,
+  "minimum_files_per_label": 320,
+  "files": [
+    {
+      "name": "data/train-00000-of-00002.parquet",
+      "bytes": 403335318,
+      "sha256": "7ff6eae00a1981b6ba78c429b015af77bdcc3e3334a65fab9f5b506253cb89cd"
+    },
+    {
+      "name": "data/train-00001-of-00002.parquet",
+      "bytes": 416410458,
+      "sha256": "7dee37a3fe7def24ff48b9bc5c9b71cd285e2bffc8998b083921c397a61f100f"
+    }
+  ]
+}

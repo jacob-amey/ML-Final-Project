@@ -1,0 +1,37 @@
+{
+  "experiment": "paddy-field-matched_repeat-seed434",
+  "hypothesis": "A wider source and more healthy and brown-spot field views improve transfer beyond extra same-label draws.",
+  "reference": "Matched Paddy Doctor field training v1",
+  "seed": 434,
+  "device": "auto",
+  "cpu_threads": 4,
+  "input_size": 160,
+  "model": {
+    "architecture": "residual_v1",
+    "channels": [
+      24,
+      48,
+      96,
+      192
+    ],
+    "num_classes": 177,
+    "dropout": 0.2
+  },
+  "batch_size": 128,
+  "validation_batch_size": 256,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "gradient_clip": 5.0,
+  "augmentation": "dihedral_color",
+  "class_weight_power": 0.5,
+  "label_smoothing": 0.0,
+  "max_epochs": 12,
+  "min_epochs": 12,
+  "patience": 10,
+  "early_min_delta": 0.001,
+  "training_addition": {
+    "arm": "matched_repeat",
+    "manifest": "data/manifests/leafcheck_paddy_doctor_training_v1.json",
+    "sha256": "f7ae0479e422d4fc5832641ffe73a10b006c41036c0366ac10ffce52bb0d8378"
+  }
+}

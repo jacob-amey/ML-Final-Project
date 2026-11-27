@@ -37,7 +37,7 @@ def verify_inputs(plan, frozen):
     ids = {row["sha256"] for row in rows}
     if (len(ids) != len(rows) or ids.intersection(row["sha256"] for row in training["members"])
             or set(row["source"] for row in rows) != {"hasan", "banglarice"}
-            or validation["training_sha256"] != plan["training"]["sha256"]):
+            or validation["training_sha256"] != plan.get("validation_original_training_sha256", plan["training"]["sha256"])):
         raise ValueError("Validation membership overlaps or disagrees with the study")
     for row in rows:
         if sha256(ROOT / row["path"]) != row["sha256"]:
@@ -91,14 +91,14 @@ def field_score(predictor, rows, eligible_classes=None):
     return result, [row for members in by_source.values() for row in members]
 
 
-def compare(run, output):
+def compare(run, output, plan_path=PLAN):
     output.mkdir(parents=True, exist_ok=True)
     target = output / "result.json"
     if target.exists():
         raise FileExistsError(target)
     torch.set_num_threads(4)
     device = device_for("auto")
-    frozen, plan = release(), read(PLAN)
+    frozen, plan = release(), read(plan_path)
     training, rows = verify_inputs(plan, frozen)
     if sha256(ARTIFACT / "model.pt") != plan["reference_sha256"]:
         raise ValueError("The current deployment differs from the protocol")
@@ -117,7 +117,7 @@ def compare(run, output):
         receipts[arm] = receipt(run, arm, configs[arm], frozen["fingerprint"], 59008 + len(training["members"]), plan)
         paths[arm] = run / arm / "best_model.pt"
 
-    results = {}
+    results, exact_counts = {}, {}
     for name, path in paths.items():
         predictor = Predictor(path, device)
         predictor.scoring_model = PredictionScores(predictor.model, POLICY).to(device).eval()
@@ -129,6 +129,7 @@ def compare(run, output):
             recorded = {k: validation[k] for k in ("accuracy", "macro_f1", "loss", "correct", "sample_count")}
             recorded["rice_metrics"] = [m for m in validation["per_class"] if m["class_name"].startswith("rice__")]
         fields, predicted = field_score(predictor, rows)
+        exact_counts[name] = Counter(r["class_name"] for r in predicted if r["correct"])
         csv_path = output / f"{name}-field-predictions.csv"
         write_csv(csv_path, predicted)
         results[name] = {"checkpoint_sha256": sha256(predictor.path), "epoch": predictor.metadata["selected_epoch"],
@@ -152,7 +153,13 @@ def compare(run, output):
         and gains["mean_field_vs_deployed"] >= guards["min_gain_vs_deployed"]
         and min(gains["per_source"].values()) >= guards["min_per_source_gain"]
     )
-    atomic_json(target, {"recorded_utc": utc_now(), "device": str(device), "plan_sha256": sha256(PLAN),
+    target_gains = {label: exact_counts["new_field"][label] - exact_counts["matched_repeat"][label]
+                    for label in guards.get("min_target_correct_gain", {})}
+    if target_gains:
+        gains["target_correct"] = target_gains
+        advance = advance and all(delta >= guards["min_target_correct_gain"][label]
+                                  for label, delta in target_gains.items())
+    atomic_json(target, {"recorded_utc": utc_now(), "device": str(device), "plan_sha256": sha256(plan_path),
                          "master_fingerprint": frozen["fingerprint"], "training": plan["training"],
                          "validation": plan["validation"], "results": results, "deltas": gains,
                          "advance": advance, "course_test_opened": False, "deployment_changed": False})

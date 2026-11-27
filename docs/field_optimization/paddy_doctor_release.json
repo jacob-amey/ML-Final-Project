@@ -1,0 +1,62 @@
+{
+  "preview_identity_matches": {
+    "same_scene_different_encoding": 48
+  },
+  "max_mean_preview_rgb_error": 1.1491666666666667,
+  "candidate_count": 2729,
+  "included": {
+    "rice__brown_spot": 400,
+    "rice__healthy": 400
+  },
+  "exclusions": {
+    "ordinal_bin_quota": 1487,
+    "new_cluster_repeated_view": 442
+  },
+  "ordinal_group_counts": {
+    "paddy_doctor:brown_spot:ordinal00": 20,
+    "paddy_doctor:normal:ordinal05": 20,
+    "paddy_doctor:normal:ordinal09": 20,
+    "paddy_doctor:normal:ordinal00": 20,
+    "paddy_doctor:brown_spot:ordinal15": 20,
+    "paddy_doctor:brown_spot:ordinal02": 20,
+    "paddy_doctor:normal:ordinal02": 20,
+    "paddy_doctor:brown_spot:ordinal05": 20,
+    "paddy_doctor:normal:ordinal03": 20,
+    "paddy_doctor:brown_spot:ordinal17": 20,
+    "paddy_doctor:brown_spot:ordinal16": 20,
+    "paddy_doctor:normal:ordinal16": 20,
+    "paddy_doctor:brown_spot:ordinal09": 20,
+    "paddy_doctor:normal:ordinal11": 20,
+    "paddy_doctor:brown_spot:ordinal01": 20,
+    "paddy_doctor:normal:ordinal17": 20,
+    "paddy_doctor:normal:ordinal14": 20,
+    "paddy_doctor:normal:ordinal08": 20,
+    "paddy_doctor:brown_spot:ordinal06": 20,
+    "paddy_doctor:normal:ordinal04": 20,
+    "paddy_doctor:normal:ordinal06": 20,
+    "paddy_doctor:brown_spot:ordinal03": 20,
+    "paddy_doctor:brown_spot:ordinal10": 20,
+    "paddy_doctor:normal:ordinal07": 20,
+    "paddy_doctor:brown_spot:ordinal07": 20,
+    "paddy_doctor:normal:ordinal01": 20,
+    "paddy_doctor:normal:ordinal18": 20,
+    "paddy_doctor:normal:ordinal15": 20,
+    "paddy_doctor:brown_spot:ordinal18": 20,
+    "paddy_doctor:brown_spot:ordinal19": 20,
+    "paddy_doctor:normal:ordinal12": 20,
+    "paddy_doctor:brown_spot:ordinal08": 20,
+    "paddy_doctor:brown_spot:ordinal04": 20,
+    "paddy_doctor:normal:ordinal13": 20,
+    "paddy_doctor:brown_spot:ordinal13": 20,
+    "paddy_doctor:brown_spot:ordinal12": 20,
+    "paddy_doctor:brown_spot:ordinal14": 20,
+    "paddy_doctor:normal:ordinal19": 20,
+    "paddy_doctor:normal:ordinal10": 20,
+    "paddy_doctor:brown_spot:ordinal11": 20
+  },
+  "visual_distance": 4,
+  "training_manifest_sha256": "f7ae0479e422d4fc5832641ffe73a10b006c41036c0366ac10ffce52bb0d8378",
+  "audit_csv_sha256": "ade4536e6bc09049f92573bda172cba9f3b06a5167f134bb2fd9c50da2cfda8d",
+  "model_inference_run": false,
+  "group_limit": "Ordinal bins distribute the sample across source order. Physical capture groups remain unverified."
+}

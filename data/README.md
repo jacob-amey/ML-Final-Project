@@ -384,3 +384,14 @@ Use the [matched study instructions](../docs/field_optimization/wheat_field_trai
 to restore the public files, verify the training manifests and resume the
 control and treatment runs. These sources and configs leave the frozen
 59,008/16,836/8,425 course membership unchanged.
+
+### Paddy Doctor rice additions
+
+The [source record and paired protocol](../docs/field_optimization/paddy_doctor_field_study.md)
+describe 800 screened rice photos, split evenly between observable healthy
+leaves and brown spot. They are experimental training inputs only. The
+earlier Hasan and BanglaRiceLeaf sources retain their development role, with
+no overlap found at the recorded screening distance. The separate
+[BRRI audit](../docs/field_optimization/brri_rice_preflight.md) documents
+the archived images with isolated leaves on plain backgrounds. These files
+remain outside the field comparison.
