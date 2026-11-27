@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T18:04:20.848155+00:00",
+  "updated_utc": "2026-11-27T18:08:51.717877+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -215,11 +215,12 @@
     "plan_sha256": "612707b8d3d507fe575cec295fb677e321294cfac1662b888bbf59b61a77cfcb",
     "device": "mps",
     "local_owner": "screen 18340.leafcheck-paddy-study",
-    "trainer_at_check": 18345,
-    "active_arm_at_check": "matched_repeat",
-    "checkpoint": "runs/field_v14/paddy-study/matched_repeat/last.pt",
+    "trainer_at_check": 19329,
+    "active_arm_at_check": "new_field",
+    "checkpoint": "runs/field_v14/paddy-study/new_field/last.pt",
     "resume_command": ".venv/bin/python scripts/run_paddy_field_study.py --run runs/field_v14/paddy-study",
-    "driver_log": "runs/field_v14/paddy-study/driver.log"
+    "driver_log": "runs/field_v14/paddy-study/driver.log",
+    "completed_control_hash": "398e5cac16ec8b7a56fd0c0c4209ccf6e408c49014029e5d94929a8307b548ef"
   },
   "latest_nwrd_diagnostic": {
     "evidence": "docs/field_optimization/nwrd_wheat_diagnostic_result.json",

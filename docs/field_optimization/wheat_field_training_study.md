@@ -82,6 +82,12 @@ changes. Bacterial leaf streak fell from 0.0909 to zero on 21 validation
 images. Head scab gained 0.0652 on 56 images and stem rust gained 0.0643 on
 28 images. Per-class outcomes remain noisy for rare labels.
 
+The aggregate gain came from the 167 labels outside wheat, whose mean F1
+rose by 0.01979. Across all classes, the 71 with fewer than 20 validation
+images rose by 0.02605 on average. The 106 labels with greater support
+rose by 0.01204. A single seed gives limited evidence about how much of
+this difference will replicate.
+
 Three stripe-rust scenes changed from incorrect to correct and one changed
 from correct to incorrect relative to the matched control. The two net
 gains came from one capture day. Relative to the deployed model, four scenes
