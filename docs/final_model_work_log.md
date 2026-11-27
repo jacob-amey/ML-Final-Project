@@ -833,3 +833,20 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   [Study protocol](field_optimization/wheat_field_training_study.md) ·
   [Upload evidence](field_optimization/nwrd_wheat_packaged_upload.json) ·
   [Report verification](field_optimization/report_wheat_diagnostic_verification.json)
+
+### Comparisons follow the latest accepted upload
+
+- Reproduced an upload-state race that left the comparison button active
+  while the next photo decoded. A slow older file could displace a later
+  choice, and a late error could replace the message for the current photo.
+- The app now disables comparison and export while opening a photo. Only
+  the latest selection can replace the preview or show an error. A failed
+  replacement keeps the preceding accepted photo and its results available.
+- The previous build failed three of five controlled checks. The updated
+  build passed all five and the extracted archive passed all 20 website
+  integration tests. In the browser, the button stayed disabled while the
+  replacement photo opened, then one click predicted the new photo. The
+  API matched standalone inference exactly on three originals, including
+  the 24.06-megapixel wheat fixture.
+  [Archive](field_optimization/upload_selection_archive.json) ·
+  [Reproducible verification](field_optimization/upload_selection_verification.json)

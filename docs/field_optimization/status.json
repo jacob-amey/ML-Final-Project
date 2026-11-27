@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T17:19:12.810688+00:00",
+  "updated_utc": "2026-11-27T17:24:23.979961+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -38,8 +38,8 @@
   ],
   "best_next_question": "Does adding independently sourced field photos of wheat improve stripe-rust retrieval compared with equal exposure to the same labels?",
   "next_action": "Monitor the single wheat-study training owner and verify both checkpoints and the preregistered comparison before any replication decision.",
-  "latest_demo": "artifacts/LeafCheck-camera-ready-demo.zip",
-  "demo_sha256": "ae1060e0c8a6da91f40d2c2e202c663c7f90c4a19c01f7404c1b63218a1bf48b",
+  "latest_demo": "artifacts/LeafCheck-camera-ready-demo-v2.zip",
+  "demo_sha256": "7ffc39c07a7846a685811850bbabf95d3b9afbf3eed5289afec31846a20c2bcd",
   "latest_potato_result": {
     "field_gain": 0.0013157894736842701,
     "master_macro_f1_delta": -0.05722092807730261,
@@ -229,5 +229,11 @@
     "correct_crop": 13,
     "given_wheat": 13,
     "api_browser": "docs/field_optimization/nwrd_wheat_packaged_upload.json"
+  },
+  "latest_upload_selection": {
+    "evidence": "docs/field_optimization/upload_selection_verification.json",
+    "app_revision": "1057c2fd63ee1a12",
+    "website_tests_passed": 20,
+    "upload_state_tests_passed": 5
   }
 }
