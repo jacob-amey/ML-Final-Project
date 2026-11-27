@@ -1,0 +1,286 @@
+{
+  "recorded_utc": "2026-11-27T16:56:44.740338+00:00",
+  "before_24mp": {
+    "recorded_utc": "2026-11-26T23:49:27.514292+00:00",
+    "archive_sha256": "4af7aa952534a92beaa8c0964ba7515b1985398d1e23ed4e50176549dad5e462",
+    "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+    "app_revision": "47dbc1476eda7587",
+    "photo_metadata": {
+      "member": "train/images/24.jpg",
+      "sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+      "split": "train",
+      "date": "2022:03:04 09:55:27",
+      "camera": "NIKON D3200",
+      "width": 6016,
+      "height": 4000,
+      "bytes": 7181269,
+      "orientation": 1
+    },
+    "photo_sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+    "response": {
+      "status": 413,
+      "elapsed_ms": 43.30870900002992,
+      "body": {
+        "error": "Choose an image under 24 megapixels."
+      }
+    }
+  },
+  "after_25mp_equal_compression": {
+    "recorded_utc": "2026-11-26T23:51:23.444423+00:00",
+    "archive_sha256": "0e8a36c0366d1202d1add3fe98f66cde14bb604a1990b721e3520d40b09f8284",
+    "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+    "app_revision": "f154feb4717109a1",
+    "photo_metadata": {
+      "member": "train/images/24.jpg",
+      "sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+      "split": "train",
+      "date": "2022:03:04 09:55:27",
+      "camera": "NIKON D3200",
+      "width": 6016,
+      "height": 4000,
+      "bytes": 7181269,
+      "orientation": 1
+    },
+    "photo_sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+    "response": {
+      "status": 200,
+      "elapsed_ms": 3474.2639999999483,
+      "label": "wheat__bacterial_leaf_streak_black_chaff",
+      "decision": "suggestion",
+      "score": 0.6213617324829102,
+      "class_score_count": 177,
+      "maximum_difference": 0.0
+    }
+  },
+  "delivered_25mp_faster": {
+    "recorded_utc": "2026-11-26T23:55:19.492525+00:00",
+    "archive_sha256": "ae1060e0c8a6da91f40d2c2e202c663c7f90c4a19c01f7404c1b63218a1bf48b",
+    "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+    "app_revision": "a43aae5071ea6e12",
+    "photo_metadata": {
+      "member": "train/images/24.jpg",
+      "sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+      "split": "train",
+      "date": "2022:03:04 09:55:27",
+      "camera": "NIKON D3200",
+      "width": 6016,
+      "height": 4000,
+      "bytes": 7181269,
+      "orientation": 1
+    },
+    "photo_sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+    "response": {
+      "status": 200,
+      "elapsed_ms": 2481.9189170002574,
+      "label": "wheat__bacterial_leaf_streak_black_chaff",
+      "decision": "suggestion",
+      "score": 0.6213617324829102,
+      "class_score_count": 177,
+      "maximum_difference": 0.0
+    }
+  },
+  "archive_verification": {
+    "archive_sha256": "ae1060e0c8a6da91f40d2c2e202c663c7f90c4a19c01f7404c1b63218a1bf48b",
+    "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+    "hardware": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "architecture": "arm64",
+      "cpu": "Apple M2 Max",
+      "physical_memory_bytes": 34359738368,
+      "power_source": "AC Power"
+    },
+    "fresh_process": true,
+    "working_directory_has_training_data": false,
+    "notebooks_present": false,
+    "manifest_files_verified": 90,
+    "all_four_real_models_ready": true,
+    "python_executable": "/Users/jacobamey/Desktop/Brockport_Class/ML-Final-Project/runs/final177/runtime_env/bin/python",
+    "python_venv": "/Users/jacobamey/Desktop/Brockport_Class/ML-Final-Project/runs/final177/runtime_env",
+    "startup_command": "./Launch LeafCheck.command --port 0 (automatic browser disabled for the HTTP check)",
+    "startup_ms_including_first_swift_compile": 1855.0475840002036,
+    "http_latency": {
+      "warmup_requests": 2,
+      "timed_requests": 12,
+      "p50_ms": 50.39443800001209,
+      "p95_ms": 52.569368749936984,
+      "measurements_ms": [
+        50.48870900009206,
+        52.74199999985285,
+        50.26950000001307,
+        50.30016699993212,
+        49.86816700011332,
+        50.06841700014775,
+        49.84166700023707,
+        49.72316600014892,
+        51.96083400005591,
+        52.043958000012935,
+        52.42812500000582,
+        52.18233300001884
+      ],
+      "conditions": "Loopback HTTP, alternating packaged success/mistake, all four real models, warm local files, includes image upload/validation and JSON response; not CNN-only latency"
+    },
+    "example_results": [
+      {
+        "purpose": "success",
+        "reference_label": "tomato__healthy",
+        "predicted_label": "tomato__healthy",
+        "score": 0.9999866485595703,
+        "correct": true,
+        "all_four_predicted": true
+      },
+      {
+        "purpose": "mistake",
+        "reference_label": "tomato__late_blight",
+        "predicted_label": "potato__late_blight",
+        "score": 0.9820762872695923,
+        "correct": false,
+        "all_four_predicted": true
+      }
+    ],
+    "invalid_image_http_status": 400,
+    "unsupported_format_http_status": 415
+  },
+  "benchmark": {
+    "measured_utc": "2026-11-26T23:54:27.698529+00:00",
+    "device": "Apple silicon local Mac, app inference on CPU",
+    "method": "One warm-up and three timed HTTP POST requests per image per version, serial interleaved on loopback. Timing includes body upload, decode, lossless staging and the four model predictions.",
+    "app_revisions": {
+      "level6": "f154feb4717109a1",
+      "level1": "a43aae5071ea6e12"
+    },
+    "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+    "results": {
+      "camera": {
+        "file_sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+        "ms": {
+          "level6": [
+            3255.5472500002907,
+            3260.5470409998816,
+            3259.741916999701
+          ],
+          "level1": [
+            2240.1457500000106,
+            2242.8931670001475,
+            2256.9032080000397
+          ]
+        },
+        "median_ms": {
+          "level6": 3259.741916999701,
+          "level1": 2242.8931670001475
+        },
+        "time_reduction": 0.311941489814467,
+        "all_four_labels_and_scores_equal": true
+      },
+      "example": {
+        "file_sha256": "006de0ecce8258a77cebb023fbdc8fb417f63b5bc130c974293e53579101a12b",
+        "ms": {
+          "level6": [
+            52.427333000196086,
+            49.95387500002835,
+            51.859000000149535
+          ],
+          "level1": [
+            50.138999999944645,
+            50.432458000159386,
+            50.301333000334125
+          ]
+        },
+        "median_ms": {
+          "level6": 51.859000000149535,
+          "level1": 50.301333000334125
+        },
+        "time_reduction": 0.030036579953545584,
+        "all_four_labels_and_scores_equal": true
+      }
+    },
+    "encoding_profile_sha256": "499d30aae41986ea1ed3890768b46592a62afd6a717fb0ff02570511781ae5a7"
+  },
+  "png_profile": {
+    "thresholds": {
+      "minimum_write_time_reduction": 0.25,
+      "maximum_compressed_size_multiplier": 2.0
+    },
+    "recorded_utc": "2026-11-26T23:53:05.326460+00:00",
+    "images": {
+      "camera": {
+        "image_sha256": "01c06d9dd8cf991815e938fae91d1b6fbc9ce5ed6a60919779b4e2b32506787b",
+        "dimensions": [
+          6016,
+          4000
+        ],
+        "measurements": {
+          "6": {
+            "median_ms": 1649.67,
+            "bytes": 25631626
+          },
+          "1": {
+            "median_ms": 515.03,
+            "bytes": 42293921
+          },
+          "0": {
+            "median_ms": 243.79,
+            "bytes": 72219280
+          }
+        }
+      },
+      "example": {
+        "image_sha256": "006de0ecce8258a77cebb023fbdc8fb417f63b5bc130c974293e53579101a12b",
+        "dimensions": [
+          256,
+          256
+        ],
+        "measurements": {
+          "6": {
+            "median_ms": 3.25,
+            "bytes": 154037
+          },
+          "1": {
+            "median_ms": 1.98,
+            "bytes": 178933
+          },
+          "0": {
+            "median_ms": 0.67,
+            "bytes": 196993
+          }
+        }
+      }
+    },
+    "direct_measurement": "Median of three in-memory PNG encodes per level, rotated ordering, after EXIF and RGB normalization. All pixels bit-identical after decoding."
+  },
+  "source_intake": {
+    "recorded_utc": "2026-11-26T23:53:24.320980+00:00",
+    "train_entries": 90,
+    "source_test_entries_used_for_inference": 0,
+    "native_writes_in_added_pixel_range": 27,
+    "train_raw_master_matches": 0,
+    "mask_pixels_nonzero_for_fixture": 666469,
+    "mask_size": [
+      6016,
+      4000
+    ],
+    "labels_used_for_ml_training_or_development_scoring": false
+  },
+  "website_tests": {
+    "count": 20,
+    "result": "OK",
+    "log": "runs/field_v14/wheat-source/camera-ready-website-tests.log",
+    "sha256": "2df5f9aa9c2664956c02515b171bf5a854308828d4fcaaff97471e86fd0183af"
+  },
+  "browser": {
+    "fresh_extraction": true,
+    "archive_sha256": "ae1060e0c8a6da91f40d2c2e202c663c7f90c4a19c01f7404c1b63218a1bf48b",
+    "app_revision": "a43aae5071ea6e12",
+    "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+    "preview_of_original_visible": true,
+    "shown_resolution": "6016 \u00d7 4000 pixels",
+    "all_four_models_ready": true,
+    "shown_crop": "Wheat",
+    "shown_condition": "Bacterial leaf streak black chaff",
+    "shown_model_score": "62.1%",
+    "comparison_completed": true,
+    "oversize_jpeg_response": "Choose a photo at 25 megapixels or less. Export a smaller copy if needed.",
+    "local_server_log_sha256": "d015ee41cbde853101679b8e5a87e97feae9473eec4f27dd3101ad7d7bd282ab"
+  },
+  "course_evaluation_changed": false,
+  "model_replaced": false
+}

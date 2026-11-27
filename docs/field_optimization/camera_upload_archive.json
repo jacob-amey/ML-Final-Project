@@ -1,0 +1,11 @@
+{
+  "archive": "artifacts/LeafCheck-camera-uploads-demo.zip",
+  "sha256": "0e8a36c0366d1202d1add3fe98f66cde14bb604a1990b721e3520d40b09f8284",
+  "bytes": 9004038,
+  "model_checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "files": 90,
+  "source_revision": "079bab4799b11d74fabc5527427416e5edc2fa62",
+  "contains_training_dataset": false,
+  "contains_notebooks": false,
+  "restore": "Unzip into a new folder, install the app requirements in a compatible Python environment, then run its launcher or backend/server.py."
+}

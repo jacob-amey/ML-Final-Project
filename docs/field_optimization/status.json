@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-26T23:48:01.383139+00:00",
+  "updated_utc": "2026-11-27T16:56:44.741446+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -36,9 +36,9 @@
     "CoffeeLeaf-CO v2"
   ],
   "best_next_question": "Can a source with verified capture or specimen groups distinguish cross-crop errors from changes due to acquisition style?",
-  "next_action": "Inspect the independent NUST wheat source for original camera files, mask semantics and repeated captures before assigning a diagnostic role.",
-  "latest_demo": "artifacts/LeafCheck-condition-coverage-demo.zip",
-  "demo_sha256": "4af7aa952534a92beaa8c0964ba7515b1985398d1e23ed4e50176549dad5e462",
+  "next_action": "Complete overlap screening and fixed membership for the NUST publisher-training stripe-rust diagnostic. Keep publisher test files outside development.",
+  "latest_demo": "artifacts/LeafCheck-camera-ready-demo.zip",
+  "demo_sha256": "ae1060e0c8a6da91f40d2c2e202c663c7f90c4a19c01f7404c1b63218a1bf48b",
   "latest_potato_result": {
     "field_gain": 0.0013157894736842701,
     "master_macro_f1_delta": -0.05722092807730261,
@@ -200,5 +200,11 @@
     "archive_files": 407,
     "all_raw_match_master": true,
     "admitted": 0
+  },
+  "latest_camera_upload_verification": {
+    "evidence": "docs/field_optimization/camera_ready_verification.json",
+    "website_tests_passed": 20,
+    "new_pixel_limit": 25000000,
+    "camera_http_median_speedup_fraction": 0.311941489814467
   }
 }

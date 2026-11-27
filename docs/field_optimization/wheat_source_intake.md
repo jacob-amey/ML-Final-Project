@@ -34,3 +34,32 @@ exact directory containing the extracted archive paths.
 ```sh
 .venv/bin/python scripts/inspect_holeta_wheat.py --extracted data/raw/leafcheck_field_v14/wheat/extracted --output runs/field_v14/wheat-source/reproduction.json
 ```
+
+## Native camera uploads
+
+The [NUST archive](https://doi.org/10.5281/zenodo.21672928) supplied a real
+7,181,269-byte Nikon JPEG measuring 6,016 × 4,000. The previous package
+rejected the original at 24,000,000 pixels. The updated app accepts up to
+25,000,000 pixels and still enforces its 10 MiB limit. Twenty-seven of the
+90 publisher training JPEGs are in the newly accepted pixel range. The
+size check used one publisher training photo. The fixture has a positive
+stripe-rust mask and was used for software verification only.
+
+Lossless upload staging at PNG compression level 1 preserved every RGB
+pixel in the controlled encode checks. Its camera temporary file grew from
+25.6 MB to 42.3 MB. On this Mac, median complete upload and comparison time
+fell from 3.260 s to 2.243 s across three warm requests per version. The
+small demonstration fixture changed from 51.9 ms to 50.3 ms. Predictions and
+scores matched exactly across all four models in the two timed versions.
+The final standalone comparison also matched all 177 scores exactly.
+
+The exact packaged app loaded all four models and ran the camera image from
+the browser file picker through prediction. The deployed CNN ranked wheat
+bacterial leaf streak first and yellow rust second, showing a condition
+ranking error against the publisher's positive stripe-rust annotation.
+Over-limit and malformed files remained clearly rejected. The extracted
+package passed all 20 website tests. The test of one camera JPEG does not
+estimate disease accuracy on the collection.
+
+[Packaged verification and timings](camera_ready_verification.json) ·
+[Archive identity](camera_ready_archive.json).

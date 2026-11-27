@@ -799,3 +799,18 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   The same-sized center blend scored 3/45. The annotated crop missed its
   preregistered gain. Kept the production inference policy.
   [Alignment and comparison](field_optimization/rice_field_training_study.md#annotated-region-framing-diagnostic)
+
+### Native camera upload support and latency
+
+- Matched all 407 Holeta wheat archive files to raw master bytes and kept
+  them out of new evaluation. Downloaded the separate NUST archive under
+  its published CC BY license and verified its byte identity.
+- Reproduced an HTTP 413 on a native 6,016 × 4,000 Nikon JPEG. Raised the
+  bound to 25 megapixels and kept the 10 MiB file cap. Faster lossless PNG
+  staging cut that photo's median local upload and comparison time by 31%.
+- Verified the final archive through the normal browser file picker, HTTP
+  API and standalone predictor. The threshold still rejects oversized
+  images. All 20 website tests passed on the extracted app. The original
+  model retained the same 177 scores.
+  [Source audit](field_optimization/wheat_source_intake.md) ·
+  [Delivery checks](field_optimization/camera_ready_verification.json)
