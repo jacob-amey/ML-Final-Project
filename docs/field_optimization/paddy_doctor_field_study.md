@@ -129,3 +129,41 @@ descriptive diagnostic has no role in the advancement rule.
 ```sh
 .venv/bin/python -m leafcheck.evaluate_paddy_field_study --run runs/field_v14/paddy-study --output runs/field_v14/paddy-study/known-crop --given-rice
 ```
+
+## Completed comparison
+
+Both arms completed 12 epochs and 5,616 updates. Each selected epoch 12
+by master validation macro-F1 and reloaded successfully. The repeat arm
+took 13.82 minutes and the Paddy Doctor arm 13.72 minutes on Apple MPS.
+The master values in the table use eight orientation views, as do the
+field scores. Field macro-F1 is the equally weighted mean of the two
+sources. Each source averages its represented labels.
+
+| Model | Master validation macro-F1 / accuracy | BanglaRiceLeaf correct | Hasan correct | Mean field macro-F1 | Wrong crop out of 257 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Deployed 224-pixel CNN | 0.649221 / 89.75% | 33/119 | 3/138 | 0.185911 | 153 |
+| Matched 160-pixel repeats | 0.472899 / 79.73% | 26/119 | 4/138 | 0.166667 | 215 |
+| Matched 160-pixel Paddy Doctor | 0.487904 / 81.47% | 58/119 | 14/138 | 0.400210 | 152 |
+
+The matched gain was 0.015005 master macro-F1 and 0.233543 mean field
+macro-F1. Healthy rose from zero to 25 correct of 88, and sheath blight
+from 30 to 47 of 117. Brown spot stayed at zero of 52. The candidate met
+the aggregate guards and missed the required three additional correct
+brown-spot predictions. It did not earn a repeat or deployment.
+
+| Model | Correct with rice supplied | Healthy out of 88 | Brown spot out of 52 | Sheath blight out of 117 | Wrong-crop cases recovered |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Deployed | 86/257 | 0 | 0 | 86 | 50 |
+| Matched repeats | 96/257 | 0 | 0 | 96 | 66 |
+| Paddy Doctor | 141/257 | 38 | 3 | 100 | 69 |
+
+Supplying the true crop exposes both failure modes. The treatment still
+missed 49 of 52 brown-spot photos within the seven rice labels. The 52
+come from Hasan alone, so this establishes a source-specific limitation.
+The app continues to use the frozen course checkpoint. These two field
+cohorts have guided development and require separate confirmation before
+field gains can support a deployment decision.
+
+[Automatic result and verification](paddy_field_study_result.json) ·
+[Supplied-crop result and verification](paddy_field_given_rice.json) ·
+[Follow-up study](rice_field_source_mix.md)

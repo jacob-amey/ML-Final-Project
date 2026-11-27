@@ -13,17 +13,16 @@ sys.path.insert(0, str(ROOT))
 
 from scripts import run_scaling_comparison as workflow
 from leafcheck.common import sha256
-from leafcheck.evaluate_rice_field_study import PLAN, ARMS
+from leafcheck.evaluate_rice_field_study import PLAN, study_paths
 
 
 def read(path):
     return json.loads(path.read_text())
 
 
-def assert_no_writer(run, evaluator):
+def assert_no_writer(run, evaluator, directories):
     processes = subprocess.check_output(["ps", "-axo", "command"], text=True)
-    for arm in ARMS:
-        directory = run / arm
+    for directory in directories:
         for form in (directory, directory.relative_to(ROOT)):
             marker = f" --run {form}"
             if any(" -m leafcheck.train " in row and
@@ -66,10 +65,19 @@ def run_study(run, plan_path=PLAN, evaluator="leafcheck.evaluate_rice_field_stud
     run.mkdir(parents=True, exist_ok=True)
     with (run / ".sequence.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        assert_no_writer(run, evaluator)
         plan = read(plan_path)
+        arm_paths = study_paths(run, plan)
+        assert_no_writer(run, evaluator, arm_paths.values())
         result = run / "comparison/result.json"
-        for arm in ARMS:
+        reused = plan.get("completed_control")
+        if reused:
+            folder = arm_paths.pop("paddy_only")
+            status = read(folder / "status.json")
+            if (status.get("state") != "complete" or not status["checkpoint_reload_verified"]
+                    or sha256(folder / "best_model.pt") != reused["checkpoint_sha256"]
+                    or read(folder / "config.json") != read(ROOT / plan["configs"]["paddy_only"])):
+                raise ValueError("The completed control differs from its registered identity")
+        for arm in arm_paths:
             finish_arm(run, arm, ROOT / plan["configs"][arm])
         if result.exists():
             if read(result)["plan_sha256"] != sha256(plan_path):
@@ -77,8 +85,9 @@ def run_study(run, plan_path=PLAN, evaluator="leafcheck.evaluate_rice_field_stud
             print(f"Reusing completed comparison at {result}", flush=True)
             return
         relative = str(run.relative_to(ROOT))
+        options = ["--plan", str(plan_path)] if reused else []
         workflow.command(["-u", "-m", evaluator, "--run", relative,
-                          "--output", relative + "/comparison"], run / "comparison.log")
+                          "--output", relative + "/comparison", *options], run / "comparison.log")
         if not result.is_file():
             raise RuntimeError("Evaluation ended without its result receipt")
 
@@ -86,7 +95,8 @@ def run_study(run, plan_path=PLAN, evaluator="leafcheck.evaluate_rice_field_stud
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--plan", type=Path, default=PLAN)
     args = parser.parse_args()
     signal.signal(signal.SIGINT, workflow.stop)
     signal.signal(signal.SIGTERM, workflow.stop)
-    run_study(args.run.resolve())
+    run_study(args.run.resolve(), args.plan.resolve())

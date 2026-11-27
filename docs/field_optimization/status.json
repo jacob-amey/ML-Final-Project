@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T18:08:51.717877+00:00",
+  "updated_utc": "2026-11-27T18:30:41.341063+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -20,9 +20,10 @@
     "runs/field_v13/rice-centers",
     "runs/field_v13/rice-regions/evaluation",
     "runs/field_v14/nwrd-wheat-diagnostic",
-    "runs/field_v14/wheat-study"
+    "runs/field_v14/wheat-study",
+    "runs/field_v14/paddy-study"
   ],
-  "active_training": true,
+  "active_training": false,
   "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev14.docx",
   "report_sha256": "2f4e99088fc795619e275ed53deeb0c2a646d608bc7eaf29afb794e8fc0b06c9",
   "protected_confirmations": [
@@ -37,8 +38,8 @@
     "Hossain",
     "CoffeeLeaf-CO v2"
   ],
-  "best_next_question": "Does the screened Paddy Doctor input improve healthy rice and brown-spot transfer under matched label exposure?",
-  "next_action": "Monitor the Paddy Doctor control, treatment, and validation. Reconcile completed outputs before the registered acceptance decision.",
+  "best_next_question": "Can two training sources improve automatic brown-spot recognition with the same label exposure?",
+  "next_action": "Start the registered source-mixture arm when the training-loader preflight passes. Reuse the completed Paddy Doctor control.",
   "latest_demo": "artifacts/LeafCheck-camera-ready-demo-v2.zip",
   "demo_sha256": "7ffc39c07a7846a685811850bbabf95d3b9afbf3eed5289afec31846a20c2bcd",
   "latest_potato_result": {
@@ -209,19 +210,6 @@
     "new_pixel_limit": 25000000,
     "camera_http_median_speedup_fraction": 0.311941489814467
   },
-  "active_experiment": {
-    "run": "runs/field_v14/paddy-study",
-    "plan": "configs/leafcheck_paddy_field_study_v1.json",
-    "plan_sha256": "612707b8d3d507fe575cec295fb677e321294cfac1662b888bbf59b61a77cfcb",
-    "device": "mps",
-    "local_owner": "screen 18340.leafcheck-paddy-study",
-    "trainer_at_check": 19329,
-    "active_arm_at_check": "new_field",
-    "checkpoint": "runs/field_v14/paddy-study/new_field/last.pt",
-    "resume_command": ".venv/bin/python scripts/run_paddy_field_study.py --run runs/field_v14/paddy-study",
-    "driver_log": "runs/field_v14/paddy-study/driver.log",
-    "completed_control_hash": "398e5cac16ec8b7a56fd0c0c4209ccf6e408c49014029e5d94929a8307b548ef"
-  },
   "latest_nwrd_diagnostic": {
     "evidence": "docs/field_optimization/nwrd_wheat_diagnostic_result.json",
     "field_support": 25,
@@ -248,5 +236,23 @@
     "addition_nust_top1": 8,
     "nust_size": 25,
     "advanced": false
+  },
+  "latest_paddy_result": {
+    "automatic": "docs/field_optimization/paddy_field_study_result.json",
+    "supplied_crop": "docs/field_optimization/paddy_field_given_rice.json",
+    "master_macro_f1_delta": 0.015005047120269288,
+    "field_correct_control": 30,
+    "field_correct_candidate": 72,
+    "field_support": 257,
+    "brown_spot_automatic_correct": 0,
+    "brown_spot_supplied_crop_correct": 3,
+    "brown_spot_support": 52,
+    "advance": false
+  },
+  "latest_rice_mix_registration": {
+    "plan": "configs/leafcheck_rice_source_mix_v1.json",
+    "plan_sha256": "d1ce6f216bf1783e5e731c8b08c88008e7919c3ce3fe013e9142ba9052907e57",
+    "local_run": "runs/field_v14/rice-source-mix",
+    "release": "docs/field_optimization/rice_source_mix_release.json"
   }
 }

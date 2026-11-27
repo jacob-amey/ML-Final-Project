@@ -22,17 +22,31 @@ ARMS = ("matched_repeat", "new_field")
 POLICY = {"name": "d4_probability_mean"}
 
 
+def study_paths(run, plan):
+    control = plan.get("completed_control")
+    if control is None:
+        return {arm: run / arm for arm in ARMS}
+    return {"paddy_only": ROOT / control["run"] / "new_field", "new_field": run / "new_field"}
+
+
+def training_registry(spec, frozen):
+    path = ROOT / spec["path"]
+    if sha256(path) != spec["sha256"]:
+        raise ValueError("Changed registered training membership")
+    record = read(path)
+    if record["base_fingerprint"] != frozen["fingerprint"]:
+        raise ValueError("Changed base dataset for training")
+    return record
+
+
 def verify_inputs(plan, frozen):
-    registries = {}
-    for key in ("training", "validation"):
-        path = ROOT / plan[key]["path"]
-        if sha256(path) != plan[key]["sha256"]:
-            raise ValueError(f"Changed registered {key} membership")
-        record = read(path)
-        if record["base_fingerprint"] != frozen["fingerprint"]:
-            raise ValueError(f"Changed base dataset for {key}")
-        registries[key] = record
-    training, validation = registries["training"], registries["validation"]
+    training = training_registry(plan["training"], frozen)
+    path = ROOT / plan["validation"]["path"]
+    if sha256(path) != plan["validation"]["sha256"]:
+        raise ValueError("Changed registered validation membership")
+    validation = read(path)
+    if validation["base_fingerprint"] != frozen["fingerprint"]:
+        raise ValueError("Changed base dataset for validation")
     rows = validation["records"]
     ids = {row["sha256"] for row in rows}
     if (len(ids) != len(rows) or ids.intersection(row["sha256"] for row in training["members"])
@@ -45,15 +59,14 @@ def verify_inputs(plan, frozen):
     return training, rows
 
 
-def receipt(run, arm, config, dataset, count, plan):
-    folder = run / arm
+def receipt(folder, config, dataset, count, plan):
     actual = read(folder / "config.json")
     state = read(folder / "status.json")
     if (config != actual or state["state"] != "complete" or not state["checkpoint_reload_verified"]
             or state["completed_epochs"] != plan["epochs"]
             or state["total_steps"] != plan["epochs"] * math.ceil(count / config["batch_size"])
             or read(folder / "dataset.json")["fingerprint"] != dataset):
-        raise ValueError(f"Incomplete or mismatched {arm} run")
+        raise ValueError(f"Incomplete or mismatched run at {folder}")
     return state
 
 
@@ -103,19 +116,33 @@ def compare(run, output, plan_path=PLAN):
     if sha256(ARTIFACT / "model.pt") != plan["reference_sha256"]:
         raise ValueError("The current deployment differs from the protocol")
     cached = PixelCache("val", plan["input_size"], frozen)
-    configs = {name: read(ROOT / plan["configs"][name]) for name in ARMS}
-    shared = [{k: v for k, v in configs[name].items() if k not in {"experiment", "training_addition"}} for name in ARMS]
+    arm_paths = study_paths(run, plan)
+    control_name, candidate_name = arm_paths
+    configs = {name: read(ROOT / plan["configs"][name]) for name in arm_paths}
+    shared = [{k: v for k, v in config.items() if k not in {"experiment", "training_addition"}}
+              for config in configs.values()]
     if shared[0] != shared[1]:
         raise ValueError("Arm configurations mismatch outside the registered intervention")
     receipts = {}
     paths = {"deployed": ARTIFACT}
-    for arm in ARMS:
+    control = plan.get("completed_control")
+    for arm, folder in arm_paths.items():
+        spec = plan["training"]
+        expected_arm = arm
+        checkpoint = folder / "best_model.pt"
+        if control and arm == control_name:
+            spec = control["training"]
+            expected_arm = "new_field"
+            previous = training_registry(spec, frozen)["members"]
+            if [row["class_name"] for row in previous] != [row["class_name"] for row in training["members"]]:
+                raise ValueError("Arm label exposure or suffix order differs")
+            if sha256(checkpoint) != control["checkpoint_sha256"]:
+                raise ValueError("The registered control checkpoint changed")
         options = configs[arm]["training_addition"]
-        if (options["arm"] != arm or options["sha256"] != plan["training"]["sha256"]
-                or options["manifest"] != plan["training"]["path"]):
+        if options != {"arm": expected_arm, "sha256": spec["sha256"], "manifest": spec["path"]}:
             raise ValueError("Registered training addition mismatch")
-        receipts[arm] = receipt(run, arm, configs[arm], frozen["fingerprint"], 59008 + len(training["members"]), plan)
-        paths[arm] = run / arm / "best_model.pt"
+        receipts[arm] = receipt(folder, configs[arm], frozen["fingerprint"], 59008 + len(training["members"]), plan)
+        paths[arm] = checkpoint
 
     results, exact_counts = {}, {}
     for name, path in paths.items():
@@ -149,7 +176,7 @@ def compare(run, output, plan_path=PLAN):
         print(name, "field correct", {k: (v["correct"], v["support"]) for k, v in fields.items()},
               "master F1", recorded and recorded["macro_f1"], flush=True)
 
-    control, candidate = (results[name] for name in ARMS)
+    control, candidate = (results[name] for name in arm_paths)
     gains = {key: candidate["validation"][key] - control["validation"][key] for key in ("macro_f1", "accuracy")}
     gains["mean_field"] = candidate["mean_field_macro_f1"] - control["mean_field_macro_f1"]
     gains["mean_field_vs_deployed"] = candidate["mean_field_macro_f1"] - results["deployed"]["mean_field_macro_f1"]
@@ -163,7 +190,7 @@ def compare(run, output, plan_path=PLAN):
         and gains["mean_field_vs_deployed"] >= guards["min_gain_vs_deployed"]
         and min(gains["per_source"].values()) >= guards["min_per_source_gain"]
     )
-    target_gains = {label: exact_counts["new_field"][label] - exact_counts["matched_repeat"][label]
+    target_gains = {label: exact_counts[candidate_name][label] - exact_counts[control_name][label]
                     for label in guards.get("min_target_correct_gain", {})}
     if target_gains:
         gains["target_correct"] = target_gains
@@ -187,8 +214,9 @@ def given_rice(run, output, plan_path=PLAN):
     original = read(comparison)
     if original["plan_sha256"] != sha256(plan_path):
         raise ValueError("The original comparison uses a different plan")
-    _, rows = verify_inputs(read(plan_path), release())
-    paths = {"deployed": ARTIFACT, **{name: run / name / "best_model.pt" for name in ARMS}}
+    plan = read(plan_path)
+    _, rows = verify_inputs(plan, release())
+    paths = {"deployed": ARTIFACT, **{name: folder / "best_model.pt" for name, folder in study_paths(run, plan).items()}}
     results = {}
     for name, path in paths.items():
         prior = original["results"][name]
@@ -231,7 +259,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--given-rice", action="store_true", help="Run the offline supplied-crop diagnostic")
     args = parser.parse_args()
     command = given_rice if args.given_rice else compare
-    command(args.run, args.output)
+    command(args.run, args.output, args.plan)

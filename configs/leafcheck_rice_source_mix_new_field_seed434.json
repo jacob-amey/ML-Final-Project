@@ -1,0 +1,37 @@
+{
+  "experiment": "rice-field-source-mix-seed434",
+  "hypothesis": "A wider source and more healthy and brown-spot field views improve transfer beyond extra same-label draws.",
+  "reference": "Matched Paddy Doctor field training v1",
+  "seed": 434,
+  "device": "auto",
+  "cpu_threads": 4,
+  "input_size": 160,
+  "model": {
+    "architecture": "residual_v1",
+    "channels": [
+      24,
+      48,
+      96,
+      192
+    ],
+    "num_classes": 177,
+    "dropout": 0.2
+  },
+  "batch_size": 128,
+  "validation_batch_size": 256,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "gradient_clip": 5.0,
+  "augmentation": "dihedral_color",
+  "class_weight_power": 0.5,
+  "label_smoothing": 0.0,
+  "max_epochs": 12,
+  "min_epochs": 12,
+  "patience": 10,
+  "early_min_delta": 0.001,
+  "training_addition": {
+    "arm": "new_field",
+    "manifest": "data/processed/leafcheck_rice_source_mix_v1/train.json",
+    "sha256": "3f7b0e33720fedfda3d4842850c8cefbe1b6d37572bb79357e56774790fba77a"
+  }
+}

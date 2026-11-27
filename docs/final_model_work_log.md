@@ -864,6 +864,18 @@ paired evidence. See nov22_resume_record.json and the selection plan.
   remains outside the field experiment. The separate Paddy Doctor
   release supplied 800 screened photographs across healthy and brown
   spot from a natural field collection. Their training role stays
-  separate from the earlier development sources. The matching runs use
-  59,808 examples per epoch and remain under one local accelerator owner.
+  separate from the earlier development sources. Both runs completed 12
+  epochs and 5,616 updates at 59,808 examples per epoch.
   [Paddy Doctor protocol](field_optimization/paddy_doctor_field_study.md).
+- The field addition improved automatic results from 30 to 72 of 257 and
+  master validation macro-F1 from 0.472899 to 0.487904 against the matched
+  repeats. Healthy rice improved to 25/88 and brown spot stayed at 0/52,
+  missing a required advancement guard. The supplied-crop diagnostic
+  recovered 69 wrong-crop predictions but found only 3/52 correct brown
+  spot. Both result receipts independently reconcile the exact dev files.
+  [Automatic comparison](field_optimization/paddy_field_study_result.json) ·
+  [Supplied-crop diagnostic](field_optimization/paddy_field_given_rice.json).
+- Registered a follow-up that changes 125 of the brown-spot image slots
+  to Munna originals at fixed class exposure. The healthy images, label
+  order, seed and step budget stay fixed. The completed Paddy Doctor
+  model serves as the matched reference. [Source mixture protocol](field_optimization/rice_field_source_mix.md).

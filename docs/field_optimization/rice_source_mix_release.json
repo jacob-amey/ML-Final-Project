@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "a1a7ed063bbe9603c0fcfc117f7a1e679e23624e3ebe7d908deab8fc22be806d",
+  "manifest_sha256": "3f7b0e33720fedfda3d4842850c8cefbe1b6d37572bb79357e56774790fba77a",
+  "same_class_order": true,
+  "brown_spot_sources": {
+    "munna": 125,
+    "paddy_doctor": 275
+  },
+  "removed_by_ordinal_group": {
+    "paddy_doctor:brown_spot:ordinal00": 7,
+    "paddy_doctor:brown_spot:ordinal01": 6,
+    "paddy_doctor:brown_spot:ordinal02": 6,
+    "paddy_doctor:brown_spot:ordinal03": 6,
+    "paddy_doctor:brown_spot:ordinal04": 7,
+    "paddy_doctor:brown_spot:ordinal05": 6,
+    "paddy_doctor:brown_spot:ordinal06": 6,
+    "paddy_doctor:brown_spot:ordinal07": 6,
+    "paddy_doctor:brown_spot:ordinal08": 7,
+    "paddy_doctor:brown_spot:ordinal09": 6,
+    "paddy_doctor:brown_spot:ordinal10": 6,
+    "paddy_doctor:brown_spot:ordinal11": 6,
+    "paddy_doctor:brown_spot:ordinal12": 7,
+    "paddy_doctor:brown_spot:ordinal13": 6,
+    "paddy_doctor:brown_spot:ordinal14": 6,
+    "paddy_doctor:brown_spot:ordinal15": 6,
+    "paddy_doctor:brown_spot:ordinal16": 7,
+    "paddy_doctor:brown_spot:ordinal17": 6,
+    "paddy_doctor:brown_spot:ordinal18": 6,
+    "paddy_doctor:brown_spot:ordinal19": 6
+  },
+  "source_archives_verified": true,
+  "combined_training_originals_verified": 800,
+  "combined_exact_pixel_or_perceptual_flags": 0,
+  "perceptual_distance": 4,
+  "field_validation_count": 257,
+  "field_raw_overlap": 0
+}
