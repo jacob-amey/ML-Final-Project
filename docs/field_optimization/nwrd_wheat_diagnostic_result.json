@@ -1,0 +1,83 @@
+{
+  "recorded_utc": "2026-11-27T17:01:23.749246+00:00",
+  "manifest_sha256": "b5e44e82951550ea742bc4abb30ee8de7976756a653cbeba8fc854dc7aa927b7",
+  "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "reliability_sha256": "25715641674a950dfe9960f8c7a7cb81eb5da4e9a45c7bc66494a9651ae64a47",
+  "predictions_sha256": "b85560720236ad230ba1b59c4bf68af172f671eaf9cf20c4fdf11cd55e72a5f4",
+  "target": "wheat__yellow_rust",
+  "eligible_outputs": 177,
+  "total": {
+    "support": 25,
+    "target_top1": 8,
+    "target_top3": 15,
+    "correct_crop": 13,
+    "target_given_wheat": 13,
+    "suggestions": 8,
+    "target_suggestions": 6,
+    "predicted_labels": {
+      "cabbage__black_rot": 1,
+      "wheat__yellow_rust": 8,
+      "wheat__bacterial_leaf_streak_black_chaff": 4,
+      "cucumber__bacterial_wilt": 3,
+      "chili__healthy": 4,
+      "cherry__healthy": 1,
+      "wheat__powdery_mildew": 1,
+      "banana__bunchy_top": 1,
+      "corn__smut": 1,
+      "chili__yellowish": 1
+    }
+  },
+  "by_day": {
+    "2022:03:11": {
+      "support": 12,
+      "target_top1": 3,
+      "target_top3": 5,
+      "correct_crop": 5,
+      "target_given_wheat": 6,
+      "suggestions": 2,
+      "target_suggestions": 1,
+      "predicted_labels": {
+        "cabbage__black_rot": 1,
+        "wheat__yellow_rust": 3,
+        "wheat__bacterial_leaf_streak_black_chaff": 1,
+        "chili__healthy": 2,
+        "cucumber__bacterial_wilt": 2,
+        "cherry__healthy": 1,
+        "wheat__powdery_mildew": 1,
+        "chili__yellowish": 1
+      }
+    },
+    "2022:03:04": {
+      "support": 12,
+      "target_top1": 5,
+      "target_top3": 10,
+      "correct_crop": 8,
+      "target_given_wheat": 7,
+      "suggestions": 6,
+      "target_suggestions": 5,
+      "predicted_labels": {
+        "cucumber__bacterial_wilt": 1,
+        "wheat__yellow_rust": 5,
+        "wheat__bacterial_leaf_streak_black_chaff": 3,
+        "corn__smut": 1,
+        "chili__healthy": 2
+      }
+    },
+    "2022:02:17": {
+      "support": 1,
+      "target_top1": 0,
+      "target_top3": 0,
+      "correct_crop": 0,
+      "target_given_wheat": 0,
+      "suggestions": 0,
+      "target_suggestions": 0,
+      "predicted_labels": {
+        "banana__bunchy_top": 1
+      }
+    }
+  },
+  "scope": "Descriptive retrieval of the positive stripe-rust annotation. The data have no healthy negatives, no verified plant IDs and may contain other symptoms.",
+  "deployment_changed": false,
+  "course_test_opened": false,
+  "source_test_opened": false
+}

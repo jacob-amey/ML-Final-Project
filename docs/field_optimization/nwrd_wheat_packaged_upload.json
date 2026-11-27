@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-27T17:10:40.259218+00:00",
+  "archive_sha256": "ae1060e0c8a6da91f40d2c2e202c663c7f90c4a19c01f7404c1b63218a1bf48b",
+  "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+  "manifest_sha256": "b5e44e82951550ea742bc4abb30ee8de7976756a653cbeba8fc854dc7aa927b7",
+  "runtime_status": {
+    "model_version": "leafcheck177-v1",
+    "class_count": 177,
+    "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
+    "inference_policy": "d4_probability_mean",
+    "ready": true
+  },
+  "cases": [
+    {
+      "source_member": "train/images/5.jpg",
+      "source_sha256": "17a6d852a547805f1994b43f93c2d4ae119afd707df4a84efc5695f6a17a21fe",
+      "reference_annotation": "wheat__yellow_rust",
+      "browser_label": "wheat__yellow_rust",
+      "browser_score": "83.1%",
+      "label": "wheat__yellow_rust",
+      "score": 0.8312223553657532,
+      "decision": "suggestion",
+      "scores": 177,
+      "max_absolute_score_difference": 0.0
+    },
+    {
+      "source_member": "train/images/139.jpg",
+      "source_sha256": "3138480445c16265a3f4c439483312a333729ced242998541f4ea096c8dbf69f",
+      "reference_annotation": "wheat__yellow_rust",
+      "browser_label": "cucumber__bacterial_wilt",
+      "browser_score": "81.4%",
+      "label": "cucumber__bacterial_wilt",
+      "score": 0.8142188787460327,
+      "decision": "suggestion",
+      "scores": 177,
+      "max_absolute_score_difference": 0.0
+    }
+  ],
+  "browser": "Observed file chooser preview and final result in the extracted app on both originals.",
+  "app_revision": "a43aae5071ea6e12"
+}

@@ -1,0 +1,631 @@
+{
+  "recorded_utc": "2026-11-27T17:00:26.630449+00:00",
+  "publisher": "https://doi.org/10.5281/zenodo.7307816",
+  "catalog_files": 999,
+  "sample": [
+    {
+      "member": "YellowRust3250.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        471
+      ],
+      "sha256": "39ea54ee12926a61e55ee10f5a717312161561dfb4480a1d82e61d7ca3665564",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:a96d255f97663a26cceaadf44972ea0e",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust3250.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust2938.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        471
+      ],
+      "sha256": "b5bd7c3f3841cb9a469315e00c326a8e45b90363df2655528e6eab6d0fb09045",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:00ad2be7edaec168bcc2183850d0deb9",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust2938.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust829.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        945
+      ],
+      "sha256": "81355d2b4167201d7b4ac755dfec1c8afcf8f7c4d556043e62ec9baea2370c1c",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:f1f925e3069d5cef1d3052e1aaf88789",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust829.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust3137.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        471
+      ],
+      "sha256": "4e608d11215b449933d95fd59243fb0ffcf5a0fa43833a865b33b2a0c47a3b8b",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:cd70dd4551daf3c1bc95a1675945e2a2",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust3137.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust1600.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        1065
+      ],
+      "sha256": "2722c0de84258e078ea5627b0b351e215df5e96cc58ad35b1aae05199797d3d2",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:22309b17951959d69d5347f1395d17e0",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust1600.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust2292.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        945
+      ],
+      "sha256": "b6dac5524d8fbd236156e4c5d86844d6a5f817de0045d8fff1072935656419b7",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:8bf0056066eee6fb396d0c02b3c33d2a",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust2292.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust2087.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        945
+      ],
+      "sha256": "e4909efef0c750d1685a3b2bb48c49eb6b7caa0c4adb5de54aad02924a1d13f8",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:665e3bb9d23d526f3bd4ac606dd768ce",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust2087.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust3752.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        945
+      ],
+      "sha256": "bf8e0093d9da1be55a0792aca4d5abbfa2fb85422061d6192b1e49b3f54f5e91",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:13881c80f06092e38e3f7c386b31b3fe",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust3752.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust1915.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        945
+      ],
+      "sha256": "736fac106ccc90fde248747083d64ba9fa3d68c6b0f4e7a2b8bdc8714c052cbf",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:69febfdd093cb260bd7accde2a0e2d08",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust1915.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust2877.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        471
+      ],
+      "sha256": "635cdcb4061603f3f71096dd58599a5ca42155b812534639649a2bf2c9fce2a0",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:4c1e9a9ab2806a6dd418771c811c9ea0",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust2877.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust4353.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        945
+      ],
+      "sha256": "2f862b02c8a8553f14f018c01dceb83cf9d635c7458336ef58c6a48687413b21",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:f003e558a0141b2d305aeb03f656cfed",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust4353.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "YellowRust2167.png",
+      "label": "YellowRust",
+      "class_name": "wheat__yellow_rust",
+      "exif_day": "",
+      "size": [
+        709,
+        945
+      ],
+      "sha256": "a8d85318b32905196823c51d843e6ffdda71ad6ccd1816851cbc9774fd680eb6",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:ffe2e18cd72a9429bec00a8300584fc6",
+      "url": "https://zenodo.org/api/records/7307816/files/YellowRust2167.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust1261.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        1008
+      ],
+      "sha256": "1fb4e50940cb46dc94594787b7240e473a6c3e96f2a87cacb9997a499b1f9f42",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:8f47b947329439f1c5fff1b85fb866b6",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust1261.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust2485.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        1008
+      ],
+      "sha256": "d2beabfd0c3561b5c316f5587d65b3ba97d4915638b08443bb1dc00c42de6178",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:9e407073a9fba0517b7ded083337cdd0",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust2485.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust442.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "64eeeaac85a496be262e56d4e43a0d4f8c80f21dc859c7e5f3a6464f6e06e148",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:1b6c87cb0462c5a31b2b13016de9b70c",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust442.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust622.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "bab30c77da037c8619a2b2a2786fb17a859ea3b7957f9f71904e37d3c40ade0a",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:6d381c990621a9b92d67ab4449f6ca98",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust622.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust2151.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        1008
+      ],
+      "sha256": "3a0e2e2369a8e74d3d95709d208f83a3bb3e924c5b5cf7daa80fda5dbc9b4ca3",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:75abd4c3c46d828b8b28f2272634e07d",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust2151.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust1814.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "5d40fbf25d45a1331e035200ed031c534c9d540c04372b9339ca4f156be96454",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:669ba48ce9deb9914cfa0e60745db5d1",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust1814.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust2288.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        1008
+      ],
+      "sha256": "3d5f28cfcaf94543d7476a86fd7b8da79dd245937076675b459e9ffc23fd540b",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:54ad1a9ebd4db8fdccecfb676681411e",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust2288.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust1704.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "b1167aee3dec94f3a47d91a2ff7eed0ead75bb99778f0792fb61e2ee3cefb134",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:f777ea8d0e576a7776119fb87d33b339",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust1704.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust1647.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "8696e5ade4e35c12329d15867bdbea03352278d06da4f57415d228402cbc0805",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:22703b75e896d67c41059606b091d103",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust1647.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust2453.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        1008
+      ],
+      "sha256": "4b60984650e1ccc69fbe2c1fa171cba3dac1f13a3aef2c796aa7da218188111e",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:e733296ea1522444c1a3e525cb19afa4",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust2453.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust2220.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        1008
+      ],
+      "sha256": "df15edd260e04d4adac92340b103b2e5313af5071925643f62c863925e800edc",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:e41d023b2d06725610948921d1fae6e3",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust2220.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "BrownRust2062.png",
+      "label": "BrownRust",
+      "class_name": "wheat__brown_rust",
+      "exif_day": "",
+      "size": [
+        567,
+        1008
+      ],
+      "sha256": "849498c350b902108a8eb5c35f3074abd5fd8aa0be809c315014b70ab4afccf7",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:6faa30391ebeb9172d15fca3d4f0c1da",
+      "url": "https://zenodo.org/api/records/7307816/files/BrownRust2062.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy2150.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "1fae521f262d2b001bb491566a7af187825e9b9e14d4c39993bc1d105584a4eb",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:72a55eb9d48e9723f0b8e21bddba8ecb",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy2150.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy13.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        319
+      ],
+      "sha256": "c3399271917014dcf7166858d26f9e5fbcad08432adcc9188caee575617a18da",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:1c461ba4a3f3bd79c9f66170d11d96e7",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy13.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy1318.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "bffea38bf1534e3fd74a752efb70d05aab2fdda442e321355ba0985ffeba45dc",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:3c46e3a9d5dc9a1e138fa5f47936d5f3",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy1318.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy446.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "eeb552a75ab49f474773864d2faa7a6a23c8f141041c414b94688727a8e58e97",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:f027adabf44c7cfe8c0ddcaed0be9892",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy446.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy2065.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "2bc316a658df8620b1eff1d86b91fcda3460fb79a04a40b661b3f8bd5c3bd857",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:489558698577792afd5574b0aa43b407",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy2065.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy1084.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "668a585c015b5daedc2cae0ab42cae5790ec2c48aa21f816ef636f64be181f2e",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:f5937b885a69e4fca6d2c216e5ff0d94",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy1084.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy709.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "e4c4d126d047d14c6129cc586d0999d74f399e5ed2fd50dfaac9a005128384ab",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:222f6ee7da372b3d2897c0b59d2d41e2",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy709.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy1373.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "b481485bb537a42743523763142559478321ca8033fba5846e3d9b15552b1baf",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:0449e0aa02f9f4fd6bc0e946830cf4e5",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy1373.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy1171.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "595282b3065cd76f22fbb3913c3e5fdce265dfbd358f6c7661d9a5a0cdf22ddd",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:9427a563895e09ebeb187bbb27b6db3c",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy1171.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy1850.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "97a72d5197c3cd0c654b8eb8a753dca8f3902a0434b8f1cfffe5a67a38ecb495",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:a99df9743d845eb098cc6a6d18bf4a3b",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy1850.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy780.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "74d6a9b04d7396d24e6b59cf695e7dcfe4b835ef42d4110fca7668d35c90eab0",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:254d2ae1bde0ae9e4927639e8345699f",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy780.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    },
+    {
+      "member": "Healthy61.png",
+      "label": "Healthy",
+      "class_name": "wheat__healthy",
+      "exif_day": "",
+      "size": [
+        567,
+        756
+      ],
+      "sha256": "1149128d928bffbb22e2f70c3d25b01011d5d7f958ffddded011c1deb9fcb5ff",
+      "license": "cc-by-4.0",
+      "publisher_checksum": "md5:69653f06fdd1cdd4fc46fc0b647c7311",
+      "url": "https://zenodo.org/api/records/7307816/files/Healthy61.png/content",
+      "release": "10.5281/zenodo.7307816",
+      "screen": "unassigned",
+      "matched": ""
+    }
+  ],
+  "role_assigned": false,
+  "model_inference_run": false,
+  "verified_utc": "2026-11-27T17:01:46.337407+00:00",
+  "capture_day_counts": {
+    "unknown": 36
+  },
+  "screen": {
+    "unassigned": 36
+  },
+  "visual_radius": 4,
+  "master_fingerprint": "4287764ba029d96abaa0532d7e1d14d2656cadc774f445be7785b03b69d2903c",
+  "pinned_author_metadata_sha256": "027d54db91e0cd28ba23b753b541da72949e8ecb1bfa41f21efecd1e5c370b2e"
+}

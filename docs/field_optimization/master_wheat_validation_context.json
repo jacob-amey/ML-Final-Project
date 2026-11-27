@@ -1,0 +1,124 @@
+{
+  "recorded_utc": "2026-11-27T17:00:28.387935+00:00",
+  "scope": "Frozen master training membership and saved validation predictions only",
+  "predictions_sha256": "7ecbc2c71603d8ef2efc999f5a8e38f8490d1b9c2970c1c9b60636a6ecd920d5",
+  "per_class": {
+    "wheat__bacterial_leaf_streak_black_chaff": {
+      "train_count": 75,
+      "val_support": 21,
+      "val_exact_correct": 4,
+      "val_correct_crop": 19,
+      "common_outputs": {
+        "wheat__septoria_blotch": 5,
+        "wheat__bacterial_leaf_streak_black_chaff": 4,
+        "wheat__loose_smut": 4,
+        "wheat__yellow_rust": 3
+      }
+    },
+    "wheat__brown_rust": {
+      "train_count": 705,
+      "val_support": 201,
+      "val_exact_correct": 178,
+      "val_correct_crop": 188,
+      "common_outputs": {
+        "wheat__brown_rust": 178,
+        "wheat__yellow_rust": 6,
+        "garlic__rust": 3,
+        "corn__northern_leaf_blight": 2
+      }
+    },
+    "wheat__head_scab": {
+      "train_count": 194,
+      "val_support": 56,
+      "val_exact_correct": 39,
+      "val_correct_crop": 51,
+      "common_outputs": {
+        "wheat__head_scab": 39,
+        "wheat__bacterial_leaf_streak_black_chaff": 4,
+        "wheat__yellow_rust": 3,
+        "wheat__loose_smut": 2
+      }
+    },
+    "wheat__healthy": {
+      "train_count": 856,
+      "val_support": 244,
+      "val_exact_correct": 232,
+      "val_correct_crop": 239,
+      "common_outputs": {
+        "wheat__healthy": 232,
+        "sugarcane__healthy": 2,
+        "wheat__powdery_mildew": 2,
+        "bean__mosaic_virus": 2
+      }
+    },
+    "wheat__loose_smut": {
+      "train_count": 133,
+      "val_support": 38,
+      "val_exact_correct": 20,
+      "val_correct_crop": 29,
+      "common_outputs": {
+        "wheat__loose_smut": 20,
+        "wheat__powdery_mildew": 3,
+        "corn__smut": 2,
+        "banana__bunchy_top": 2
+      }
+    },
+    "wheat__powdery_mildew": {
+      "train_count": 184,
+      "val_support": 52,
+      "val_exact_correct": 36,
+      "val_correct_crop": 42,
+      "common_outputs": {
+        "wheat__powdery_mildew": 36,
+        "wheat__septoria_blotch": 3,
+        "wheat__brown_rust": 2,
+        "corn__northern_leaf_blight": 2
+      }
+    },
+    "wheat__septoria": {
+      "train_count": 68,
+      "val_support": 19,
+      "val_exact_correct": 19,
+      "val_correct_crop": 19,
+      "common_outputs": {
+        "wheat__septoria": 19
+      }
+    },
+    "wheat__septoria_blotch": {
+      "train_count": 138,
+      "val_support": 40,
+      "val_exact_correct": 20,
+      "val_correct_crop": 31,
+      "common_outputs": {
+        "wheat__septoria_blotch": 20,
+        "wheat__bacterial_leaf_streak_black_chaff": 5,
+        "corn__northern_leaf_blight": 3,
+        "wheat__powdery_mildew": 2
+      }
+    },
+    "wheat__stem_rust": {
+      "train_count": 98,
+      "val_support": 28,
+      "val_exact_correct": 17,
+      "val_correct_crop": 22,
+      "common_outputs": {
+        "wheat__stem_rust": 17,
+        "ginger__sheath_blight": 1,
+        "peach__leaf_curl": 1,
+        "corn__northern_leaf_blight": 1
+      }
+    },
+    "wheat__yellow_rust": {
+      "train_count": 1011,
+      "val_support": 289,
+      "val_exact_correct": 261,
+      "val_correct_crop": 284,
+      "common_outputs": {
+        "wheat__yellow_rust": 261,
+        "wheat__septoria_blotch": 8,
+        "wheat__healthy": 3,
+        "wheat__brown_rust": 3
+      }
+    }
+  }
+}
