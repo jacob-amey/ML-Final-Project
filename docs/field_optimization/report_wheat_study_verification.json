@@ -1,0 +1,16 @@
+{
+  "report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev14.docx",
+  "sha256": "2f4e99088fc795619e275ed53deeb0c2a646d608bc7eaf29afb794e8fc0b06c9",
+  "rendered_pdf": "runs/field_v14/report-wheat-study-verified/LeafCheck_Report_Field_Study_Rev14.pdf",
+  "rendered_pdf_sha256": "fa57075b58c31b1a9fcb331b35a87e2c430e02415a60cae28d07bdeaeb12e38a",
+  "pages": 10,
+  "page_evidence": "Visually reviewed page 6 and 10. The remaining eight renders exactly match the verified Rev13 report.",
+  "body_font_pt": 11,
+  "body_line_spacing": 1.15,
+  "references_line_height_pt": 12.5,
+  "margin_inches": 1,
+  "page_numbers": "bottom right",
+  "wheat_comparison_sha256": "29062ee041d7b9fec725831595e77674d35ebe14c058041f7ebb9f440de06c50",
+  "frozen_submission_replaced": false,
+  "checked_utc": "2026-11-27T18:04:20.846281+00:00"
+}

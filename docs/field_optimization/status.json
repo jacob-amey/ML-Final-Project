@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T18:01:24.248939+00:00",
+  "updated_utc": "2026-11-27T18:04:20.848155+00:00",
   "frozen_model": "artifacts/leafcheck177-v1/model.pt",
   "checkpoint_sha256": "3fa7e014945736b036f85aab1d0af06eafa27a7193a406c9c6349b4a133f23a8",
   "deployment_decision": "Retain the frozen 177-label checkpoint and optional potato context. The packaged app lists the exact conditions by crop.",
@@ -23,8 +23,8 @@
     "runs/field_v14/wheat-study"
   ],
   "active_training": true,
-  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev13.docx",
-  "report_sha256": "5cf0dcf40ed4de43e356bdb107fe6fb94f03a49bf25d52f54b8e7b4dc2c7020f",
+  "latest_report": "artifacts/submission/LeafCheck_Report_Field_Study_Rev14.docx",
+  "report_sha256": "2f4e99088fc795619e275ed53deeb0c2a646d608bc7eaf29afb794e8fc0b06c9",
   "protected_confirmations": [
     "course holdout",
     "PlantDoc",

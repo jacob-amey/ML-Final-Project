@@ -256,7 +256,8 @@ def tomato_transfer(doc, docs, freeze, include_crop_head=False):
 def build(artifact, output, include_field_followup=False, include_tomato_transfer=False,
           include_crop_head=False, include_field_v8=False, include_field_v9=False, include_field_v10=False,
           include_seasonal_corn=False, include_feature_style=False, include_bean_rust=False,
-          include_rice_diagnostic=False, include_rice_training=False, include_wheat_diagnostic=False):
+          include_rice_diagnostic=False, include_rice_training=False, include_wheat_diagnostic=False,
+          include_wheat_training=False):
     freeze = read(artifact / "freeze.json")
     manifest = read(artifact / "artifact.json")
     assert all(manifest[key] for key in ("final_evaluation_complete", "reference_evaluation_complete", "supplementary_evaluation_complete"))
@@ -371,6 +372,22 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
             "The scenes can contain multiple conditions. The updated demo accepts 25-megapixel images. For one native camera "
             f"JPEG, median local upload time fell from {medians['level6']/1000:.2f} to {medians['level1']/1000:.2f} s "
             "at the same pixel limit, with identical scores. Two additional browser uploads matched standalone inference."
+        )
+    if include_wheat_training:
+        trial = read(docs / "field_optimization/wheat_field_study_result.json")
+        wheat_plan = read(ROOT / "configs/leafcheck_wheat_field_study_v1.json")
+        assert trial["independent_verification"]["all_validation_membership_and_prediction_hashes_reconciled"]
+        assert trial["results"]["deployed"]["checkpoint_sha256"] == freeze["checkpoint_sha256"]
+        control, field = (trial["results"][arm] for arm in ("matched_repeat", "new_field"))
+        before, after = control["master_validation"], field["master_validation"]
+        wn_before, wn_after = control["wheat"], field["wheat"]
+        decision = "The candidate met the pilot guards." if trial["advance"] else "The candidate missed the advancement criteria."
+        doc.add_paragraph(
+            f"In a matched {wheat_plan['epochs']}-epoch study, adding {sum(wheat_plan['source_counts'].values())} wheat field photos [31] raised master validation macro-F1 from "
+            f"{before['macro_f1']:.4f} to {after['macro_f1']:.4f}. NUST stripe-rust top ranks rose from "
+            f"{wn_before['target_top1']} to {wn_after['target_top1']} of {wn_after['support']}, tying the deployed model. "
+            f"Across 10 master wheat labels, macro-F1 fell from {before['wheat_macro_f1']:.4f} to {after['wheat_macro_f1']:.4f}. "
+            f"{decision} The app retains the full 177-class course checkpoint."
         )
     doc.add_heading("Discussion and Next Step", level=2)
     doc.add_paragraph("The gap between accuracy and macro-F1 matters for rare conditions. Some inherited labels describe broad symptoms, and predictions can be sensitive to background and camera conditions. The score ranks supported categories and is uncalibrated. LeafCheck produces one label per photo and cannot establish a diagnosis or reliably identify unfamiliar inputs. Add independently collected, verified photos with specimen and session IDs for rare and poorly represented categories before making stronger field claims.")
@@ -587,7 +604,11 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
             doc.add_paragraph("[19] Google, “Open Images V7,” dataset and image metadata. [Online]. Available: https://storage.googleapis.com/openimages/web/download_v7.html")
         if include_field_v9:
             citation = "[20] J. Johnson, “Sample dataset for enhanced field-based detection of potato blight,” Mendeley Data, v1, 2025. "
-            if include_wheat_diagnostic:
+            if include_wheat_training:
+                reference = doc.add_paragraph("[20] J. Johnson, ")
+                add_link(reference, "“Sample dataset for enhanced field-based detection of potato blight,”", "https://doi.org/10.17632/pbnw43s6kt.1")
+                reference.add_run(" Mendeley Data, 2025.")
+            elif include_wheat_diagnostic:
                 add_link(doc.add_paragraph(citation), "DOI", "https://doi.org/10.17632/pbnw43s6kt.1")
             else:
                 doc.add_paragraph(citation + "doi: 10.17632/pbnw43s6kt.1.")
@@ -623,9 +644,15 @@ def build(artifact, output, include_field_followup=False, include_tomato_transfe
         if include_wheat_diagnostic:
             reference = doc.add_paragraph("[30] H. Anwar and F. Shafait, “NUST Wheat Rust Disease Dataset,” Zenodo, ver. 1.0. ")
             add_link(reference, "Dataset DOI", "https://doi.org/10.5281/zenodo.21672928")
+        if include_wheat_training:
+            reference = doc.add_paragraph("[31] M. Long, J. Brown, R. Morris, and M. Hartley, ")
+            add_link(reference, "“Wheat Disease Dataset – Small,”", "https://doi.org/10.5281/zenodo.7307816")
+            reference.add_run(" Zenodo, 2022.")
         for paragraph in doc.paragraphs[reference_start:]:
             paragraph.paragraph_format.space_after = Pt(0 if include_feature_style else 1 if include_field_v10 else 1.5 if include_field_v9 else 4)
-            if include_field_v10:
+            if include_wheat_training:
+                paragraph.paragraph_format.line_spacing = Pt(12.5)
+            elif include_field_v10:
                 paragraph.paragraph_format.line_spacing = 1.0 if include_feature_style else 1.06 if include_seasonal_corn else 1.10
     output.parent.mkdir(parents=True, exist_ok=True)
     doc.save(output)
@@ -647,8 +674,10 @@ if __name__ == "__main__":
     parser.add_argument("--include-rice-diagnostic", action="store_true")
     parser.add_argument("--include-rice-training", action="store_true")
     parser.add_argument("--include-wheat-diagnostic", action="store_true")
+    parser.add_argument("--include-wheat-training", action="store_true")
     arguments = parser.parse_args()
-    rice_training = arguments.include_rice_training or arguments.include_wheat_diagnostic
+    wheat_diagnostic = arguments.include_wheat_diagnostic or arguments.include_wheat_training
+    rice_training = arguments.include_rice_training or wheat_diagnostic
     rice_diagnostic = arguments.include_rice_diagnostic or rice_training
     bean_rust = arguments.include_bean_rust or rice_diagnostic
     feature_style = arguments.include_feature_style or bean_rust
@@ -660,4 +689,5 @@ if __name__ == "__main__":
     tomato = arguments.include_tomato_transfer or crop_head
     build(arguments.artifact, arguments.output,
           arguments.include_field_followup or tomato, tomato, crop_head, field_v8, field_v9, field_v10,
-          seasonal, feature_style, bean_rust, rice_diagnostic, rice_training, arguments.include_wheat_diagnostic)
+          seasonal, feature_style, bean_rust, rice_diagnostic, rice_training, wheat_diagnostic,
+          arguments.include_wheat_training)

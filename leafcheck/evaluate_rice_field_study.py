@@ -120,12 +120,21 @@ def compare(run, output, plan_path=PLAN):
     results, exact_counts = {}, {}
     for name, path in paths.items():
         predictor = Predictor(path, device)
+        if predictor.classes != frozen["classes"]:
+            raise ValueError(f"Changed class ordering for {name}")
         predictor.scoring_model = PredictionScores(predictor.model, POLICY).to(device).eval()
         recorded = None
+        validation_evidence = None
         if name in receipts:
             if predictor.metadata["selected_epoch"] != receipts[name]["best"]["epoch"]:
                 raise ValueError(f"Selected checkpoint mismatch for {name}")
-            validation, _ = evaluate(predictor.scoring_model, cached, predictor.spec, device, predictor.classes, 128)
+            validation, master_rows = evaluate(predictor.scoring_model, cached, predictor.spec, device,
+                                               predictor.classes, 128, keep_predictions=True)
+            metrics_path = output / f"{name}-master-validation-metrics.json"
+            predictions_path = output / f"{name}-master-validation-predictions.csv"
+            atomic_json(metrics_path, validation)
+            write_csv(predictions_path, master_rows)
+            validation_evidence = {"metrics_sha256": sha256(metrics_path), "predictions_sha256": sha256(predictions_path)}
             recorded = {k: validation[k] for k in ("accuracy", "macro_f1", "loss", "correct", "sample_count")}
             recorded["rice_metrics"] = [m for m in validation["per_class"] if m["class_name"].startswith("rice__")]
         fields, predicted = field_score(predictor, rows)
@@ -135,7 +144,8 @@ def compare(run, output, plan_path=PLAN):
         results[name] = {"checkpoint_sha256": sha256(predictor.path), "epoch": predictor.metadata["selected_epoch"],
                          "resolution": predictor.spec["input_size"], "validation": recorded, "fields": fields,
                          "mean_field_macro_f1": float(np.mean([v["macro_f1"] for v in fields.values()])),
-                         "prediction_file_sha256": sha256(csv_path), "run_state": receipts.get(name)}
+                         "prediction_file_sha256": sha256(csv_path), "master_validation_evidence": validation_evidence,
+                         "run_state": receipts.get(name)}
         print(name, "field correct", {k: (v["correct"], v["support"]) for k, v in fields.items()},
               "master F1", recorded and recorded["macro_f1"], flush=True)
 
