@@ -39,7 +39,7 @@ function harness() {
     chooseExample('healthy');
     state.results = { image_name: 'healthy.jpg' };
     updateControls();
-    ({ acceptFile, chooseExample, compare, reset });
+    ({ acceptFile, chooseExample, compare, renderPrediction, renderSummary, reset });
   `, context);
   return { ...state, element, requests, revoked,
     accept: (name) => state.acceptFile({ name, type: 'image/jpeg', size: 1024 }),
@@ -111,4 +111,19 @@ test('invalid new uploads show an error and make the previous accepted photo ava
   assert.equal(app.element('#file-name').textContent, 'healthy.jpg');
   assert.match(app.element('#app-message').textContent, /could not be opened/);
   assert.equal(app.element('#compare-button').disabled, false);
+});
+
+test('an uncertain result still displays the top crop, condition, score and alternatives', () => {
+  const app = harness();
+  const result = {label: 'cherry__leaf_spot', score: 0.21365, decision: 'uncertain', elapsed_ms: 75,
+    class_scores: {'cherry__leaf_spot': 0.21365, 'tomato__late_blight': 0.18, 'tomato__early_blight': 0.13}};
+  app.renderPrediction('final177', result);
+  const card = app.element('#card-final177/.model-result').innerHTML;
+  assert.match(card, /Uncertain guess/);
+  assert.match(card, /class="prediction-name">Leaf spot</);
+  assert.match(card, /title="cherry__leaf_spot">Cherry</);
+  assert.match(card, /class="score-value">21.4%/);
+  assert.match(card, /Tomato · late blight/);
+  app.renderSummary({models: {final177: result}});
+  assert.match(app.element('#comparison-summary').innerHTML, /low-scoring guess/);
 });

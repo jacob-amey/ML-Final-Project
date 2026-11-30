@@ -116,7 +116,7 @@ class FinalModelIntegrationTests(unittest.TestCase):
             self.assertEqual(response.code, 413)
             self.assertIn("25 megapixels", json.load(response)["error"])
 
-    def test_uncertainty_rule_keeps_raw_scores_and_withholds_low_scores(self):
+    def test_uncertainty_rule_keeps_raw_scores_and_flags_low_scores(self):
         from unittest.mock import patch
 
         threshold = self.adapter.metadata["reliability"]["threshold"]

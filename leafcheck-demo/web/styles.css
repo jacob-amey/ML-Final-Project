@@ -113,6 +113,8 @@ h2 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.2px; }
 .empty-result strong { font-size: 14px; font-weight: 500; color: #8a997c; }
 .empty-result p { font-size: 11px; line-height: 1.8; margin: 0; max-width: 210px; overflow-wrap: anywhere; }
 .prediction-label { color: #96a18b; font-size: 9px; font-weight: 550; letter-spacing: 1px; margin: 0 0 8px; }
+.prediction-label.uncertain { display: inline-block; padding: 3px 7px; border-radius: 4px; background: #fbefdb; color: #78501f; font-size: 11px; font-weight: 650; letter-spacing: .2px; }
+.prediction-note { color: #78501f; font-size: 11px; line-height: 1.55; margin: 9px 0 0; }
 .prediction-name { color: var(--accent); font-size: 24px; font-weight: 600; letter-spacing: -.5px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
 .prediction-plant { font-size: 11px; color: #99a38e; margin: 4px 0 16px; }
 .score-line { display: flex; align-items: baseline; gap: 8px; margin-bottom: 9px; }
