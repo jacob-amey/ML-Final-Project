@@ -33,7 +33,7 @@ The Portuguese vineyard cohort was registered without inspecting predictions. It
   --root "$study" --previous "$previous" --port 8776
 ```
 
-`--app-only` checks the existing champion without opening field photos or freezing selection. Match `demo_browser_verification.json` and `demo_api_verification.json` by checkpoint and app revision. The registered validation demo fixtures exercise normal uploads, format conversions, and visible failure cases. The HTTP suite also checks parallel uploads, invalid file handling, and probability parity. Supported and unsupported field results belong to `field_results.json` after the final freeze.
+`--app-only` checks the existing champion without opening field photos or freezing selection. It writes `DEMO_PREFLIGHT.md` and `demo_preflight_api_verification.json`. Match any browser receipt with the applicable API receipt by checkpoint and app revision. The registered validation demo fixtures exercise normal uploads, format conversions, and visible failure cases. The HTTP suite also checks parallel uploads, invalid file handling, and probability parity. Supported and unsupported field results belong to `field_results.json` after the final freeze.
 
 ## Launch a verified version
 

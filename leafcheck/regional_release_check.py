@@ -109,7 +109,7 @@ def request(base, route, content=None, mime="image/jpeg"):
         return json.load(response)
 
 
-def verify_api(root, artifact, reference, port):
+def verify_api(root, artifact, reference, port, label="final"):
     model = Predictor(artifact, load_evaluation=False)
     manifest = register_demo(root, reference)
     base = f"http://127.0.0.1:{port}"
@@ -122,7 +122,7 @@ def verify_api(root, artifact, reference, port):
             raise RuntimeError(f"Verification port {port} is already in use")
     env = {**os.environ, "LEAFCHECK_REGIONAL_ARTIFACT": str(artifact)}
     env.pop("LEAFCHECK_FIELD_STUDY", None)
-    with (root / "logs/release_app.log").open("w") as app_log:
+    with (root / "logs" / f"release_app_{label}.log").open("w") as app_log:
         server = subprocess.Popen([sys.executable, str(ROOT / "leafcheck-demo/backend/server.py"), "--port", str(port)],
                                   env=env, cwd=ROOT, stdout=app_log, stderr=subprocess.STDOUT)
         try:
@@ -195,7 +195,6 @@ def verify_api(root, artifact, reference, port):
                 except subprocess.TimeoutExpired:
                     server.terminate()
                     server.wait(timeout=8)
-    atomic_json(root / "demo_api_verification.json", result)
     return result
 
 
@@ -238,7 +237,10 @@ def main():
         model_paths = {"original": previous.parent / "model-study/final", "previous_champion": anchor, "final": artifact}
         references = {name: Predictor(path, load_evaluation=False) for name, path in model_paths.items()}
         field = independent_check(root, references, freeze)
-    api = verify_api(root, artifact, anchor, options.port)
+    label = "preflight" if options.app_only else "final"
+    api = verify_api(root, artifact, anchor, options.port, label)
+    api_file = "demo_preflight_api_verification.json" if options.app_only else "demo_api_verification.json"
+    atomic_json(root / api_file, api)
     scored = [row for row in api["cases"] if row["reference"] is not None]
     lines = ["# Regional LeafCheck demonstration readiness", "", f"Verified checkpoint `{api['checkpoint_sha256']}` and app revision `{api['app_revision']}`.", "",
              f"The local HTTP upload endpoint matched all 125 ordered standalone scores on {len(api['cases'])} cases, including EXIF, grayscale and alpha tests. "
@@ -253,8 +255,9 @@ def main():
         lines.extend(["", "[Publisher record](https://zenodo.org/records/17343474) · [Matched field scores](field_results.json)"])
     elif not options.app_only:
         lines.extend(["", "The independent vineyard intake is pending. The frozen artifact can be evaluated once the screened cohort is ready."])
-    lines.extend(["", "[Recorded uploads](demo_api_verification.json) · [Result-independent demo membership](demo_manifest.json)", ""])
-    (root / "DEMO_READINESS.md").write_text("\n".join(lines))
+    lines.extend(["", f"[Recorded uploads]({api_file}) · [Result-independent demo membership](demo_manifest.json)", ""])
+    report_file = "DEMO_PREFLIGHT.md" if options.app_only else "DEMO_READINESS.md"
+    (root / report_file).write_text("\n".join(lines))
     print(f"Verified {len(api['cases'])} upload cases, model {api['checkpoint_sha256'][:12]}", flush=True)
 
 
