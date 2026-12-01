@@ -126,6 +126,37 @@ def resources(root):
     return info
 
 
+def resource_guard(root):
+    info = resources(root)
+    if info["free_disk_bytes"] < 2_000_000_000:
+        return "low disk space"
+    battery = info.get("battery_percent")
+    if battery is not None and battery < 18:
+        return "battery charge below 18 percent"
+    return None
+
+
+def wait_for_recharge(root, deadline, on_pause, remaining_trial_seconds):
+    announced = False
+    while time.time() + remaining_trial_seconds + 180 < deadline:
+        info = resources(root)
+        battery = info.get("battery_percent")
+        if info["free_disk_bytes"] < 2_000_000_000:
+            return False
+        if battery is None or battery >= (30 if announced else 23):
+            if announced:
+                log(f"Mac battery recovered to {battery} percent. Resuming the queue.")
+            return True
+        if info.get("power_source") != "AC Power":
+            return False
+        if not announced:
+            log(f"Waiting on AC power for the Mac to recharge from {battery} to 30 percent.")
+            on_pause()
+            announced = True
+        time.sleep(30)
+    return False
+
+
 def save_report(root, state, results, summaries, measurements):
     rows = []
     baseline = summaries["original"]
@@ -249,8 +280,10 @@ def run(root, previous, lock, hours, maximum_trials):
             if deadline - time.time() < (95 if already_trained else 5 * epoch_seconds + 180):
                 reason = "remaining budget reserved for verified delivery"
                 break
-            battery = info.get("battery_percent")
-            if info["free_disk_bytes"] < 2_000_000_000 or (battery is not None and battery < 18):
+            def pause_for_power():
+                publish(root, state, results, summaries, measurements, name, "waiting for charge")
+
+            if not already_trained and not wait_for_recharge(root, deadline, pause_for_power, 5 * epoch_seconds):
                 reason = "hardware resource guard reached"
                 break
             if entry is None:
@@ -267,7 +300,16 @@ def run(root, previous, lock, hours, maximum_trials):
                 entry = state["history"][name] = {"config": config, "reference": anchor_name, "created_utc": utc_now()}
             entry.update(decision="training", resources=info)
             publish(root, state, results, summaries, measurements, name, "active")
-            run_dir = experiment({"run_states": {}}, root, entry["config"], name, lock, deadline - 120)
+            while True:
+                trial_state = {"run_states": {}}
+                run_dir = experiment(trial_state, root, entry["config"], name, lock, deadline - 120,
+                                     lambda: resource_guard(root))
+                if trial_state.get("interruption") != "battery charge below 18 percent":
+                    break
+                entry["status"] = read(status_path) if status_path.exists() else {}
+                if not wait_for_recharge(root, deadline, pause_for_power, 5 * epoch_seconds):
+                    break
+                publish(root, state, results, summaries, measurements, name, "active")
             if run_dir is None:
                 entry["decision"] = "interrupted" if status_path.exists() and read(status_path).get("state") == "interrupted" else "failed"
                 entry["status"] = read(status_path) if status_path.exists() else {}
@@ -326,7 +368,7 @@ def run(root, previous, lock, hours, maximum_trials):
             log(f"{name}: clean F1 {result['clean']['macro_f1']:.6f}, stress F1 {result['stress_mean_macro_f1']:.6f}, {entry['decision']}")
     except KeyboardInterrupt:
         reason = "graceful stop requested"
-        if state["current"]:
+        if state.get("current") in state["history"]:
             entry = state["history"][state["current"]]
             if entry["decision"] == "training":
                 entry["decision"] = "interrupted"

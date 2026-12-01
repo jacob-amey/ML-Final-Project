@@ -3,15 +3,18 @@
 import json
 from pathlib import Path
 import random
+import signal
+import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import torch
 
 from leafcheck.preprocessing import PREPROCESSING_VERSION, prepare_batch
-from leafcheck.regional_optimize import compare, summarize_health
+from leafcheck.regional_optimize import compare, summarize_health, wait_for_recharge
 from leafcheck.regional_release_check import freeze_study
+from leafcheck.regional_workflow import wait_for_trial
 
 
 RULES = {"minimum_clean_gain": .003, "minimum_stress_gain": .008, "maximum_clean_loss": .002,
@@ -66,6 +69,27 @@ class RegionalOptimizationTests(unittest.TestCase):
         self.assertTrue(((augmented >= 0) & (augmented <= 1)).all())
         self.assertFalse(torch.equal(clean, augmented))
         torch.testing.assert_close(clean, inp.permute(0, 3, 1, 2).float() / 255)
+
+    def test_low_battery_terminates_the_owned_child_and_waits_for_its_checkpoint(self):
+        child = Mock(returncode=0)
+        child.poll.return_value = None
+        child.wait.side_effect = [subprocess.TimeoutExpired("trainer", 55), 0]
+        with patch("leafcheck.regional_workflow.time.time", return_value=0):
+            code, interruption = wait_for_trial(child, 300, lambda: "low battery")
+        self.assertEqual((code, interruption), (0, "low battery"))
+        child.send_signal.assert_called_once_with(signal.SIGTERM)
+        self.assertEqual(child.wait.call_count, 2)
+
+    def test_recharge_resumes_only_when_recovery_target_is_reached(self):
+        states = [{"battery_percent": charge, "power_source": "AC Power", "free_disk_bytes": 10**10}
+                  for charge in (17, 23, 30)]
+        notice = Mock()
+        with (patch("leafcheck.regional_optimize.resources", side_effect=states),
+              patch("leafcheck.regional_optimize.time.time", return_value=0),
+              patch("leafcheck.regional_optimize.time.sleep") as sleep):
+            self.assertTrue(wait_for_recharge(Path("/fixture"), 1000, notice, 200))
+        notice.assert_called_once_with()
+        self.assertEqual(sleep.call_count, 2)
 
 
 if __name__ == "__main__":

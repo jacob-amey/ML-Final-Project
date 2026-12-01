@@ -102,7 +102,22 @@ def probe(frozen, cache, model_config, spec, device):
             "approx_epoch_seconds": len(data) / timings[size] * 1.38}
 
 
-def experiment(plan, root, config, name, lock, time_limit):
+def wait_for_trial(child, deadline, resource_guard):
+    while True:
+        remaining = deadline - time.time()
+        interval = min(remaining, 55) if resource_guard else remaining
+        try:
+            return child.wait(timeout=max(0, interval)), None
+        except subprocess.TimeoutExpired:
+            reason = "time budget" if time.time() >= deadline else resource_guard()
+            if reason:
+                if child.poll() is None:
+                    child.send_signal(signal.SIGTERM)
+                child.wait()
+                return child.returncode, reason
+
+
+def experiment(plan, root, config, name, lock, time_limit, resource_guard=None):
     run = root / "experiments" / name
     config_path = root / "configs" / f"{name}.json"
     if config_path.exists():
@@ -134,12 +149,11 @@ def experiment(plan, root, config, name, lock, time_limit):
                 child = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, env=env,
                                          pass_fds=(lock.fileno(),))
                 try:
-                    exit_code = child.wait(timeout=allowance)
-                except subprocess.TimeoutExpired:
-                    child.send_signal(signal.SIGTERM)
-                    child.wait()
-                    log(f"{name} reached its time budget. Its latest update is resumable.")
-                    break
+                    exit_code, interrupted = wait_for_trial(child, time_limit, resource_guard)
+                    if interrupted:
+                        plan["interruption"] = interrupted
+                        log(f"{name} paused for {interrupted}. Its latest update is resumable.")
+                        break
                 except KeyboardInterrupt:
                     if child.poll() is None:
                         child.send_signal(signal.SIGTERM)

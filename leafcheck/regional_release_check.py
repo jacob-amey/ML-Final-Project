@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
+import fcntl
 import hashlib
 import io
 import json
@@ -233,7 +234,12 @@ def main():
         artifact = anchor = previous / "final"
         field = None
     else:
-        artifact, anchor, freeze = freeze_study(root, previous)
+        with (root / "optimization.lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                parser.exit(2, "The training coordinator still owns this study.\n")
+            artifact, anchor, freeze = freeze_study(root, previous)
         model_paths = {"original": previous.parent / "model-study/final", "previous_champion": anchor, "final": artifact}
         references = {name: Predictor(path, load_evaluation=False) for name, path in model_paths.items()}
         field = independent_check(root, references, freeze)
