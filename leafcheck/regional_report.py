@@ -1,6 +1,7 @@
 """Write the regional study's tables, figures, and reproducible handoff."""
 
 import csv
+from collections import defaultdict
 import inspect
 import json
 import os
@@ -43,6 +44,7 @@ def report(root, frozen):
     benchmark = read(root / "benchmark.json")
     source = root / "experiments" / freeze["run"]
     comparison = []
+    blight_comparison = []
     for experiment in sorted((root / "experiments").iterdir()):
         if not (experiment / "config.json").exists() or ".startup-failed-" in experiment.name:
             continue
@@ -51,18 +53,34 @@ def report(root, frozen):
         status = read(status_file) if status_file.exists() else {"state": "unavailable"}
         metrics_file = experiment / "validation_metrics.json"
         metrics = read(metrics_file) if metrics_file.exists() else {}
+        per_class = metrics.get("per_class", [])
+        rare = [row["f1"] for row in per_class if row["support"] < 20]
         comparison.append({
             "experiment": experiment.name, "state": status["state"], "selected": experiment.name == freeze["run"],
             "seed": config["seed"], "input_size": config["input_size"], "class_weight_power": config["class_weight_power"],
             "weight_decay": config["weight_decay"], "crop_loss_weight": config.get("crop_loss_weight", 0),
             "epochs": status.get("completed_epochs", ""), "validation_accuracy": metrics.get("accuracy", ""),
             "validation_macro_f1": metrics.get("macro_f1", ""), "validation_loss": metrics.get("loss", ""),
+            "validation_rare_mean_f1": sum(rare) / len(rare) if rare else "",
+            "validation_zero_recall_labels": sum(row["recall"] == 0 for row in per_class) if per_class else "",
             "training_seconds": status.get("training_seconds", ""), "dataset_fingerprint": config["regional_dataset"]["fingerprint"],
             "hypothesis": config["hypothesis"], "code_sha256": read(experiment / "environment.json")["source_fingerprint"]
             if (experiment / "environment.json").exists() else "",
             "checkpoint_sha256": sha256(experiment / "best_model.pt") if metrics and (experiment / "best_model.pt").exists() else "",
         })
+        if metrics:
+            predictions = csv_rows(experiment / "validation_predictions.csv")
+            for crop in ("tomato", "potato"):
+                for true, other in (("early", "late"), ("late", "early")):
+                    selected_predictions = [row for row in predictions if row["actual_class"] == f"{crop}__{true}_blight"]
+                    blight_comparison.append({
+                        "experiment": experiment.name, "crop": crop, "actual_condition": true, "other_condition": other,
+                        "actual_support": len(selected_predictions),
+                        "confusions": sum(row["predicted_class"] == f"{crop}__{other}_blight" for row in selected_predictions),
+                        "wrong_crop": sum(row["predicted_class"].split("__", 1)[0] != crop for row in selected_predictions),
+                    })
     write_csv(out / "experiments.csv", comparison)
+    write_csv(out / "blight_validation_comparison.csv", blight_comparison)
     np.save(out / "confusion_matrix.npy", np.array(test["confusion_matrix"], dtype=np.int32), allow_pickle=False)
     write_csv(out / "confusion_matrix.csv", [
         {"actual_class": label, **dict(zip(frozen["classes"], row))}
@@ -72,6 +90,21 @@ def report(root, frozen):
     fields = ["count", "actual", "predicted"]
     write_csv(out / "test_top_confusions.csv", test["top_confusions"], fields)
     write_csv(out / "validation_top_confusions.csv", validation["top_confusions"], fields)
+
+    from .data import split_rows
+    manifest = {row["image_id"]: row for row in split_rows("test", frozen["root"])}
+    sources = defaultdict(list)
+    for row in csv_rows(artifact / "test_predictions.csv"):
+        membership = manifest[row["image_id"]]
+        if row["actual_class"] != membership["class_name"]:
+            raise ValueError(f"Test prediction label differs from frozen membership: {row['image_id']}")
+        sources[membership["source"] or membership["membership_origin"]].append(row)
+    write_csv(out / "test_by_source.csv", [
+        {"source": label, "test_support": len(rows), "represented_classes": len({r["actual_class"] for r in rows}),
+         "correct": sum(r["correct"] == "True" for r in rows),
+         "accuracy": sum(r["correct"] == "True" for r in rows) / len(rows)}
+        for label, rows in sorted(sources.items(), key=lambda item: (-len(item[1]), item[0]))
+    ])
 
     for split in ("validation", "test"):
         rows = csv_rows(artifact / f"{split}_predictions.csv")
@@ -179,7 +212,8 @@ def report(root, frozen):
         "The release blends controlled and field photos from multiple regions. An independently labeled Western New York field collection is needed for local generalization claims.",
         "", "[Experiment results](experiments.csv) · [Per-class test results](test_per_class.csv) · "
         "[Test confusion matrix](figures/test_confusion_matrix.png) · [Training history](../final/history.csv) · "
-        "[Inference verification](../final/inference_verification.json)",
+        "[Inference verification](../final/inference_verification.json) · [Blight validation comparison](blight_validation_comparison.csv) · "
+        "[Test by source](test_by_source.csv)",
     ])
     if data_audit.exists():
         text[-1] += " · [Dataset audit](dataset_audit.json)"

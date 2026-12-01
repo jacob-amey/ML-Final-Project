@@ -35,7 +35,8 @@ class RegionalPipelineTest(unittest.TestCase):
                     digest = sha256(path)
                     rows.append({"image_id": digest, "sha256": digest, "pixel_d4_sha256": digest,
                                  "output_relative_path": str(path.relative_to(root)), "group_id": digest,
-                                 "class_name": name, "class_id": index, "split": split, "status": "included"})
+                                 "class_name": name, "class_id": index, "split": split, "status": "included",
+                                 "source": "synthetic fixture", "membership_origin": "fixture"})
             (root / "class_to_idx.json").write_text(json.dumps(mapping))
             with (root / "manifest.csv").open("w") as file:
                 writer = csv.DictWriter(file, fieldnames=list(rows[0]))
