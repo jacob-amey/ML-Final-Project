@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
+from itertools import batched
 import json
 from pathlib import Path
 import time
@@ -24,8 +25,8 @@ def release():
             "classes": classes, "class_to_idx": mapping, "root": str(DATA)}
 
 
-def split_rows(split):
-    with (DATA / "manifest.csv").open(newline="") as file:
+def split_rows(split, root=DATA):
+    with (Path(root) / "manifest.csv").open(newline="") as file:
         rows = [row for row in csv.DictReader(file) if row["status"] == "included" and row["split"] == split]
     return sorted(rows, key=lambda row: row["output_relative_path"])
 
@@ -34,8 +35,8 @@ def cache_path(size, fingerprint):
     return ROOT / f"data/processed/leafcheck177_cache/{fingerprint[:16]}/{PREPROCESSING_VERSION}_{size}"
 
 
-def build_cache(split, size, frozen, workers=6):
-    directory = cache_path(size, frozen["fingerprint"]); directory.mkdir(parents=True, exist_ok=True)
+def build_cache(split, size, frozen, workers=6, directory=None):
+    directory = directory or cache_path(size, frozen["fingerprint"]); directory.mkdir(parents=True, exist_ok=True)
     metadata_path = directory / f"{split}.json"
     target = directory / f"{split}.npy"
     if metadata_path.exists() and target.exists():
@@ -43,21 +44,25 @@ def build_cache(split, size, frozen, workers=6):
         assert meta["dataset_fingerprint"] == frozen["fingerprint"] and meta["input_size"] == size
         assert sha256(target) == meta["pixels_sha256"], "Pixel cache changed; rebuild this cache."
         return
-    rows = split_rows(split)
+    root = Path(frozen["root"])
+    rows = split_rows(split, root)
     temporary = target.with_suffix(".tmp.npy")
     array = np.lib.format.open_memmap(temporary, mode="w+", dtype=np.uint8, shape=(len(rows), size, size, 3))
     started = time.perf_counter()
 
     def prepare(row):
-        path = DATA / row["output_relative_path"]
+        path = root / row["output_relative_path"]
         assert sha256(path) == row["sha256"], "An image changed after the release audit"
         return image_bytes(path, size)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for index, pixels in enumerate(pool.map(prepare, rows)):
-            array[index] = np.frombuffer(pixels, np.uint8).reshape(size, size, 3)
-            if (index + 1) % 5000 == 0 or index + 1 == len(rows):
-                print(f"{split} cache: {index + 1:,}/{len(rows):,}; {time.perf_counter() - started:.1f}s", flush=True)
+        index = 0
+        for chunk in batched(rows, workers * 16):
+            for pixels in pool.map(prepare, chunk):
+                array[index] = np.frombuffer(pixels, np.uint8).reshape(size, size, 3)
+                index += 1
+                if index % 5000 == 0 or index == len(rows):
+                    print(f"{split} cache: {index:,}/{len(rows):,}; {time.perf_counter() - started:.1f}s", flush=True)
     array.flush(); del array; temporary.replace(target)
     atomic_json(metadata_path, {"dataset_fingerprint": frozen["fingerprint"], "input_size": size,
                                "preprocessing_version": PREPROCESSING_VERSION, "pixels_sha256": sha256(target),
@@ -67,10 +72,10 @@ def build_cache(split, size, frozen, workers=6):
 
 
 class PixelCache:
-    def __init__(self, split, size, frozen, allow_test=False):
+    def __init__(self, split, size, frozen, allow_test=False, directory=None):
         if split not in {"train", "val"} and not (split == "test" and allow_test):
             raise ValueError("Development code cannot open the test cache.")
-        directory = cache_path(size, frozen["fingerprint"])
+        directory = directory or cache_path(size, frozen["fingerprint"])
         self.metadata = json.loads((directory / f"{split}.json").read_text())
         assert self.metadata["dataset_fingerprint"] == frozen["fingerprint"]
         assert self.metadata["preprocessing_version"] == PREPROCESSING_VERSION

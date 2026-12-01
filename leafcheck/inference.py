@@ -28,9 +28,10 @@ class Predictor:
         if self.artifact:
             assert file_hash(self.path) == self.artifact["checkpoint_sha256"], "Model artifact fingerprint mismatch"
         checkpoint = torch.load(self.path, map_location="cpu", weights_only=True)
-        assert checkpoint["model_version"] == "leafcheck177-v1"
+        version = checkpoint["model_version"]
+        expected_classes = {"leafcheck177-v1": 177, "leafcheck125-regional-v1": 125}[version]
         self.classes = checkpoint["classes"]; self.spec = checkpoint["preprocessing"]
-        assert len(self.classes) == 177 and len(set(self.classes)) == 177
+        assert len(self.classes) == len(set(self.classes)) == expected_classes
         assert checkpoint["class_to_idx"] == {name: i for i, name in enumerate(self.classes)}
         for name, expected in [("class_to_idx.json", checkpoint["class_to_idx"]), ("preprocessing.json", self.spec),
                                ("config.json", checkpoint["config"])]:
@@ -42,20 +43,27 @@ class Predictor:
         self.model.load_state_dict(checkpoint["model_state_dict"], strict=True); self.model.eval()
         self.policy = self.artifact.get("inference_policy", {"name": "single_view"})
         self.scoring_model = PredictionScores(self.model, self.policy).to(self.device).eval()
-        self.metadata = {"name": "Final Custom CNN", "ready": True, "class_count": 177, "classes": self.classes,
-                         "model_version": "leafcheck177-v1", "dataset": "leafcheck177_final-v1",
+        dataset = checkpoint.get("dataset", {"version": "leafcheck177_final-v1",
+                                             "split_counts": {"train": 59008, "val": 16836, "test": 8425}})
+        split_counts = dataset["split_counts"]
+        self.metadata = {"name": "Final Custom CNN" if expected_classes == 177 else "Regional Custom CNN",
+                         "ready": True, "class_count": expected_classes, "classes": self.classes,
+                         "model_version": version, "dataset": dataset["version"],
                          "dataset_fingerprint": checkpoint["dataset_fingerprint"],
                          "parameters": checkpoint["parameters"], "input_size": self.spec["input_size"],
-                         "selected_epoch": checkpoint["epoch"], "train_images": 59008, "validation_images": 16836,
+                         "selected_epoch": checkpoint["epoch"], "train_images": split_counts["train"],
+                         "validation_images": split_counts["val"],
                          "preprocessing": self.spec, "selection": checkpoint["selection"],
                          "validation": checkpoint["validation"], "checkpoint_sha256": file_hash(self.path),
                          "inference_policy": self.policy["name"],
                          "deployment_validation": self.artifact.get("deployment_validation", checkpoint["validation"]),
                          "comparison_note": "Earlier pilots have different label spaces/splits. Create ML's declared training/validation data overlaps this new holdout. The frozen Compact177 full-data reference and training-frequency rule share the final held-out protocol.",
                          "limitations": "Source annotations; rare classes; missing specimen IDs; unknown-input and field-photo performance not guaranteed."}
+        if expected_classes != 177:
+            self.metadata["comparison_note"] = "Regional 125-class validation and test use a separate release and class map."
         evaluation = self.directory / "test_metrics.json"
         if evaluation.exists():
-            self.metadata["test"] = json.loads(evaluation.read_text()); self.metadata["test_images"] = 8425
+            self.metadata["test"] = json.loads(evaluation.read_text()); self.metadata["test_images"] = split_counts["test"]
         baseline = self.directory / "baseline_metrics.json"
         if baseline.exists(): self.metadata["baseline"] = json.loads(baseline.read_text())
         external = self.directory / "external_metrics.json"
@@ -71,7 +79,7 @@ class Predictor:
     def predict(self, path):
         start = time.perf_counter()
         probabilities = self.logits(path).softmax(1)[0].tolist()
-        index = max(range(177), key=probabilities.__getitem__)
+        index = max(range(len(self.classes)), key=probabilities.__getitem__)
         return {"label": self.classes[index], "score": probabilities[index],
                 "class_scores": dict(zip(self.classes, probabilities)),
                 "elapsed_ms": (time.perf_counter() - start) * 1000,

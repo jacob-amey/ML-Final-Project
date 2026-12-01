@@ -29,8 +29,8 @@ class LeafCNN(nn.Module):
         super().__init__()
         if architecture not in {"plain_v1", "residual_v1"}:
             raise ValueError(f"Unknown architecture: {architecture}")
-        if num_classes != 177 or len(channels) != 4:
-            raise ValueError("The final LeafCheck contract requires 177 classes and four stages.")
+        if type(num_classes) is not int or num_classes < 2 or len(channels) != 4:
+            raise ValueError("LeafCNN requires at least two classes and four convolutional stages.")
         if architecture == "plain_v1":
             layers = []
             cin = 3

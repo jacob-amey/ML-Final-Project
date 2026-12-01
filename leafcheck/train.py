@@ -87,24 +87,38 @@ def train(config, run_dir, resume=False, max_updates=None):
             return
     torch.set_num_threads(config.get("cpu_threads", 4))
     device = device_for(config.get("device", "auto"))
-    frozen = release()
-    locked = json.loads((ROOT / "data/manifests/leafcheck177_frozen.json").read_text())
-    assert frozen["fingerprint"] == locked["fingerprint"], "Dataset changed after its freeze"
+    regional = config.get("regional_dataset")
+    if regional:
+        from .regional_data import directory, release as regional_release
+        frozen = regional_release(regional["root"])
+        assert frozen["fingerprint"] == regional["fingerprint"], "Regional release changed after its freeze"
+        cache = directory(regional["cache_root"], frozen, config["input_size"])
+    else:
+        frozen = release()
+        locked = json.loads((ROOT / "data/manifests/leafcheck177_frozen.json").read_text())
+        assert frozen["fingerprint"] == locked["fingerprint"], "Dataset changed after its freeze"
+        cache = cache_path(config["input_size"], frozen["fingerprint"])
     classes = frozen["classes"]; size = config["input_size"]
-    spec = json.loads((cache_path(size, frozen["fingerprint"]) / "preprocessing.json").read_text())
-    train_data = PixelCache("train", size, frozen); validation = PixelCache("val", size, frozen)
-    assert len(train_data) == 59008 and len(validation) == 16836
+    class_count = len(classes)
+    spec = json.loads((cache / "preprocessing.json").read_text())
+    train_data = PixelCache("train", size, frozen, directory=cache)
+    validation = PixelCache("val", size, frozen, directory=cache)
+    expected = frozen.get("split_counts", {"train": 59008, "val": 16836})
+    assert len(train_data) == expected["train"] and len(validation) == expected["val"]
+    if regional:
+        assert spec["statistics_fingerprint"] == frozen["fingerprint"] and spec["statistics_images"] == len(train_data)
     if "training_addition" in config:
         from .training_addition import PairedTrainingAddition
 
         train_data = PairedTrainingAddition(train_data, config["training_addition"], frozen, size, config["seed"])
     seed_everything(config["seed"])
     model_config = config["model"]
+    assert model_config.get("num_classes", 177) == class_count
     model = LeafCNN(**model_config).to(device=device, memory_format=torch.channels_last)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config["learning_rate"], weight_decay=config["weight_decay"])
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", factor=.5,
                                                          patience=2, threshold=.001, threshold_mode="abs", min_lr=.00002)
-    counts = np.bincount(train_data.labels, minlength=177)
+    counts = np.bincount(train_data.labels, minlength=class_count)
     power = config.get("class_weight_power", 0.0)
     weights = np.clip((counts.mean() / counts) ** power, .2, 5.0)
     weights /= np.sum(weights * counts) / len(train_data)
@@ -124,7 +138,7 @@ def train(config, run_dir, resume=False, max_updates=None):
     if style_probability and model_config["architecture"] != "residual_v1":
         raise ValueError("Feature style mixing expects the residual stage layout")
     history = []; best = None; epoch = 1; next_batch = 0
-    matrix = np.zeros((177, 177), np.int64); loss_sum = 0.0; seen = 0
+    matrix = np.zeros((class_count, class_count), np.int64); loss_sum = 0.0; seen = 0
     early_score = -1.0; meaningful_epoch = 0; total_steps = 0; accumulated_seconds = 0.0; epoch_elapsed = 0.0
     if resume:
         checkpoint = torch.load(run_dir / "last.pt", map_location="cpu", weights_only=True)
@@ -169,7 +183,13 @@ def train(config, run_dir, resume=False, max_updates=None):
                       "train_images": len(train_data), "validation_images": len(validation),
                       "dataset_fingerprint": frozen["fingerprint"], "resume_epoch": epoch, "resume_batch": next_batch}), flush=True)
     batch_size = config["batch_size"]; batches = math.ceil(len(train_data) / batch_size)
+    current_epoch = epoch - 1
+    reason = "completed declared maximum epoch budget"
     for current_epoch in range(epoch, config["max_epochs"] + 1):
+        if current_epoch > config["min_epochs"] and current_epoch - 1 - meaningful_epoch >= config["patience"]:
+            current_epoch -= 1
+            reason = "early stopping after validation macro-F1 plateau"
+            break
         epoch_started = time.perf_counter()
         order = np.random.default_rng(config["seed"] + current_epoch * 100003).permutation(len(train_data))
         model.train(); maximum_gradient = 0.0
@@ -212,11 +232,14 @@ def train(config, run_dir, resume=False, max_updates=None):
         chosen = better(val, best)
         if chosen:
             best = {"macro_f1": val["macro_f1"], "loss": val["loss"], "accuracy": val["accuracy"], "epoch": current_epoch}
-            payload = {"format_version": 1, "model_version": "leafcheck177-v1", "model_config": model_config,
+            payload = {"format_version": 1, "model_version": "leafcheck125-regional-v1" if regional else "leafcheck177-v1",
+                       "model_config": model_config,
                        "model_state_dict": cpu_state(model), "classes": classes, "class_to_idx": frozen["class_to_idx"],
                        "preprocessing": spec, "dataset_fingerprint": frozen["fingerprint"], "epoch": current_epoch,
                        "selection": "validation macro-F1; loss tie-break within 1e-6; earlier epoch", "validation": val,
                        "config": config, "parameters": parameters}
+            if regional:
+                payload["dataset"] = {key: frozen[key] for key in ("version", "split_counts")}
             atomic_checkpoint(run_dir / "best_model.pt", payload)
             atomic_json(run_dir / "validation_metrics.json", val)
             write_csv(run_dir / "validation_predictions.csv", predictions)
@@ -228,10 +251,14 @@ def train(config, run_dir, resume=False, max_updates=None):
                "validation_macro_f1": val["macro_f1"], "learning_rate_next": optimizer.param_groups[0]["lr"],
                "epoch_seconds": epoch_elapsed + time.perf_counter() - epoch_started, "train_images": seen,
                "maximum_gradient_norm": maximum_gradient, "selected": chosen}
+        if regional:
+            row["validation_weighted_f1"] = sum(item["f1"] * item["support"] for item in val["per_class"]) / len(validation)
+            row["train_weighted_f1"] = sum(item["f1"] * item["support"] for item in training["per_class"]) / len(train_data)
+            row["epoch_train_images_per_second"] = seen / row["epoch_seconds"]
         history.append(row); write_csv(run_dir / "history.csv", history)
         atomic_json(run_dir / f"validation_epoch_{current_epoch:03d}.json", val)
         print(json.dumps(row), flush=True)
-        matrix = np.zeros((177, 177), np.int64); loss_sum = 0.0; seen = 0; next_batch = 0; epoch_elapsed = 0.0
+        matrix = np.zeros((class_count, class_count), np.int64); loss_sum = 0.0; seen = 0; next_batch = 0; epoch_elapsed = 0.0
         save_resume(current_epoch + 1, 0)
         atomic_json(run_dir / "status.json", {"state": "running", "completed_epochs": current_epoch,
                     "best": best, "total_steps": total_steps, "saved_utc": utc_now()})
