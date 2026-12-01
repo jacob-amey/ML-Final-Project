@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import importlib.util
 import os
 from pathlib import Path
 import select
@@ -15,7 +16,7 @@ from PIL import Image, ImageOps
 import torch
 
 from cnn import PlantCNN
-from final_model import FinalCNN
+from final_model import FinalCNN, digest
 
 DEMO_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = DEMO_ROOT.parent
@@ -165,10 +166,45 @@ class CreateML:
                 self.process.kill()
 
 
+class RegionalCNN:
+    name = "Regional Custom CNN"
+
+    def __init__(self):
+        artifact = Path(os.environ["LEAFCHECK_REGIONAL_ARTIFACT"]).expanduser().resolve()
+        manifest = json.loads((artifact / "artifact.json").read_text())
+        if manifest["model_version"] != "leafcheck125-regional-v1":
+            raise ValueError("Expected a frozen 125-class regional model")
+        for relative, expected in manifest["files"].items():
+            path = (artifact / relative).resolve()
+            if not path.is_relative_to(artifact) or digest(path) != expected:
+                raise ValueError("A regional model file fails its frozen checksum")
+        runtime = artifact / "runtime/leafcheck"
+        package = "leafcheck_regional_" + manifest["checkpoint_sha256"][:16]
+        spec = importlib.util.spec_from_file_location(
+            package, runtime / "__init__.py", submodule_search_locations=[str(runtime)])
+        if spec is None or spec.loader is None:
+            raise ValueError("Unable to load the regional runtime")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[package] = module
+        spec.loader.exec_module(module)
+        predictor = importlib.import_module(f"{package}.inference").Predictor
+        self.model = predictor(artifact)
+        self.lock = threading.Lock()
+        self.metadata = {**self.model.metadata, "source": "Frozen regional refinement bundle",
+                         "preprocessing": "224 px, EXIF/RGB and bilinear aspect-preserving padding",
+                         "comparison_note": "125 regional labels and a separate evaluation protocol. Model scores are not diagnoses."}
+
+    def predict(self, path):
+        with self.lock:
+            return self.model.predict(path)
+
+
 class ModelComparison:
     model_types = (("final177", FinalCNN), ("cnn", SmallCNN), ("starter300", Starter300CNN), ("createml", CreateML))
 
     def __init__(self):
+        if os.environ.get("LEAFCHECK_REGIONAL_ARTIFACT"):
+            self.model_types = (*self.model_types, ("regional125", RegionalCNN))
         self.adapters = {}
         self.metadata = {}
         for key, adapter in self.model_types:

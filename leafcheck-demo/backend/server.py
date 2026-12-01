@@ -33,8 +33,13 @@ if field_study:
     bundle_file = Path(field_study).expanduser() / "bundle.json"
     if bundle_file.is_file():
         revision_files.append(bundle_file)
+regional_study = os.environ.get("LEAFCHECK_REGIONAL_ARTIFACT", "")
+if regional_study:
+    manifest_file = Path(regional_study).expanduser() / "artifact.json"
+    if manifest_file.is_file():
+        revision_files.append(manifest_file)
 APP_REVISION = hashlib.sha256(b"".join(path.read_bytes() for path in revision_files)
-                              + field_study.encode()).hexdigest()[:16]
+                              + field_study.encode() + regional_study.encode()).hexdigest()[:16]
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 25_000_000
 PIXEL_LIMIT_MESSAGE = "Choose an image at 25 megapixels or less."

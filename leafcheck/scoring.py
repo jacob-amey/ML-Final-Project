@@ -17,6 +17,9 @@ class PredictionScores(torch.nn.Module):
         self.network = network
         self.policy = policy or {"name": "single_view"}
         name = self.policy["name"]
+        self.temperature = float(self.policy.get("temperature", 1.0))
+        if not math.isfinite(self.temperature) or self.temperature <= 0:
+            raise ValueError("Prediction temperature must be positive and finite")
         bias = None
         if name == "train_prior_quarter":
             counts = self.policy["training_counts"]
@@ -37,6 +40,8 @@ class PredictionScores(torch.nn.Module):
             aggregate = next(views)
             for scores in views:
                 aggregate = torch.logaddexp(aggregate, scores)
-            return aggregate - math.log(8)
+            return (aggregate - math.log(8)) / self.temperature
         scores = self.network(x)
-        return scores + self.class_bias if self.class_bias is not None else scores
+        if self.class_bias is not None:
+            scores = scores + self.class_bias
+        return scores / self.temperature

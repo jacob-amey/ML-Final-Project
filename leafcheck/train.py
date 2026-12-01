@@ -12,7 +12,7 @@ import numpy as np
 import torch
 from torch import nn
 from .common import (ROOT, RUNS, atomic_checkpoint, atomic_json, better, environment,
-                     metrics_from_matrix, seed_everything, update_matrix, utc_now, write_csv)
+                     metrics_from_matrix, seed_everything, sha256, update_matrix, utc_now, write_csv)
 from .data import PixelCache, cache_path, release
 from .feature_style import forward_style
 from .model import LeafCNN
@@ -45,7 +45,7 @@ def restore_rng(state):
 
 
 def crop_marginal_loss(logits, targets, same_crop):
-    """Negative log probability of the target crop under the 177-label distribution."""
+    """Negative log probability assigned to the target crop."""
     same_crop_logits = logits.masked_fill(~same_crop[targets], -torch.inf)
     return torch.logsumexp(logits, dim=1) - torch.logsumexp(same_crop_logits, dim=1)
 
@@ -154,6 +154,18 @@ def train(config, run_dir, resume=False, max_updates=None):
         epoch_elapsed = checkpoint.get("epoch_elapsed_seconds", 0.0)
         restore_rng(checkpoint["rng"])
     else:
+        if initial := config.get("initial_checkpoint"):
+            path = Path(initial["path"])
+            if sha256(path) != initial["sha256"]:
+                raise ValueError("Initial checkpoint failed its declared hash")
+            parent = torch.load(path, map_location="cpu", weights_only=True)
+            if not regional or parent["dataset_fingerprint"] != frozen["fingerprint"] or any(
+                parent[key] != value for key, value in (
+                    ("model_config", model_config), ("class_to_idx", frozen["class_to_idx"]), ("preprocessing", spec)
+                )
+            ):
+                raise ValueError("Refinement requires the parent architecture, release and preprocessing")
+            model.load_state_dict(parent["model_state_dict"], strict=True)
         run_dir.mkdir(parents=True, exist_ok=False)
         atomic_json(run_dir / "config.json", config)
         atomic_json(run_dir / "environment.json", environment(device))

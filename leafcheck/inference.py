@@ -19,7 +19,7 @@ def file_hash(path):
 
 
 class Predictor:
-    def __init__(self, artifact, device="cpu"):
+    def __init__(self, artifact, device="cpu", load_evaluation=True):
         artifact = Path(artifact)
         self.directory = artifact if artifact.is_dir() else artifact.parent
         self.path = artifact / "model.pt" if artifact.is_dir() else artifact
@@ -61,6 +61,8 @@ class Predictor:
                          "limitations": "Source annotations; rare classes; missing specimen IDs; unknown-input and field-photo performance not guaranteed."}
         if expected_classes != 177:
             self.metadata["comparison_note"] = "Regional 125-class validation and test use a separate release and class map."
+        if not load_evaluation:
+            return
         evaluation = self.directory / "test_metrics.json"
         if evaluation.exists():
             self.metadata["test"] = json.loads(evaluation.read_text()); self.metadata["test_images"] = split_counts["test"]
@@ -80,11 +82,14 @@ class Predictor:
         start = time.perf_counter()
         probabilities = self.logits(path).softmax(1)[0].tolist()
         index = max(range(len(self.classes)), key=probabilities.__getitem__)
+        interpretation = ("Model score temperature-scaled on regional validation. Treat it as a ranking across supported classes."
+                          if self.policy.get("temperature", 1.0) != 1.0 else
+                          "Uncalibrated model score. Treat it as a ranking across supported classes.")
         return {"label": self.classes[index], "score": probabilities[index],
                 "class_scores": dict(zip(self.classes, probabilities)),
                 "elapsed_ms": (time.perf_counter() - start) * 1000,
                 "model_version": self.metadata["model_version"],
-                "score_interpretation": "Uncalibrated model score. Treat it as a ranking across supported classes."}
+                "score_interpretation": interpretation}
 
 
 def main():

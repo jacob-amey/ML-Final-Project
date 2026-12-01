@@ -94,7 +94,7 @@ function summary(heading, text, different = false) {
 
 function condition(raw, key) {
   const label = String(raw).toLowerCase().replace(/[^a-z0-9]+/g, ' ');
-  if (['createml', 'final177'].includes(key) && !label.includes('tomato')) return null;
+  if (['createml', 'final177', 'regional125'].includes(key) && !label.includes('tomato')) return null;
   return ['early blight', 'late blight', 'healthy'].find((name) => label.includes(name)) || null;
 }
 
@@ -114,7 +114,7 @@ function renderSummary(results) {
   } else if (conditions.every(Boolean) && new Set(conditions).size === 1) {
     summary(`${available.length === MODELS.length ? 'All available models agree' : 'The available models agree'}: ${conditions[0]}.`, 'Their top labels describe the same tomato-leaf condition. Agreement is useful context, not proof of accuracy.');
   } else {
-    summary('Different answers to explore', 'The two pilots cover three tomato conditions; the final CNN and Create ML cover 177 labels. Different training exposure and label spaces affect their answers.', true);
+    summary('Different answers to explore', 'The models were trained on different photo collections and can recognize different conditions.', true);
   }
 }
 
@@ -140,6 +140,7 @@ function renderPrediction(key, prediction) {
     <div class="score-line"><strong class="score-value">${percent(score)}</strong><span>model score</span></div>
     <meter min="0" max="1" value="${score}" aria-label="Top prediction score"></meter>
     ${uncertain ? '<p class="prediction-note">The top score fell below the suggestion cutoff. Check the other matches below.</p>' : ''}
+    ${key === 'regional125' ? `<p class="prediction-note">${escapeHTML(prediction.score_interpretation)} It is a plant-health guess.</p>` : ''}
     <div class="scores"><div class="scores-heading"><span>CLASS SCORES</span><span>${entries.length > 3 ? `TOP 3 OF ${entries.length}` : `ALL ${entries.length} CLASSES`}</span></div>
     ${entries.slice(0, 3).map(([name, value]) => `<div class="score-row"><div><span class="class-label" title="${escapeHTML(name)}">${escapeHTML(prettyLabel(name))}</span><span class="class-value">${percent(value)}</span></div><meter min="0" max="1" value="${clampScore(value)}" aria-label="${escapeHTML(name)} score"></meter></div>`).join('')}</div>`;
   cards[key].querySelector('.model-time').textContent = `Live prediction · ${Math.round(prediction.elapsed_ms)} ms`;
@@ -163,6 +164,8 @@ function renderDetails() {
       ? (model.experimental_field_router
         ? 'Experimental field study is active. Some low-scoring uploads use the field-trained CNN. The original model’s archived metrics appear below.'
         : 'Custom CNN trained from random initialization on all 59,008 training images. Selected by validation macro F1; evaluated once after the model and preprocessing were frozen.')
+      : info.key === 'regional125'
+      ? 'Custom CNN covering 125 crop and condition labels. The regional refinement was compared against its original checkpoint on the same validation set.'
       : info.key === 'starter300'
       ? 'Second CNN experiment. The 300-image dataset is split into 210 training, 60 validation, and 30 test images.'
       : info.key === 'cnn' ? 'Original pilot CNN. Uses the architecture, class order, and image preparation from your first training notebook.'
@@ -196,6 +199,13 @@ async function connect() {
     const status = await response.json();
     if (!status.app_id?.startsWith('leafcheck-local-')) throw new Error('Restart LeafCheck with the updated launcher, then refresh this page.');
     state.models = status.models;
+    if (state.models.regional125 && !cards.regional125) {
+      const info = { key: 'regional125', letter: 'R', name: 'Regional Custom CNN', kicker: 'REGIONAL MODEL',
+        description: '125 plant and condition labels', classes: 125 };
+      MODELS.push(info);
+      addModelCard(info);
+      $('#page-title').textContent = 'One image. Five models.';
+    }
     updateCropCoverage(state.models.final177);
     $('#crop-controls').hidden = !state.models.final177?.crop_context?.potato;
     if ($('#crop-controls').hidden) $('#crop-context').value = '';
@@ -361,7 +371,7 @@ function reset() {
   $('#results-context').textContent = 'Choose a photo, then run the comparison.';
   for (const button of document.querySelectorAll('[data-example]')) button.setAttribute('aria-pressed', 'false');
   waitingCards();
-  summary('Read each model in context', 'The final CNN and Create ML cover 177 labels; the earlier pilots cover three tomato conditions. Scores are model outputs, not guaranteed correctness.');
+  summary('Read each model in context', 'Each card shows how many labels the model covers. Scores rank the model’s available labels.');
   message();
   updateControls();
 }
@@ -401,8 +411,7 @@ async function loadFinalExamples() {
   } catch (_) { /* Uploads still work if optional examples are unavailable. */ }
 }
 
-function init() {
-  for (const info of MODELS) {
+function addModelCard(info) {
     const card = $('#model-card-template').content.firstElementChild.cloneNode(true);
     card.dataset.model = info.key;
     card.querySelector('.model-letter').textContent = info.letter;
@@ -414,7 +423,10 @@ function init() {
     card.querySelector('.details-link').addEventListener('click', () => $('#details-dialog').showModal());
     cards[info.key] = card;
     $('#model-grid').append(card);
-  }
+}
+
+function init() {
+  for (const info of MODELS) addModelCard(info);
   renderExamples();
   $('#examples').addEventListener('click', (event) => { const button = event.target.closest('[data-example]'); if (button) chooseExample(button.dataset.example); });
   $('#choose-button').addEventListener('click', () => $('#file-input').click());
