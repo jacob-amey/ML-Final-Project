@@ -15,6 +15,7 @@ import numpy as np
 import torch
 
 from .common import atomic_json, environment, hardware, sha256, utc_now, write_csv
+from .data import split_rows
 from .regional_refine import calibration, context, evaluate_one, paired_interval, probabilities, read, stress_indices, summarize
 from .regional_refine_delivery import bundle, figures, profile
 from .regional_workflow import experiment, log
@@ -59,7 +60,8 @@ def diagnoses(root, name, clean, result, frozen, training, cache):
     predicted = probabilities_by_class.argmax(1)
     certainty = probabilities_by_class.max(1)
     correct = predicted == cache.labels
-    source_labels = np.array([row.get("source") or "unknown" for row in cache.rows])
+    sources_by_id = {row["image_id"]: row.get("source") or "unknown" for row in split_rows("val", frozen["root"])}
+    source_labels = np.array([sources_by_id[row["image_id"]] for row in cache.rows])
     sources = []
     for source in sorted(set(source_labels)):
         subset = np.flatnonzero(source_labels == source)
