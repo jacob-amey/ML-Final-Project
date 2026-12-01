@@ -140,6 +140,11 @@ def experiment(plan, root, config, name, lock, time_limit):
                     child.wait()
                     log(f"{name} reached its time budget. Its latest update is resumable.")
                     break
+                except KeyboardInterrupt:
+                    if child.poll() is None:
+                        child.send_signal(signal.SIGTERM)
+                        child.wait()
+                    raise
         finally:
             if status.exists():
                 plan["run_states"][name] = read(status)

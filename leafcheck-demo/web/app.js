@@ -140,7 +140,7 @@ function renderPrediction(key, prediction) {
     <div class="score-line"><strong class="score-value">${percent(score)}</strong><span>model score</span></div>
     <meter min="0" max="1" value="${score}" aria-label="Top prediction score"></meter>
     ${uncertain ? '<p class="prediction-note">The top score fell below the suggestion cutoff. Check the other matches below.</p>' : ''}
-    ${key === 'regional125' ? `<p class="prediction-note">${escapeHTML(prediction.score_interpretation)} It is a plant-health guess.</p>` : ''}
+    ${key === 'regional125' ? `<p class="prediction-note">${escapeHTML(prediction.score_interpretation)} Unfamiliar plants, conditions, and other objects can still receive a high score.</p>` : ''}
     <div class="scores"><div class="scores-heading"><span>CLASS SCORES</span><span>${entries.length > 3 ? `TOP 3 OF ${entries.length}` : `ALL ${entries.length} CLASSES`}</span></div>
     ${entries.slice(0, 3).map(([name, value]) => `<div class="score-row"><div><span class="class-label" title="${escapeHTML(name)}">${escapeHTML(prettyLabel(name))}</span><span class="class-value">${percent(value)}</span></div><meter min="0" max="1" value="${clampScore(value)}" aria-label="${escapeHTML(name)} score"></meter></div>`).join('')}</div>`;
   cards[key].querySelector('.model-time').textContent = `Live prediction · ${Math.round(prediction.elapsed_ms)} ms`;
@@ -155,6 +155,10 @@ function renderDetails() {
     if (model.parameters) facts.push(`${model.parameters.toLocaleString()} parameters`);
     if (model.train_images) facts.push(`${model.train_images} training images`);
     if (model.selected_epoch) facts.push(`Selected epoch ${model.selected_epoch}`);
+    if (info.key === 'regional125') {
+      facts.push(`Version ${model.model_version}`, `Checkpoint ${model.checkpoint_sha256.slice(0, 12)}`);
+      if (model.recipe) facts.push(`Recipe ${model.recipe}`);
+    }
     const validation = model.deployment_validation || model.validation;
     if (validation) facts.push(`${percent(validation.accuracy)} validation accuracy · ${model.validation_images} images`, `Validation F1 ${validation.macro_f1.toFixed(3)}`);
     const policyNames = { single_view: 'Single image view', d4_probability_mean: 'Average of eight image orientations', train_prior_quarter: 'Training frequency score adjustment' };

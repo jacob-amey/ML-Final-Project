@@ -58,9 +58,12 @@ def bundle(root, original, decision, results):
 
 
 @torch.inference_mode()
-def profile(directory, image):
+def profile(directory, image, policy=None):
     start = time.perf_counter()
     predictor = Predictor(directory, load_evaluation=False)
+    if policy is not None:
+        from .scoring import PredictionScores
+        predictor.scoring_model = PredictionScores(predictor.model, policy).eval()
     load = time.perf_counter() - start
     for _ in range(3):
         predictor.predict(image)

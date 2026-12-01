@@ -174,6 +174,12 @@ class RegionalCNN:
         manifest = json.loads((artifact / "artifact.json").read_text())
         if manifest["model_version"] != "leafcheck125-regional-v1":
             raise ValueError("Expected a frozen 125-class regional model")
+        freeze = json.loads((artifact / "freeze.json").read_text())
+        for field in ("checkpoint_sha256", "inference_policy", "dataset_fingerprint", "selected"):
+            if freeze[field] != manifest[field]:
+                raise ValueError(f"Regional model {field} differs from its freeze")
+        if manifest["files"].get("model.pt") != manifest["checkpoint_sha256"]:
+            raise ValueError("Regional model checksum differs from its release identity")
         for relative, expected in manifest["files"].items():
             path = (artifact / relative).resolve()
             if not path.is_relative_to(artifact) or digest(path) != expected:
@@ -189,8 +195,10 @@ class RegionalCNN:
         spec.loader.exec_module(module)
         predictor = importlib.import_module(f"{package}.inference").Predictor
         self.model = predictor(artifact)
+        if self.model.metadata["dataset_fingerprint"] != freeze["dataset_fingerprint"]:
+            raise ValueError("Regional checkpoint dataset differs from its freeze")
         self.lock = threading.Lock()
-        self.metadata = {**self.model.metadata, "source": "Frozen regional refinement bundle",
+        self.metadata = {**self.model.metadata, "source": "Frozen regional refinement bundle", "recipe": freeze["selected"],
                          "preprocessing": "224 px, EXIF/RGB and bilinear aspect-preserving padding",
                          "comparison_note": "125 regional labels and a separate evaluation protocol. Model scores are not diagnoses."}
 

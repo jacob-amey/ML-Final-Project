@@ -6,6 +6,9 @@ starts with randomly initialized weights. Standard PyTorch components supply
 convolutions, automatic gradients and optimization; no pretrained weights are
 used in the final CNN.
 
+The separate [125-label regional study](docs/regional_optimization.md) has its
+own grouped release, resumable experiment queue, and optional comparison card.
+
 The comparison app in
 `leafcheck-demo/` is tracked as ordinary source in this repository. It began as
 an unconfigured gitlink with no remote; its earlier separate history and local
