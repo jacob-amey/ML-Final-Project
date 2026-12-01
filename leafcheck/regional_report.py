@@ -99,12 +99,13 @@ def report(root, frozen):
         if row["actual_class"] != membership["class_name"]:
             raise ValueError(f"Test prediction label differs from frozen membership: {row['image_id']}")
         sources[membership["source"] or membership["membership_origin"]].append(row)
-    write_csv(out / "test_by_source.csv", [
+    source_results = [
         {"source": label, "test_support": len(rows), "represented_classes": len({r["actual_class"] for r in rows}),
          "correct": sum(r["correct"] == "True" for r in rows),
          "accuracy": sum(r["correct"] == "True" for r in rows) / len(rows)}
         for label, rows in sorted(sources.items(), key=lambda item: (-len(item[1]), item[0]))
-    ])
+    ]
+    write_csv(out / "test_by_source.csv", source_results)
 
     for split in ("validation", "test"):
         rows = csv_rows(artifact / f"{split}_predictions.csv")
@@ -186,6 +187,11 @@ def report(root, frozen):
         f"The test set has {test['wrong_crop_count']:,} wrong-crop predictions and {test['confident_errors_at_0_90']:,} wrong predictions with score ≥0.90. "
         f"Observed calibration error over 15 equal-width bins is {test['ece_15_bins']:.6f}. Scores are uncalibrated.",
         "", "## Selection and diagnosis", "",
+        "| Training recipe | Single-view validation accuracy | Single-view validation macro F1 | Rare-class mean F1 |",
+        "|---|---:|---:|---:|",
+        *[f"| {row['experiment']} | {row['validation_accuracy']:.4%} | {row['validation_macro_f1']:.6f} | "
+          f"{row['validation_rare_mean_f1']:.6f} |" for row in comparison if row["state"] == "complete"],
+        "",
         f"The baseline validation macro F1 was {baseline_trained_f1:.6f}. The selected checkpoint's single-view result was "
         f"{p['policies']['single_view']['macro_f1']:.6f}, a change of {p['policies']['single_view']['macro_f1'] - baseline_trained_f1:+.6f}. "
         f"Eight-view scoring changed validation macro F1 by {p['macro_f1_gain']:+.6f}. "
@@ -210,6 +216,11 @@ def report(root, frozen):
         "Historical split membership overlaps the scope of previous LeafCheck evaluations. This study froze its own architecture, "
         "checkpoint, and policy before computing regional test predictions. Very small classes and unknown specimen IDs limit per-class conclusions. "
         "The release blends controlled and field photos from multiple regions. An independently labeled Western New York field collection is needed for local generalization claims.",
+        "",
+        *[f"The lowest-accuracy recorded source with at least 30 test photos was `{item['source']}` at "
+          f"{item['correct']}/{item['test_support']} correct ({item['accuracy']:.2%}). "
+          f"That source covers {item['represented_classes']} labels. Crop and condition mix also differ across sources."
+          for item in sorted((item for item in source_results if item["test_support"] >= 30), key=lambda item: item["accuracy"])[:1]],
         "", "[Experiment results](experiments.csv) · [Per-class test results](test_per_class.csv) · "
         "[Test confusion matrix](figures/test_confusion_matrix.png) · [Training history](../final/history.csv) · "
         "[Inference verification](../final/inference_verification.json) · [Blight validation comparison](blight_validation_comparison.csv) · "
