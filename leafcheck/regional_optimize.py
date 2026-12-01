@@ -97,7 +97,9 @@ def candidate_config(root, name, base, recipe, anchor):
     if path.exists():
         return read(path)
     overrides = {"capture_mix": {"augmentation": "dihedral_capture_mixed"}, "weight030": {"class_weight_power": .30}}
-    config = {**base, **overrides[recipe["trial"]], "experiment": f"regional125-{name}", "hypothesis": recipe["hypothesis"],
+    parent = read(anchor / "config.json")
+    inherited = {key: parent[key] for key in ("augmentation", "class_weight_power", "label_smoothing")}
+    config = {**base, **inherited, **overrides[recipe["trial"]], "experiment": f"regional125-{name}", "hypothesis": recipe["hypothesis"],
               "initial_checkpoint": {"path": str(anchor / "model.pt"), "sha256": sha256(anchor / "model.pt")}}
     atomic_json(path, config)
     return config

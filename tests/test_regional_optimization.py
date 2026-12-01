@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 import torch
 
 from leafcheck.preprocessing import PREPROCESSING_VERSION, prepare_batch
-from leafcheck.regional_optimize import compare, summarize_health, wait_for_recharge
+from leafcheck.regional_optimize import candidate_config, compare, summarize_health, wait_for_recharge
 from leafcheck.regional_release_check import freeze_study
 from leafcheck.regional_workflow import wait_for_trial
 
@@ -90,6 +90,20 @@ class RegionalOptimizationTests(unittest.TestCase):
             self.assertTrue(wait_for_recharge(Path("/fixture"), 1000, notice, 200))
         notice.assert_called_once_with()
         self.assertEqual(sleep.call_count, 2)
+
+    def test_next_trial_inherits_promoted_augmentation(self):
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            (root / "configs").mkdir()
+            anchor = root / "parent"
+            anchor.mkdir()
+            (anchor / "model.pt").write_bytes(b"fixture")
+            parent = {"augmentation": "dihedral_capture_mixed", "class_weight_power": .5, "label_smoothing": 0.}
+            (anchor / "config.json").write_text(json.dumps(parent))
+            base = {**parent, "augmentation": "dihedral_capture", "seed": 937}
+            result = candidate_config(root, "weight030937", base, {"trial": "weight030", "hypothesis": "fixture"}, anchor)
+            self.assertEqual(result["augmentation"], "dihedral_capture_mixed")
+            self.assertEqual(result["class_weight_power"], .30)
 
 
 if __name__ == "__main__":
