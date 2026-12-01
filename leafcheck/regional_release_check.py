@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import statistics
 import subprocess
 import sys
 import time
@@ -159,14 +160,17 @@ def verify_api(root, artifact, reference, port):
                     raise ValueError("Demo photo does not match registration")
                 standalone = model.predict(image)
                 mime = "image/png" if image.suffix.lower() == ".png" else "image/jpeg"
+                sent = time.perf_counter()
                 prediction = request(base, "/api/predict", content, mime)["models"]["regional125"]
+                round_trip = (time.perf_counter() - sent) * 1000
                 if prediction["label"] != standalone["label"] or list(prediction["class_scores"]) != model.classes:
                     raise ValueError("Upload label order differs from standalone inference")
                 error = max(abs(val - standalone["class_scores"][key]) for key, val in prediction["class_scores"].items())
                 if error > 1e-5:
                     raise ValueError(f"Upload score mismatch: {error}")
                 receipt.append({"file": str(image), "role": role, "reference": expected, "prediction": prediction["label"],
-                                "top_score": prediction["score"], "latency_ms": prediction["elapsed_ms"], "max_score_difference": error})
+                                "top_score": prediction["score"], "latency_ms": prediction["elapsed_ms"],
+                                "comparison_http_round_trip_ms": round_trip, "max_score_difference": error})
             with ThreadPoolExecutor(max_workers=3) as pool:
                 repeated = list(pool.map(lambda _: request(base, "/api/predict", sample.read_bytes())["models"]["regional125"], range(6)))
             if not all(row["label"] == receipt[0]["prediction"] and row["score"] == receipt[0]["top_score"] for row in repeated):
@@ -181,6 +185,7 @@ def verify_api(root, artifact, reference, port):
             result = {"verified_utc": utc_now(), "artifact": str(artifact), "checkpoint_sha256": regional["checkpoint_sha256"],
                       "app_revision": status["app_revision"], "ready_models": [key for key, value in status["models"].items() if value["ready"]],
                       "cases": receipt, "parallel_repeated_calls": len(repeated), "invalid_http_status": 400, "invalid_error": message,
+                      "median_comparison_http_round_trip_ms": statistics.median(row["comparison_http_round_trip_ms"] for row in receipt),
                       "unsupported_synthetic_probes": nonplant_probes(artifact)}
         finally:
             if server.poll() is None:
@@ -238,6 +243,7 @@ def main():
     lines = ["# Regional LeafCheck demonstration readiness", "", f"Verified checkpoint `{api['checkpoint_sha256']}` and app revision `{api['app_revision']}`.", "",
              f"The local HTTP upload endpoint matched all 125 ordered standalone scores on {len(api['cases'])} cases, including EXIF, grayscale and alpha tests. "
              f"All {api['parallel_repeated_calls']} repeated concurrent calls agreed. Invalid bytes returned HTTP {api['invalid_http_status']}.",
+             f"Median loopback round trip for the complete comparison was {api['median_comparison_http_round_trip_ms']:.1f} ms on this Mac.",
              f"Result-independent validation fixtures produced {sum(row['reference'] == row['prediction'] for row in scored)}/{len(scored)} correct top labels. These are functional examples and are part of development validation."]
     if field:
         lines.extend(["", "## Separate Portuguese vineyard field confirmation", ""])

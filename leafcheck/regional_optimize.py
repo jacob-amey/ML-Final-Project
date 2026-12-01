@@ -186,6 +186,9 @@ def publish_candidate(root, name, anchor, decision, result):
 
 
 def run(root, previous, lock, hours, maximum_trials):
+    if (root / "delivery_freeze.json").exists():
+        log("This study already has a delivery freeze. Use its release check or register a new study with an independent confirmation.")
+        return
     parent = previous / "final"
     original = previous.parent / "model-study" / "final"
     plan = read(root / "protocol.json")
