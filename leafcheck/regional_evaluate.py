@@ -9,7 +9,7 @@ import time
 import numpy as np
 import torch
 
-from .common import atomic_json, metrics_from_matrix, sha256, utc_now, write_csv
+from .common import atomic_json, better, metrics_from_matrix, sha256, utc_now, write_csv
 from .data import PixelCache, build_cache
 from .inference import Predictor
 from .preprocessing import image_tensor
@@ -96,23 +96,15 @@ def frequency_rule(training, evaluation, classes):
     return {**metrics_from_matrix(matrix, classes), "predicted_class": classes[majority]}
 
 
-def freeze_study(root, frozen, winner):
-    artifact = root / "final"
-    if winner is None:
-        raise FileNotFoundError("The regional freeze does not exist")
-    artifact.mkdir(exist_ok=True)
-    if read(winner / "status.json")["state"] != "complete":
-        raise ValueError("Selection requires a completed training run")
-    checkpoint_path = winner / "best_model.pt"
+def compare_policies(root, frozen, run):
+    checkpoint_path = run / "best_model.pt"
     dev = device_for("auto")
     predictor = Predictor(checkpoint_path, device=str(dev))
     if predictor.metadata["dataset_fingerprint"] != frozen["fingerprint"]:
         raise ValueError("Selected checkpoint is from a different release")
-    config = read(winner / "config.json")
+    config = read(run / "config.json")
     cache_dir = directory(root / "cache", frozen, config["input_size"])
     val = PixelCache("val", config["input_size"], frozen, directory=cache_dir)
-    training = PixelCache("train", config["input_size"], frozen, directory=cache_dir)
-    atomic_json(artifact / "validation_baseline_metrics.json", frequency_rule(training, val, frozen["classes"]))
     results, predictions = {}, {}
     for policy in ("single_view", "d4_probability_mean"):
         results[policy], predictions[policy] = scored(predictor, policy, val, frozen, config["validation_batch_size"])
@@ -124,22 +116,53 @@ def freeze_study(root, frozen, winner):
     timing = latency(cpu_predictor, benchmark_file)
     gain = results["d4_probability_mean"]["macro_f1"] - single["macro_f1"]
     policy = "d4_probability_mean" if gain >= MIN_D4_GAIN and timing["policies"]["d4_probability_mean"]["p95_ms"] <= CPU_P95_LIMIT_MS else "single_view"
-    atomic_json(artifact / "validation_policy_comparison.json", {"policies": results, "macro_f1_gain": gain, "selected": policy,
-                "minimum_gain": MIN_D4_GAIN, "cpu_p95_limit_ms": CPU_P95_LIMIT_MS, "latency": timing})
-    write_csv(artifact / "validation_predictions.csv", predictions[policy])
-    atomic_json(artifact / "validation_metrics.json", results[policy])
+    return {"policies": results, "macro_f1_gain": gain, "selected": policy,
+            "minimum_gain": MIN_D4_GAIN, "cpu_p95_limit_ms": CPU_P95_LIMIT_MS, "latency": timing}, predictions[policy]
+
+
+def freeze_study(root, frozen, nominated):
+    artifact = root / "final"
+    if nominated is None:
+        raise FileNotFoundError("The regional freeze does not exist")
+    candidates = [run for run in (root / "experiments").iterdir()
+                  if run.name in {"v2-baseline", "v2-targeted"}
+                  and (run / "status.json").exists() and read(run / "status.json")["state"] == "complete"]
+    if nominated not in candidates:
+        raise ValueError("Selection requires a completed training run")
+    artifact.mkdir(exist_ok=True)
+    summaries = {}
+    winner, winner_metrics, selected_predictions = None, None, None
+    for run in sorted(candidates):
+        results, predictions = compare_policies(root, frozen, run)
+        summaries[run.name] = results
+        metrics = results["policies"][results["selected"]]
+        if better(metrics, winner_metrics):
+            winner, winner_metrics, selected_predictions = run, metrics, predictions
+    selected = summaries[winner.name]
+    policy = selected["selected"]
+    print(f"Validation selected {winner.name} with {policy} at macro F1 {winner_metrics['macro_f1']:.6f}", flush=True)
+    atomic_json(artifact / "validation_policy_comparison.json", {
+        **selected, "initial_single_view_nomination": nominated.name, "candidate_policies": summaries,
+    })
+    write_csv(artifact / "validation_predictions.csv", selected_predictions)
+    atomic_json(artifact / "validation_metrics.json", winner_metrics)
     for item in ("class_to_idx.json", "preprocessing.json", "config.json", "environment.json", "history.csv"):
         shutil.copy2(winner / item, artifact / item)
     for source, dest in (("best_model.pt", "model.pt"), ("last.pt", "last.pt")):
         temporary = artifact / f".{dest}.copy"
         shutil.copy2(winner / source, temporary)
         temporary.replace(artifact / dest)
+    size = read(artifact / "config.json")["input_size"]
+    cache_dir = directory(root / "cache", frozen, size)
+    training = PixelCache("train", size, frozen, directory=cache_dir)
+    validation = PixelCache("val", size, frozen, directory=cache_dir)
+    atomic_json(artifact / "validation_baseline_metrics.json", frequency_rule(training, validation, frozen["classes"]))
     payload = {
-        "model_version": predictor.metadata["model_version"], "run": winner.name, "frozen_utc": utc_now(),
+        "model_version": "leafcheck125-regional-v1", "run": winner.name, "frozen_utc": utc_now(),
         "dataset_fingerprint": frozen["fingerprint"], "checkpoint_sha256": sha256(artifact / "model.pt"),
         "resume_sha256": sha256(artifact / "last.pt"), "class_map_sha256": sha256(artifact / "class_to_idx.json"),
         "preprocessing_sha256": sha256(artifact / "preprocessing.json"), "inference_policy": {"name": policy},
-        "deployment_validation": {key: results[policy][key] for key in ("accuracy", "macro_f1", "loss", "sample_count", "correct")},
+        "deployment_validation": {key: winner_metrics[key] for key in ("accuracy", "macro_f1", "loss", "sample_count", "correct")},
         "selection_threshold": None, "calibration": None,
     }
     atomic_json(artifact / "freeze.json", payload)
