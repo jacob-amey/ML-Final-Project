@@ -45,3 +45,17 @@ LEAFCHECK_REGIONAL_ARTIFACT="$previous/final" \
 ```
 
 Open [LeafCheck](http://127.0.0.1:8777). The Regional Custom CNN card displays the recipe and the checkpoint prefix in Model Details. Its guesses cover 125 inherited labels. The model can give high scores to unsupported inputs, including unknown conditions on familiar crops. For single-image inference use `.venv/bin/python -m leafcheck.inference --artifact "$previous/final" /absolute/path/to/photo.jpg`.
+
+## Completed regional optimization round
+
+Four five-epoch continuations finished in 51.6 measured training minutes. The declared validation rule retained `capture_quality`, checkpoint `63ebd4ede4cfbff1aefe7a3a30c8ac1dd8f0d86e6a1d73b1d56feb4ac7acce6c`. The selection was frozen before the new vineyard confirmation opened.
+
+| Recipe | Clean validation macro F1 | Simulated-capture macro F1 |
+|---|---:|---:|
+| Retained capture-quality checkpoint | 0.745298 | 0.471050 |
+| Matched continuation control | 0.737954 | 0.475637 |
+| Label smoothing | 0.737073 | 0.463381 |
+| Wider capture degradation | 0.732678 | 0.472265 |
+| Milder class weighting | 0.734928 | 0.472918 |
+
+The retained model correctly classified 3 of 72 supported vineyard photos, with macro F1 0.060606 over the three represented labels. The original regional checkpoint scored 7 of 72 and macro F1 0.119658. The retained model named the wrong crop in 56 of 72 photos. Two of the 24 unsupported-condition photos received scores at or above 0.90. This one-region result documents an important generalization limit. The local demo matched every standalone score across 21 upload cases, including five independently chosen vineyard photos. A vineyard Esca photo was visibly misclassified as bean rust in the browser, in agreement with the standalone and HTTP outputs. The finished study folder contains the freeze, the raw predictions, and the browser and application receipts.
