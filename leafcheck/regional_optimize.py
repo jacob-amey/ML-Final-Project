@@ -183,6 +183,12 @@ def save_report(root, state, results, summaries, measurements):
              "| Validation metric | Original | Current champion | Change |", "|---|---:|---:|---:|"]
     for key in (*METRICS, "healthy_unhealthy_accuracy"):
         lines.append(f"| {key.replace('_', ' ')} | {baseline[key]:.6f} | {champion[key]:.6f} | {champion[key] - baseline[key]:+.6f} |")
+    earlier_stress, current_stress = (results[key]["stress_mean_macro_f1"] for key in ("original", state["champion"]))
+    lines.append(f"| mean simulated-capture macro F1 | {earlier_stress:.6f} | {current_stress:.6f} | {current_stress-earlier_stress:+.6f} |")
+    lines.extend(["", "| CPU model performance | Original | Current champion | Change |", "|---|---:|---:|---:|"])
+    for key in ("p95_ms", "sequential_images_per_second", "model_bytes", "parameters"):
+        start, end = (measurements[name][key] for name in ("original", state["champion"]))
+        lines.append(f"| {key.replace('_', ' ')} | {start:,.2f} | {end:,.2f} | {end-start:+,.2f} |")
     lines.extend(["", f"Original model **{results['original']['checkpoint_sha256']}**.",
                   f"Current model **{results[state['champion']]['checkpoint_sha256']}** in `{state['artifact']}`.",
                   f"Current warm CPU p95 **{measurements[state['champion']]['p95_ms']:.2f} ms** on four threads. Model bytes **{measurements[state['champion']]['model_bytes']:,}**. Parameters **{measurements[state['champion']]['parameters']:,}**.",
@@ -194,6 +200,9 @@ def save_report(root, state, results, summaries, measurements):
     minutes = sum(row["training_seconds"] or 0 for row in rows) / 60
     lines.extend(["", f"Completed **{sum(row['trial'] in results for row in rows)}** trials and recorded **{minutes:.1f}** minutes of trial training.",
                   "", "[Experiment history](state.json) · [Trial metrics](experiments.csv) · [Class reports and confusion matrices](analysis) · [Latency and size](benchmarks.json) · [Weakness register](weaknesses.json)", ""])
+    lines.append("[Regional dataset audit](../model-study/reports/dataset_audit.md). Source summaries describe different label mixtures and do not isolate the effect of image source.")
+    if (root / "DEMO_READINESS.md").exists():
+        lines.append("\n[Final independent confirmation and app check](DEMO_READINESS.md)")
     (root / "OPTIMIZATION_REPORT.md").write_text("\n".join(lines))
 
 

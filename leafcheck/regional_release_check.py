@@ -142,6 +142,16 @@ def verify_api(root, artifact, reference, port, label="final"):
                 raise ValueError("Server did not load the requested frozen regional CNN")
             cases = [(row["role"], Path(row["image"]), row["label"], row["sha256"])
                      for row in manifest["examples"]]
+            if label == "final" and (root / "field_results.json").exists():
+                field = root / "field"
+                with (field / "manifest.csv").open(newline="") as stream:
+                    rows = sorted(csv.DictReader(stream), key=lambda row: row["sha256"])
+                by_class = {}
+                for row in rows:
+                    if row["status"] == "included":
+                        by_class.setdefault(row["class_name"], row)
+                cases.extend(("field_functional_fixture", field / row["path"], name, row["sha256"])
+                             for name, row in by_class.items())
             fixtures = root / "demo_fixtures"
             fixtures.mkdir(exist_ok=True)
             sample = cases[0][1]
@@ -247,7 +257,7 @@ def main():
     api = verify_api(root, artifact, anchor, options.port, label)
     api_file = "demo_preflight_api_verification.json" if options.app_only else "demo_api_verification.json"
     atomic_json(root / api_file, api)
-    scored = [row for row in api["cases"] if row["reference"] is not None]
+    scored = [row for row in api["cases"] if row["role"] == "grouped_validation_functional_fixture"]
     lines = ["# Regional LeafCheck demonstration readiness", "", f"Verified checkpoint `{api['checkpoint_sha256']}` and app revision `{api['app_revision']}`.", "",
              f"The local HTTP upload endpoint matched all 125 ordered standalone scores on {len(api['cases'])} cases, including EXIF, grayscale and alpha tests. "
              f"All {api['parallel_repeated_calls']} repeated concurrent calls agreed. Invalid bytes returned HTTP {api['invalid_http_status']}.",
@@ -259,6 +269,8 @@ def main():
             lines.append(f"- {name} classified {row['correct']}/{row['support']} supported field images correctly. Macro F1 over three represented labels was {row['macro_f1_represented']:.4f}. "
                          f"Of {row['unsupported_support']} images from unsupported diagnoses, {row['unsupported_high_score_count_at_0.9']} produced top scores at or above 0.9.")
         lines.extend(["", "[Publisher record](https://zenodo.org/records/17343474) · [Matched field scores](field_results.json)"])
+        field_replays = sum(row["role"] == "field_functional_fixture" for row in api["cases"])
+        lines.append(f"The upload replay includes {field_replays} field fixtures selected by file checksum across the supported and unsupported folders.")
     elif not options.app_only:
         lines.extend(["", "The independent vineyard intake is pending. The frozen artifact can be evaluated once the screened cohort is ready."])
     lines.extend(["", f"[Recorded uploads]({api_file}) · [Result-independent demo membership](demo_manifest.json)", ""])
