@@ -15,6 +15,8 @@ from leafcheck.preprocessing import PREPROCESSING_VERSION, prepare_batch
 from leafcheck.regional_optimize import candidate_config, compare, summarize_health, wait_for_recharge
 from leafcheck.regional_release_check import freeze_study
 from leafcheck.regional_workflow import wait_for_trial
+from leafcheck.scoring import PredictionScores
+from leafcheck.train import regional_group_weights
 
 
 RULES = {"minimum_clean_gain": .003, "minimum_stress_gain": .008, "maximum_clean_loss": .002,
@@ -27,6 +29,34 @@ def trial(macro, accuracy=.92, crop=.96, stress=.47):
 
 
 class RegionalOptimizationTests(unittest.TestCase):
+    def test_orientation_subset_averages_probabilities_in_registered_order(self):
+        class CornerModel(torch.nn.Module):
+            def forward(self, image):
+                return image[:, 0, 0, :2]
+
+        model = CornerModel().eval()
+        image = torch.arange(4, dtype=torch.float32).reshape(1, 1, 2, 2)
+        mirror = image.flip(-1)
+        two = [model(view).softmax(1) for view in (image, mirror)]
+        eight = [model(torch.rot90(view, k, (-2, -1))).softmax(1) for view in (image, mirror) for k in range(4)]
+        for policy, expected in [({"name": "d4_subset_probability_mean", "views": [0, 4]}, two),
+                                 ({"name": "d4_probability_mean"}, eight),
+                                 ({"name": "d4_probability_mean", "batch_views": True}, eight)]:
+            torch.testing.assert_close(PredictionScores(model, policy)(image).exp(), torch.stack(expected).mean(0))
+        for invalid in ([], [0, 0], [8], [True]):
+            with self.assertRaisesRegex(ValueError, "distinct indices"):
+                PredictionScores(model, {"name": "d4_subset_probability_mean", "views": invalid})
+
+    def test_repeat_view_weights_preserve_class_mass_and_ignore_source_buckets(self):
+        rows = [{"image_id": str(i), "group_id": "grp_repeat" if i < 6 else "grp_publisher",
+                 "class_name": "one" if i < 7 else "two",
+                 "source": "retained88" if i < 6 else "another_source"} for i in range(12)]
+        labels = [0] * 7 + [1] * 5
+        weights = regional_group_weights(rows, labels, rows)
+        self.assertAlmostEqual(float(sum(weights[:7])), 7.0, places=5)
+        self.assertLess(float(weights[0]), float(weights[6]))
+        self.assertEqual(weights[7:].tolist(), [1.0] * 5)
+
     def test_promotion_requires_practical_and_paired_evidence(self):
         root = Path("/regional-fixture")
         reference = trial(.74)

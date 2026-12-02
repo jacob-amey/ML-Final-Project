@@ -1,6 +1,7 @@
 """Development training: this module only opens the training and validation splits."""
 
 import argparse
+from collections import Counter
 import json
 import math
 from pathlib import Path
@@ -13,7 +14,7 @@ import torch
 from torch import nn
 from .common import (ROOT, RUNS, atomic_checkpoint, atomic_json, better, environment,
                      metrics_from_matrix, seed_everything, sha256, update_matrix, utc_now, write_csv)
-from .data import PixelCache, cache_path, release
+from .data import PixelCache, cache_path, release, split_rows
 from .feature_style import forward_style
 from .model import LeafCNN
 from .preprocessing import prepare_batch
@@ -23,6 +24,20 @@ def device_for(name):
     if name == "auto":
         name = "mps" if torch.backends.mps.is_available() else "cpu"
     return torch.device(name)
+
+
+def regional_group_weights(rows, label_indices, manifest_rows):
+    """Reduce repeated base views while preserving the effective weight of every label."""
+    source = {row["image_id"]: row["source"] for row in manifest_rows}
+    # The retained training lineage has specimen/near-duplicate clusters. Other
+    # regional sources may use one group ID for a complete publisher collection.
+    groups = [(row["group_id"], row["class_name"]) if source[row["image_id"]] == "retained88"
+              and row["group_id"].startswith("grp_") else None for row in rows]
+    counts = Counter(group for group in groups if group is not None)
+    factors = np.asarray([(min(1., (3 / counts[group]) ** .35) if group is not None else 1.)
+                          for group in groups], dtype=np.float32)
+    labels = np.asarray(label_indices)
+    return (factors * (np.bincount(labels)[labels] / np.bincount(labels, weights=factors)[labels])).astype(np.float32)
 
 
 def cpu_state(model):
@@ -103,6 +118,11 @@ def train(config, run_dir, resume=False, max_updates=None):
     spec = json.loads((cache / "preprocessing.json").read_text())
     train_data = PixelCache("train", size, frozen, directory=cache)
     validation = PixelCache("val", size, frozen, directory=cache)
+    group_weights = None
+    if config.get("regional_group_balance", False):
+        if not regional:
+            raise ValueError("Regional group weights require the regional manifest")
+        group_weights = regional_group_weights(train_data.rows, train_data.labels, split_rows("train", frozen["root"]))
     expected = frozen.get("split_counts", {"train": 59008, "val": 16836})
     assert len(train_data) == expected["train"] and len(validation) == expected["val"]
     if regional:
@@ -111,6 +131,8 @@ def train(config, run_dir, resume=False, max_updates=None):
         from .training_addition import PairedTrainingAddition
 
         train_data = PairedTrainingAddition(train_data, config["training_addition"], frozen, size, config["seed"])
+    if group_weights is not None:
+        group_weights = torch.from_numpy(np.pad(group_weights, (0, len(train_data) - len(group_weights)), constant_values=1.)).to(device)
     seed_everything(config["seed"])
     model_config = config["model"]
     assert model_config.get("num_classes", 177) == class_count
@@ -217,7 +239,10 @@ def train(config, run_dir, resume=False, max_updates=None):
             else:
                 logits = model(inputs)
             targets = labels.to(device)
-            loss = loss_fn(logits, targets).mean()
+            losses = loss_fn(logits, targets)
+            if group_weights is not None:
+                losses = losses * group_weights[torch.from_numpy(indices).to(device)]
+            loss = losses.mean()
             if same_crop is not None:
                 loss = loss + crop_loss_weight * crop_marginal_loss(logits, targets, same_crop).mean()
             if not torch.isfinite(loss).item():
