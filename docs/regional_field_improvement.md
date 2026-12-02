@@ -23,6 +23,7 @@ cd "/Users/jacobamey/Desktop/Brockport_Class/ML-Final-Project"
 regional="$HOME/Desktop/Regional CNN"
 study="$regional/model-field-improvement-v1"
 .venv/bin/python -m leafcheck.regional_field_improvement "$study" "$regional/model-refinement-v1"
+.venv/bin/python -m leafcheck.regional_field_summary "$study" "$regional/model-refinement-v1"
 .venv/bin/python -m leafcheck.regional_view_screen --study "$study" --artifact "$regional/model-refinement-v1/final" --batch-latency
 .venv/bin/python -m leafcheck.regional_view_screen --study "$study" --artifact "$regional/model-refinement-v1/final" --upload-latency
 ```

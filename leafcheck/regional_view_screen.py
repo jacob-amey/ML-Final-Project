@@ -69,7 +69,7 @@ def score(directory, artifact, options):
                 "scores_sha256": sha256(directory / "view_scores.npz")})
 
 
-def score_batch_latency(directory, artifact):
+def score_batch_latency(directory, artifact, candidate_size=None):
     from .preprocessing import image_tensor
 
     torch.set_num_threads(4)
@@ -81,27 +81,34 @@ def score_batch_latency(directory, artifact):
         raise ValueError('The timing fixture bytes changed')
     reference = predictor.scoring_model
     candidate = PredictionScores(predictor.model, {**predictor.policy, 'batch_views': True}).eval()
+    reference_spec = predictor.spec
+    candidate_spec = {**reference_spec, 'input_size': candidate_size} if candidate_size else reference_spec
     timings = {'reference': [], 'batched': []}
     max_difference = 0.
     same_labels = True
     with torch.inference_mode():
         for path in paths:
             image = image_tensor(path, predictor.spec, 'cpu')
-            old, new = reference(image).softmax(1), candidate(image).softmax(1)
+            new_image = image_tensor(path, candidate_spec, 'cpu') if candidate_size else image
+            old, new = reference(image).softmax(1), candidate(new_image).softmax(1)
             max_difference = max(max_difference, (old - new).abs().max().item())
             same_labels &= old.argmax(1).item() == new.argmax(1).item()
-        policies = [('reference', reference), ('batched', candidate)]
+        policies = [('reference', reference, reference_spec), ('batched', candidate, candidate_spec)]
         for repeat in range(5):
             for index, path in enumerate(paths):
-                for name, policy in policies if (index + repeat) % 2 else reversed(policies):
+                for name, policy, spec in policies if (index + repeat) % 2 else reversed(policies):
                     predictor.scoring_model = policy
+                    predictor.spec = spec
                     timings[name].append(predictor.predict(path)['elapsed_ms'])
     result = {name: {'calls': len(times), 'p50_ms': float(np.median(times)), 'p95_ms': float(np.percentile(times, 95))}
               for name, times in timings.items()}
     reduction = 1 - result['batched']['p95_ms'] / result['reference']['p95_ms']
-    atomic_json(directory / 'batched_view_implementation.json', {
+    report = directory / ('resolution_latency.json' if candidate_size else 'batched_view_implementation.json')
+    atomic_json(report, {
         'checkpoint_sha256': model_id, 'demo_manifest_sha256': sha256(directory / 'demo_manifest.json'),
         'threads': torch.get_num_threads(), 'results': result, 'p95_reduction': reduction,
+        'reference_input_size': reference_spec['input_size'], 'candidate_input_size': candidate_spec['input_size'],
+        'latency_gate_passed': reduction >= .15,
         'max_abs_score_error': max_difference, 'all_top_labels_match': same_labels,
         'screen_passed': reduction >= .15 and max_difference <= 1e-5 and same_labels,
         'scope': 'Warm single-photo CPU file decode and inference on registered development fixtures.'})

@@ -157,8 +157,12 @@ def verify_api(root, artifact, reference, port, label="final"):
             sample = cases[0][1]
             with Image.open(sample) as original:
                 exif = Image.Exif(); exif[274] = 6
+                transparent = original.convert("RGBA")
+                alpha = Image.new("L", original.size, 255)
+                alpha.paste(0, (0, 0, max(1, original.width // 8), original.height))
+                transparent.putalpha(alpha)
                 artifacts = (("rotated_exif.jpg", original.convert("RGB"), {"exif": exif}),
-                             ("grayscale.png", original.convert("L"), {}), ("alpha.png", original.convert("RGBA"), {}),
+                             ("grayscale.png", original.convert("L"), {}), ("alpha_transparent.png", transparent, {}),
                              ("nonplant_gray.png", Image.new("RGB", (224, 224), (128, 128, 128)), {}))
                 for filename, image, options in artifacts:
                     path = fixtures / filename
