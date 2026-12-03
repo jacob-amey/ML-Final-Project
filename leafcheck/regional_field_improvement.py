@@ -15,7 +15,7 @@ from .regional_workflow import experiment, log
 from .train import device_for
 
 
-VALIDATION = ('correct', 'sample_count', 'accuracy', 'macro_f1', 'wrong_crop', 'high_confidence_errors', 'brier', 'nll')
+VALIDATION = ('correct', 'sample_count', 'accuracy', 'macro_f1', 'wrong_crop', 'same_crop_wrong_condition', 'high_confidence_errors', 'brier', 'nll')
 
 
 def startup(study, previous, protocol):
@@ -32,14 +32,21 @@ def startup(study, previous, protocol):
             'max_epochs': spec['epochs'], 'min_epochs': spec['epochs'], 'patience': spec['epochs'],
             'initial_checkpoint': {'path': str(weights), 'sha256': protocol['incumbent_sha256']},
             'augmentation': spec['augmentation']}
-    common_addition = {'manifest': str(overlay), 'sha256': sha256(overlay)}
+    previous_control = protocol.get('matched_control_study')
+    manifest_path = Path(previous_control) / 'overlay.json' if previous_control else overlay
+    if sha256(manifest_path) != sha256(overlay):
+        raise ValueError('The matched control did not use the registered training overlay')
+    common_addition = {'manifest': str(manifest_path), 'sha256': sha256(overlay)}
     recipes = []
-    for name, arm, grouped in (('matched_control', 'matched_repeat', False), ('field_added', 'new_field', False),
-                               ('bounded_group_weights', 'matched_repeat', True)):
+    candidates = [('matched_control', 'matched_repeat', {}), ('field_added', 'new_field', {}),
+                  ('bounded_group_weights', 'matched_repeat', {'regional_group_balance': True}),
+                  ('frozen_batchnorm', 'matched_repeat', {'freeze_batchnorm_statistics': True}),
+                  ('crop_auxiliary', 'matched_repeat', {'crop_loss_weight': .12})]
+    for name, arm, update in candidates:
         if name not in protocol['arms']:
             continue
         recipe = {**base, 'experiment': name, 'training_addition': {**common_addition, 'arm': arm},
-                  'regional_group_balance': grouped}
+                  'regional_group_balance': False, **update}
         path = study / 'configs' / f'{name}.json'
         if path.exists() and read(path) != recipe:
             raise ValueError(f'Registered configuration changed for {name}')
@@ -73,6 +80,9 @@ def run(study, previous, hours, lock):
     reference = read(reference_dir / 'metrics.json')
     if reference['checkpoint_sha256'] != protocol['incumbent_sha256']:
         raise ValueError('Saved validation reference does not match the incumbent')
+    if ('incumbent_scores_sha256' in protocol
+            and sha256(reference_dir / 'clean.npy') != protocol['incumbent_scores_sha256']):
+        raise ValueError('The registered incumbent validation score array changed')
     deadline = time.time() + 3600 * hours
     try:
         for name, config in recipes:
@@ -80,15 +90,21 @@ def run(study, previous, hours, lock):
                 continue
             state.update(status='active', current=name, updated_utc=utc_now())
             atomic_json(path, state)
-            while True:
-                if not wait_for_recharge(study, deadline, lambda: log(f'{name} waiting for AC recharge'), 900):
-                    state.update(status='interrupted', stop_reason='time or resource limit', updated_utc=utc_now())
-                    atomic_json(path, state)
-                    return
-                workflow = {'run_states': {}}
-                directory = experiment(workflow, study, config, name, lock, deadline - 180, lambda: resource_guard(study))
-                if workflow.get('interruption') != 'battery charge below 18 percent':
-                    break
+            if name == 'matched_control' and protocol.get('matched_control_study'):
+                old = Path(protocol['matched_control_study'])
+                directory = old / 'experiments/matched_control'
+                scores = old / 'scores/matched_control'
+                if (read(directory / 'config.json') != config
+                        or sha256(directory / 'best_model.pt') != protocol['matched_control_checkpoint_sha256']
+                        or sha256(scores / 'clean.npy') != protocol['matched_control_scores_sha256']):
+                    raise ValueError('The completed matched control changed')
+                current_link = study / 'scores' / name
+                if not current_link.exists():
+                    current_link.symlink_to(scores, target_is_directory=True)
+                if current_link.resolve() != scores.resolve():
+                    raise ValueError('Unexpected matched-control score source')
+            else:
+                directory = run_trial(study, name, config, deadline, lock)
             if directory is None:
                 state.update(status='interrupted', stop_reason='registered training did not complete', updated_utc=utc_now())
                 atomic_json(path, state)
@@ -102,7 +118,8 @@ def run(study, previous, hours, lock):
             control = read(study / 'scores' / control_name / 'metrics.json')
             interval = paired_interval(validation, stress, study / 'scores' / control_name, study / 'scores' / name, ('clean',))
             clean_gain = clean['accuracy'] - reference['clean']['accuracy']
-            clean_gate = clean_gain >= protocol['gates']['clean_accuracy_delta'] and clean['macro_f1'] >= reference['clean']['macro_f1']
+            macro_gain = clean['macro_f1'] - reference['clean']['macro_f1']
+            clean_gate = clean_gain >= protocol['gates']['clean_accuracy_delta'] and macro_gain >= protocol['gates'].get('clean_macro_f1_delta', 0.)
             state['results'][name] = {'checkpoint_sha256': result['checkpoint_sha256'], 'training_status': status,
                                       'validation': {key: clean[key] for key in VALIDATION}, 'stress_f1': result['stress_mean_macro_f1'],
                                       'clean_gate_passed': clean_gate, 'comparison': control_name,
@@ -128,6 +145,15 @@ def run(study, previous, hours, lock):
                  release='incumbent retained')
     atomic_json(path, state)
     log(state['stop_reason'])
+
+
+def run_trial(study, name, config, deadline, lock):
+    while wait_for_recharge(study, deadline, lambda: log(f'{name} waiting for AC recharge'), 900):
+        workflow = {'run_states': {}}
+        directory = experiment(workflow, study, config, name, lock, deadline - 180, lambda: resource_guard(study))
+        if workflow.get('interruption') != 'battery charge below 18 percent':
+            return directory
+    return None
 
 
 def main():

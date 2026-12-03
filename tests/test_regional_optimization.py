@@ -16,7 +16,7 @@ from leafcheck.regional_optimize import candidate_config, compare, summarize_hea
 from leafcheck.regional_release_check import freeze_study
 from leafcheck.regional_workflow import wait_for_trial
 from leafcheck.scoring import PredictionScores
-from leafcheck.train import regional_group_weights
+from leafcheck.train import regional_group_weights, training_mode
 
 
 RULES = {"minimum_clean_gain": .003, "minimum_stress_gain": .008, "maximum_clean_loss": .002,
@@ -29,6 +29,21 @@ def trial(macro, accuracy=.92, crop=.96, stress=.47):
 
 
 class RegionalOptimizationTests(unittest.TestCase):
+    def test_frozen_batchnorm_preserves_buffers_and_updates_affine_gradients(self):
+        norm = torch.nn.BatchNorm2d(2)
+        dropout = torch.nn.Dropout()
+        model = torch.nn.Sequential(norm, dropout)
+        training_mode(model, freeze_batchnorm_statistics=True)
+        before = norm.running_mean.clone()
+        model(torch.ones(3, 2, 4, 4)).sum().backward()
+        torch.testing.assert_close(norm.running_mean, before)
+        self.assertEqual(norm.num_batches_tracked.item(), 0)
+        self.assertIsNotNone(norm.weight.grad)
+        self.assertTrue(dropout.training)
+        training_mode(model)
+        model(torch.ones(3, 2, 4, 4))
+        self.assertEqual(norm.num_batches_tracked.item(), 1)
+
     def test_orientation_subset_averages_probabilities_in_registered_order(self):
         class CornerModel(torch.nn.Module):
             def forward(self, image):

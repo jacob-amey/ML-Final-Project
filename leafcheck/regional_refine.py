@@ -174,7 +174,7 @@ def macro_weighted(actual, predicted, weights, classes=125):
     return np.divide(2 * tp, denominator, out=np.zeros(classes), where=denominator > 0).mean()
 
 
-def paired_interval(cache, stress, original_dir, candidate_dir, variants):
+def paired_interval(cache, stress, original_dir, candidate_dir, variants, confidence=.90):
     rng = np.random.default_rng(2347)
     predictions = []
     all_groups = sorted({r["group_id"] for r in cache.rows})
@@ -191,7 +191,8 @@ def paired_interval(cache, stress, original_dir, candidate_dir, variants):
         weights = np.bincount(rng.integers(0, len(all_groups), len(all_groups)), minlength=len(all_groups))
         gains.append(np.mean([macro_weighted(a, b, weights[g]) - macro_weighted(a, c, weights[g])
                               for a, c, b, g in predictions]))
-    return np.percentile(gains, [5, 95]).tolist()
+    tail = 100 * (1 - confidence) / 2
+    return np.percentile(gains, [tail, 100 - tail]).tolist()
 
 
 def calibration(root, cache, selected):

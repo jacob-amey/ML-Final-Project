@@ -65,6 +65,15 @@ def crop_marginal_loss(logits, targets, same_crop):
     return torch.logsumexp(logits, dim=1) - torch.logsumexp(same_crop_logits, dim=1)
 
 
+def training_mode(model, freeze_batchnorm_statistics=False):
+    model.train()
+    if freeze_batchnorm_statistics:
+        # Preserve the reference running statistics. Affine weights still receive gradients.
+        for layer in model.modules():
+            if isinstance(layer, nn.BatchNorm2d):
+                layer.eval()
+
+
 @torch.inference_mode()
 def evaluate(model, cache, spec, device, classes, batch_size=256, keep_predictions=False):
     model.eval()
@@ -131,6 +140,9 @@ def train(config, run_dir, resume=False, max_updates=None):
         from .training_addition import PairedTrainingAddition
 
         train_data = PairedTrainingAddition(train_data, config["training_addition"], frozen, size, config["seed"])
+    freeze_batchnorm = config.get("freeze_batchnorm_statistics", False)
+    if type(freeze_batchnorm) is not bool or (freeze_batchnorm and not config.get("initial_checkpoint")):
+        raise ValueError("Freezing batch normalization requires a project-trained initial checkpoint")
     if group_weights is not None:
         group_weights = torch.from_numpy(np.pad(group_weights, (0, len(train_data) - len(group_weights)), constant_values=1.)).to(device)
     seed_everything(config["seed"])
@@ -226,7 +238,8 @@ def train(config, run_dir, resume=False, max_updates=None):
             break
         epoch_started = time.perf_counter()
         order = np.random.default_rng(config["seed"] + current_epoch * 100003).permutation(len(train_data))
-        model.train(); maximum_gradient = 0.0
+        training_mode(model, freeze_batchnorm)
+        maximum_gradient = 0.0
         for batch in range(next_batch, batches):
             indices = order[batch * batch_size:(batch + 1) * batch_size]
             raw, labels = train_data.batch(indices)
