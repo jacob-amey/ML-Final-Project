@@ -87,11 +87,16 @@ def main():
 
         def do_POST(self):
             request = urlsplit(self.path)
-            if request.path != "/api/predict":
+            regional = request.path == "/api/predict/regional"
+            if request.path != "/api/predict" and not regional:
                 return self.send_json({"error": "Unknown endpoint."}, 404)
             crop_values = parse_qs(request.query, keep_blank_values=True).get("crop", [])
+            if regional and crop_values:
+                return self.send_json({"error": "The Regional CNN uses automatic crop classification."}, 400)
             if crop_values and crop_values != ["potato"]:
                 return self.send_json({"error": "Crop context must be potato, or omitted for automatic mode."}, 400)
+            if regional and "regional125" not in comparison.adapters:
+                return self.send_json({"error": "The Regional CNN is unavailable. Check its model bundle and restart LeafCheck."}, 503)
             crop = crop_values[0] if crop_values else None
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -109,6 +114,11 @@ def main():
                             return self.send_json({"error": "Choose a JPEG or PNG image."}, 415)
                         if source.width * source.height > MAX_PIXELS:
                             return self.send_json({"error": PIXEL_LIMIT_MESSAGE}, 413)
+                        if regional:
+                            # The frozen Regional CNN runtime decodes the original bytes and applies its own
+                            # EXIF and RGB preprocessing. This avoids lossless staging and other models.
+                            result = comparison.adapters["regional125"].predict(BytesIO(raw))
+                            return self.send_json({"source": "live", "models": {"regional125": result}})
                         source.seek(0)
                         source.load()
                         image = ImageOps.exif_transpose(source).convert("RGB")

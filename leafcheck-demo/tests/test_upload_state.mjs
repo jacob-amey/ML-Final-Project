@@ -5,7 +5,7 @@ import { createContext, runInContext } from 'node:vm';
 
 const script = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
 
-function harness() {
+function harness(regionalResult) {
   const elements = new Map();
   const pending = new Map();
   const revoked = new Set();
@@ -29,9 +29,16 @@ function harness() {
   const context = createContext({ document: { querySelector: element, querySelectorAll: () => [] },
     Image: TestImage, URL: { createObjectURL: (file) => `blob:${file.name}`, revokeObjectURL: (url) => revoked.add(url) },
     AbortController, setTimeout, clearTimeout,
-    fetch: (path) => { requests.push(path); throw new Error('Unexpected upload'); } });
+    fetch: (path) => {
+      requests.push(path);
+      if (path === '/api/predict/regional' && regionalResult) {
+        return Promise.resolve({ ok: true, json: async () => ({ source: 'live', models: { regional125: regionalResult } }) });
+      }
+      throw new Error('Unexpected upload');
+    } });
   assert.match(script, /\ninit\(\);\s*$/);
   runInContext(script.replace(/\ninit\(\);\s*$/, ''), context);
+  if (regionalResult) runInContext(`MODELS.push({key: 'regional125'}); state.models.regional125 = {ready: true};`, context);
   const state = runInContext(`
     for (const { key } of MODELS) cards[key] = $('#card-' + key);
     state.models.final177 = { ready: true };
@@ -126,4 +133,21 @@ test('an uncertain result still displays the top crop, condition, score and alte
   assert.match(card, /Tomato · late blight/);
   app.renderSummary({models: {final177: result}});
   assert.match(app.element('#comparison-summary').innerHTML, /low-scoring guess/);
+});
+
+test('Regional-only upload retains the guess and intentionally skips other models', async () => {
+  const app = harness({ label: 'rice__leaf_blast', score: .42, elapsed_ms: 30,
+    score_interpretation: 'Uncalibrated model scores', class_scores: {rice__leaf_blast: .42, rice__healthy: .35, rice__hispa: .23} });
+  const upload = app.accept('leaf.jpg');
+  assert.equal(app.element('#regional-button').disabled, true);
+  app.resolve('leaf.jpg');
+  await upload;
+  assert.equal(app.element('#regional-button').disabled, false);
+  await app.compare(true);
+  assert.deepEqual(app.requests, ['/api/predict/regional']);
+  assert.match(app.element('#card-regional125/.model-result').innerHTML, /Leaf blast/);
+  assert.match(app.element('#card-regional125/.model-result').innerHTML, /Rice · healthy/);
+  assert.match(app.element('#card-final177/.model-result').innerHTML, /Skipped for this upload/);
+  assert.match(app.element('#results-context').textContent, /Fresh Regional CNN prediction/);
+  assert.equal(app.element('#export-button').disabled, false);
 });

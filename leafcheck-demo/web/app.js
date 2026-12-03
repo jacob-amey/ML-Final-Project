@@ -68,6 +68,8 @@ function readyCount() {
 function updateControls() {
   const openingPhoto = state.pendingUpload !== null;
   $('#compare-button').disabled = openingPhoto || state.busy || !state.selected || !state.connected || readyCount() === 0;
+  $('#regional-button').hidden = !state.models.regional125?.ready;
+  $('#regional-button').disabled = openingPhoto || state.busy || !state.selected || !state.connected || !state.models.regional125?.ready;
   $('#crop-context').disabled = openingPhoto || !state.selected || !state.connected;
   $('#compare-label').textContent = openingPhoto ? 'Opening your photo…' : state.busy ? 'Comparing your leaf…' : 'Run comparison';
   $('#export-button').disabled = openingPhoto || state.busy || !state.results;
@@ -140,7 +142,7 @@ function renderPrediction(key, prediction) {
     <div class="score-line"><strong class="score-value">${percent(score)}</strong><span>model score</span></div>
     <meter min="0" max="1" value="${score}" aria-label="Top prediction score"></meter>
     ${uncertain ? '<p class="prediction-note">The top score fell below the suggestion cutoff. Check the other matches below.</p>' : ''}
-    ${key === 'regional125' ? `<p class="prediction-note">${escapeHTML(prediction.score_interpretation)} Unfamiliar plants, conditions, and other objects can still receive a high score.</p>` : ''}
+    ${key === 'regional125' ? `<p class="prediction-note">${escapeHTML(prediction.score_interpretation)} Unfamiliar plants, conditions, and other objects can still receive a high score. For an unclear guess, retake the photo with one affected leaf in focus.</p>` : ''}
     <div class="scores"><div class="scores-heading"><span>CLASS SCORES</span><span>${entries.length > 3 ? `TOP 3 OF ${entries.length}` : `ALL ${entries.length} CLASSES`}</span></div>
     ${entries.slice(0, 3).map(([name, value]) => `<div class="score-row"><div><span class="class-label" title="${escapeHTML(name)}">${escapeHTML(prettyLabel(name))}</span><span class="class-value">${percent(value)}</span></div><meter min="0" max="1" value="${clampScore(value)}" aria-label="${escapeHTML(name)} score"></meter></div>`).join('')}</div>`;
   cards[key].querySelector('.model-time').textContent = `Live prediction · ${Math.round(prediction.elapsed_ms)} ms`;
@@ -315,8 +317,9 @@ async function acceptFile(file) {
   }
 }
 
-async function compare() {
-  if (state.pendingUpload !== null || state.busy || !state.selected || !state.connected || !readyCount()) return;
+async function compare(regionalOnly = false) {
+  const available = regionalOnly ? state.models.regional125?.ready : readyCount() > 0;
+  if (state.pendingUpload !== null || state.busy || !state.selected || !state.connected || !available) return;
   const revision = state.revision;
   const selected = state.selected;
   const crop = $('#crop-context').value;
@@ -326,20 +329,25 @@ async function compare() {
   const timer = setTimeout(() => state.controller?.abort(), 90000);
   message();
   updateControls();
-  for (const { key } of MODELS) placeholder(key, 'Reading your leaf…', 'Running the saved model on this Mac.');
-  $('#results-context').textContent = 'Running your saved models…';
+  const requested = regionalOnly ? ['regional125'] : MODELS.map(({ key }) => key);
+  for (const { key } of MODELS) {
+    if (requested.includes(key)) placeholder(key, 'Reading your leaf…', 'Running the saved model on this Mac.');
+    else placeholder(key, 'Skipped for this upload', 'Run the comparison to include this model.');
+  }
+  $('#results-context').textContent = regionalOnly ? 'Running the Regional CNN…' : 'Running your saved models…';
   try {
     const body = selected.file || await (await fetch(selected.example.image)).blob();
-    const endpoint = crop === 'potato' ? '/api/predict?crop=potato' : '/api/predict';
+    const endpoint = regionalOnly ? '/api/predict/regional' : crop === 'potato' ? '/api/predict?crop=potato' : '/api/predict';
     const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': body.type || 'image/jpeg' }, body, signal: state.controller.signal });
     const results = await response.json();
     if (!response.ok) throw new Error(results.error || 'The comparison could not finish.');
     if (revision !== state.revision) return;
     state.results = { ...results, image_name: selected.name, predicted_at: new Date().toISOString() };
-    for (const { key } of MODELS) renderPrediction(key, results.models[key]);
-    renderSummary(results);
-    $('#results-context').textContent = 'Fresh predictions · Processed on this Mac';
-    if (MODELS.some(({ key }) => results.models[key]?.error || !results.models[key])) message('Some models could not finish. Available predictions are shown; the other cards explain the issue.');
+    for (const key of requested) renderPrediction(key, results.models[key]);
+    if (regionalOnly) summary('Regional CNN only', 'The Regional CNN ranked the supported crop and condition labels. Run the comparison to see the other models.');
+    else renderSummary(results);
+    $('#results-context').textContent = regionalOnly ? 'Fresh Regional CNN prediction · Processed on this Mac' : 'Fresh predictions · Processed on this Mac';
+    if (requested.some(key => results.models[key]?.error || !results.models[key])) message('Some models could not finish. Available predictions are shown; the other cards explain the issue.');
   } catch (error) {
     if (revision !== state.revision) return;
     for (const { key } of MODELS) placeholder(key, 'Comparison interrupted', 'Try again, or restart the launcher if the app has stopped.');
@@ -440,7 +448,8 @@ function init() {
   for (const type of ['dragenter', 'dragover']) $('#drop-zone').addEventListener(type, (event) => { event.preventDefault(); $('#drop-zone').classList.add('dragging'); });
   $('#drop-zone').addEventListener('dragleave', (event) => { if (!$('#drop-zone').contains(event.relatedTarget)) $('#drop-zone').classList.remove('dragging'); });
   $('#drop-zone').addEventListener('drop', (event) => { event.preventDefault(); $('#drop-zone').classList.remove('dragging'); acceptFile(event.dataTransfer.files[0]); });
-  $('#compare-button').addEventListener('click', compare);
+  $('#compare-button').addEventListener('click', () => compare());
+  $('#regional-button').addEventListener('click', () => compare(true));
   $('#coverage-crop').addEventListener('change', showCoveredConditions);
   $('#crop-context').addEventListener('change', () => {
     invalidateResults();
