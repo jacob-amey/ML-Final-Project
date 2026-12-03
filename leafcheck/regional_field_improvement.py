@@ -76,6 +76,7 @@ def run(study, previous, hours, lock):
     stress = stress_indices(validation)
     reference_dir = study / 'scores' / 'incumbent'
     if not reference_dir.exists():
+        reference_dir.parent.mkdir(parents=True, exist_ok=True)
         reference_dir.symlink_to(previous / 'scores/capture_quality', target_is_directory=True)
     reference = read(reference_dir / 'metrics.json')
     if reference['checkpoint_sha256'] != protocol['incumbent_sha256']:
