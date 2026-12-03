@@ -92,7 +92,7 @@ def verify(url, artifact, registered, output, repetitions):
             decoded = ImageOps.exif_transpose(raw).convert('RGB')
         decode = (time.perf_counter() - t) * 1000
         t = time.perf_counter()
-        decoded.save(BytesIO(), format='PNG', compress_level=1)
+        decoded.save(BytesIO(), format='PNG', compress_level=0)
         stages.append({'file': str(path), 'role': role, 'decode_ms': decode, 'lossless_encode_ms': (time.perf_counter()-t)*1000})
     by_mode = {}
     for mode in endpoint:
