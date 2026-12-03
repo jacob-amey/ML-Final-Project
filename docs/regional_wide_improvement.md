@@ -22,7 +22,9 @@ New collections found additional limitations. The Long wheat archive already has
 
 The 98-photo diagnostic membership was hashed before scoring. All 125 outputs were eligible. The incumbent predicted 13/98 correctly with 0.245535 macro F1 across the four represented labels. It scored 11/86 on Dhan-Shomadhan and 2/12 on Sultana. It chose the wrong crop 36 times and the right crop with the wrong condition 49 times. On this sample, cucumber healthy was 0/8 and rice sheath blight was 7/53. These are source-specific results on inherited annotations, with 98 photos and two publisher groups. The study has zero eligible independent calibration groups and zero independent confirmation groups. Under 25% paired disagreement, the proposed 5-point accuracy improvement would need roughly 380 independent one-outcome units for the expected lower 95% bound to clear zero, or roughly 777 for 80% power under a normal approximation. A collection with clustered photos needs its own design and power estimate.
 
-The live app reproduced a correctly labeled rice brown-spot photo, a rice sheath-blight photo guessed as rice brown spot at 99.8%, and a healthy cucumber photo guessed as soybean downy mildew at 78.6%. These original bytes were uploaded through the browser. The backend and standalone inference agreed on the top label, class order and all 125 scores, with zero maximum score difference on the three replays. The study stores `browser_field_replay.json` and the publisher IDs. The agreement places these errors in model behavior on these diagnostic photos. Their diagnoses remain inherited source evidence.
+Restricting clean validation to the same four reference labels and leaving all 125 predictions eligible, the incumbent achieved 169/232 correct and 0.789551 macro F1 across the represented labels. The two-label clean rice slice was 95/144 and the two-label clean cucumber slice was 74/88. The corresponding field rows were 11/86 and 2/12. The gap persists with reference label scope held constant. Background, framing, source annotation and class proportions still differ. See `matched_label_domain_gap.json`.
+
+The live app reproduced a correctly labeled rice brown-spot photo, a rice sheath-blight photo guessed as rice brown spot at 99.8%, and a healthy cucumber photo guessed as soybean downy mildew at 78.6%. These original bytes were uploaded through the browser. The backend and standalone inference agreed on the top label, class order and all 125 scores, with zero maximum score difference on the three replays. The study stores `browser_field_replay.json` and the publisher IDs. The agreement places these errors in model behavior on these diagnostic photos. Their diagnoses remain inherited source evidence. A separate synthetic non-plant PNG received wheat brown rust at 82.4%. This is a supported-file behavior check outside the 125-class task.
 
 ## Registered experiments and gates
 
@@ -31,6 +33,53 @@ The first study uses the exact five-epoch matched continuation reference. Two ne
 The exact clean gate requires 31 additional correct predictions and at least +0.003 macro F1 across all 125 labels. For crops with at least 150 validation images, the preregistered loss cap is two accuracy percentage points. Across labels with fewer than 20 validation images, the floor is no more than 0.01 mean F1 loss. Paired development intervals resample recorded groups. The independent release gates require +5 accuracy percentage points, +0.02 represented-label macro F1, and a positive lower 95% group-resampled accuracy bound on the new confirmation cohort. Failure gates require at most 568 wrong-crop and 144 wrong high-score validation predictions relative to the incumbent, as well as lower Brier score and no worse log loss or error at matched coverage. Independent confirmation and calibration require separate new cohorts before any model promotion.
 
 The artifact and manifests live below `/Users/jacobamey/Desktop/Regional CNN`. The `model-wide-improvement-v3` directory contains the protocol, adjudicated intake, paired results, full-class and source tables, and application checks. The `model-wide-data-v3` directory holds the sealed multisource overlay and matched data-screen protocol. The base release and preserved model bundles are unchanged. Binary artifacts and downloaded originals stay in local storage.
+
+## Five-epoch paired comparisons
+
+All rows below use the same 15,497 validation photos and all 125 labels. The completed training runs saved five epochs and 2,375 optimizer updates each. Their selected checkpoints reloaded, and the scores below use the same eight-view inference policy.
+
+| Model | Correct | Accuracy | Macro F1 | Wrong crop | Right crop, wrong condition | Wrong at score ≥0.90 |
+|---|---:|---:|---:|---:|---:|---:|
+| Deployed `capture_quality` | 14,290 | 92.2114% | 0.745298 | 632 | 575 | 161 |
+| Matched continuation control | 14,196 | 91.6048% | 0.737592 | 668 | 633 | 171 |
+| Frozen BatchNorm statistics | 14,234 | 91.8500% | 0.738161 | 656 | 607 | 177 |
+| Crop auxiliary loss | 14,196 | 91.6048% | 0.736728 | 666 | 635 | 173 |
+
+The selected BatchNorm checkpoint kept all 36 running buffers identical to the parent and changed all 12 normalization scale tensors. It recovered 38 clean predictions from continuation control and increased macro F1 by 0.000569. Its group-paired 90% interval versus control was [−0.006424, +0.009034]. Versus the incumbent it lost 56 correct guesses. The 95% group-paired accuracy interval was [−0.644, −0.131] percentage points. Clean class F1 improved on 32 labels and declined on 64. The three models still missed the same five zero-recall labels, with supports from two to nine.
+
+The crop-loss arm recovered two wrong-crop errors from the matched control while adding two wrong-condition errors. It did worse than the incumbent on both error types. Crop-loss scored 16/98 on the field diagnostic, compared with 13/98 for the incumbent and 12/98 for frozen BatchNorm. Most of that gain came from more rice brown-spot matches. It made 20 high-score mistakes on those photos, compared with 12 for the incumbent. Both new arms missed the clean and reliability gates. The paired records include 6,446 clean validation groups and provide all per-class results and source-level accuracy, represented-label F1 and error counts.
+
+A historical grouped calibration fit selected temperature 1.07. On 10,406 photos from disjoint recorded groups, Brier changed from 0.109862 to 0.109716, log loss from 0.286160 to 0.281712, and incorrect ≥0.90 guesses from 104 to 90. Coverage-matched errors were equal or lower. This diagnostic supports testing calibration on new field groups. The deployed temperature remains 1.0.
+
+## Three-epoch matched data screen
+
+Both arms completed 1,422 optimizer updates. The data arm incorporated all 92 eligible additions per epoch. Both selected epoch two, reloaded it successfully, and were rescored under the same eight-view policy. These rows use the same 15,497 clean validation images and all 125 outputs as the preceding table.
+
+| Model | Correct | Accuracy | Clean macro F1 | Wrong crop | Right crop, wrong condition | Wrong at score ≥0.90 | Field diagnostic |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Deployed `capture_quality` | 14,290 | 92.2114% | 0.745298 | 632 | 575 | 161 | 13/98 |
+| Class-matched base repeats | 14,277 | 92.1275% | 0.741233 | 631 | 589 | 166 | 14/98 |
+| Reviewed multisource overlay | 14,278 | 92.1340% | 0.741445 | 630 | 589 | 167 | 14/98 |
+
+The added data yielded one additional correct clean prediction and +0.000212 macro F1 relative to its own control. The paired 90% group interval for that F1 change was [−0.002324, +0.001316]. Both matched arms got the same numbers correct from each diagnostic publisher, with 12/86 on rice and 2/12 on cucumber. The overlay arm had 18 incorrect scores ≥0.90 on those same photos against 17 for its matched control and 12 for the incumbent. The overlay missed the registered screen threshold. Its clean Brier score was 0.113760 against the incumbent's 0.113325, and its log loss was 0.291094 against 0.290616. It preserved the crop and low-support guardrails while missing the absolute accuracy, macro F1 and confidence gates.
+
+Three intervention hypotheses completed under this study. The paired results give no material gain for continuing these same recipes. The remaining data limit is a broader set of verified capture groups for both fitting and independent field confirmation. Those roles require separate membership and coverage beyond healthy-only additions. The release decision retains the original checkpoint with all 125 labels. The stopping decision reflects the available field data and measured trials.
+
+## Application performance and release
+
+The **Run Regional CNN only** button sends the original bytes to the frozen model runtime. It returns the best crop and condition, its raw score, alternatives and retake guidance. The five-model comparison remains available. An independently timed adjustment uses uncompressed temporary PNGs in the comparison route. These PNGs retain lossless oriented RGB pixels. The trade-off is larger temporary files. For the 12-megapixel timing fixtures, they occupied about 36 MB and were removed at the end of each comparison.
+
+| Paired check | Reference p95 | Candidate p95 | Decision |
+|---|---:|---:|---|
+| Full five-model upload, legacy app versus optimized staging | 1,050.17 ms | 835.71 ms | 20.4% faster. Kept the new staging. |
+| Current five-model upload versus opt-in Regional-only upload | 839.57 ms | 77.79 ms | Both modes verified. Each processes the scope shown in the app. |
+| Standalone CPU inference, sequential versus batched eight-view scoring | 52.49 ms | 31.79 ms | 39.4% faster in the standalone experiment. Live bundle keeps its original scoring runtime. |
+
+The paired HTTP benchmarks each made 76 timed requests per mode over 19 fixtures on the same Mac after warmup, with training idle. The set includes four 12-megapixel derivatives of registered development originals for timing. Legacy and optimized comparison returned identical Regional scores and matching top labels and class order for every model. Both optimized upload modes returned the same 125 ordered Regional scores as standalone inference with zero observed maximum difference. The standalone batch experiment used four CPU threads and 60 calls per policy. Its maximum score difference was 4.47 × 10⁻⁷, inside the 10⁻⁵ tolerance.
+
+The browser checked real field file selection and result display, comparison and Regional-only views, EXIF JPEG, grayscale and transparent PNG, repeated uploads, and rejection of a corrupt JPEG. A separate API replay verified MPO frame zero with zero score difference in both modes. The pipeline suite passed 11 tests, the live existing model/API suite passed 11 tests and the browser-state unit suite passed seven tests. The live suite emitted Core ML pipe cleanup warnings in its intentional missing-model check. The final app revision was `c189ce4cacb7575e` with five models ready and the original Regional checkpoint verified.
+
+The release decisions are recorded in `model-wide-improvement-v3/release_decision.json`. Clean accuracy and macro F1 did not reach the improvement gate. Wrong-crop and high-score failure reductions and score reliability missed their goals. Independent confirmation is pending eligible disjoint field groups. The software speed and parity checks passed. The Regional checkpoint, class mapping, temperature and preprocessing used by the live app match the existing release.
 
 ## Reproduce or resume
 
@@ -53,3 +102,21 @@ LEAFCHECK_REGIONAL_ARTIFACT="$regional/model-refinement-v1/final" \
 ```
 
 Open [LeafCheck](http://127.0.0.1:8765). Choose **Run Regional CNN only** for a quicker guess and alternatives, or **Run comparison** for all five models. The earlier comparison path is still available and uses the same Regional model. An explicit `LEAFCHECK_REGIONAL_ARTIFACT` path restores the incumbent after an experimental override. A top model score describes the ranking across supported classes. The application shows the best guess even when it suggests a retake.
+
+To reproduce the diagnostic and check both live upload routes, leave the server running and use the matching originals and model package. The upload verification includes four phone-size timing fixtures derived from development originals.
+
+```sh
+.venv/bin/python -m scripts.score_regional_field_development \
+  "$study/intake/field_development" "$regional/model-refinement-v1/final" incumbent "$study/field_scores"
+
+.venv/bin/python -m leafcheck.inference --artifact "$regional/model-refinement-v1/final" \
+  "$study/field_upload_fixtures/rice-brown-spot-correct.jpg"
+
+.venv/bin/python -m scripts.verify_regional_upload_modes \
+  --url http://127.0.0.1:8765 --artifact "$regional/model-refinement-v1/final" \
+  --fixtures "$regional/model-field-improvement-v1/demo_manifest.json" --output "$study"
+
+.venv/bin/python -m unittest tests.test_regional_optimization tests.test_regional_pipeline
+LEAFCHECK_TEST_URL=http://127.0.0.1:8765 .venv/bin/python leafcheck-demo/tests/test_final_model.py
+node --test leafcheck-demo/tests/test_upload_state.mjs
+```
