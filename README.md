@@ -10,7 +10,9 @@ The separate [125-label regional study](docs/regional_optimization.md) has its
 own grouped release, resumable experiment queue, and optional comparison card.
 The [latest Regional CNN study](docs/regional_wide_improvement.md) documents the
 selected checkpoint, matched trials, new field diagnostics, and how to launch
-the faster **Run Regional CNN only** upload mode.
+the faster **Run Regional CNN only** upload mode. The [Regional-only delivery guide](docs/regional_delivery.md) and
+[verification receipt](docs/regional_delivery_verification.json) cover the
+standalone package and batched runtime.
 
 The comparison app in
 `leafcheck-demo/` is tracked as ordinary source in this repository. It began as

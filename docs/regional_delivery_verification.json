@@ -1,0 +1,194 @@
+{
+  "branch": "regional",
+  "initial_revision": "6054e673966ac3b597362b5e6d473389d2834e23",
+  "package": {
+    "filename": "LeafCheck-Regional-v1.zip",
+    "checkpoint_sha256": "63ebd4ede4cfbff1aefe7a3a30c8ac1dd8f0d86e6a1d73b1d56feb4ac7acce6c",
+    "source_revision": "753285cb8a15f7bd64dc0a03a9a722398c213a65",
+    "dataset_fingerprint": "ec982b7cd5b299e0ce4b636119cdffd66dfdddbc1eba35fd92552ccffa92b7ae",
+    "inference_policy": {
+      "name": "d4_probability_mean",
+      "temperature": 1.0,
+      "batch_views": true
+    },
+    "archive_sha256": "127b8cf5eec8dea3fb364cc99dd3b68db3960afa94195bfa4d10a05fc607a70e",
+    "manifest_entries": 26,
+    "fresh_extraction_verified_entries": 26,
+    "launched_with": "./Launch LeafCheck.command --regional-only --port 0",
+    "app_revision": "1d707815317a18d1",
+    "dependency_install": "fresh venv from bundled lock, using cached wheels"
+  },
+  "clean_validation": {
+    "n": 15497,
+    "correct": 14290,
+    "accuracy": 0.9221139575401691,
+    "macro_f1": 0.7452983219520792,
+    "precision": 0.77120237166013,
+    "recall": 0.7403212539743262,
+    "wrong_crop": 632,
+    "wrong_condition": 575,
+    "high_wrong": 161,
+    "top3": 15117,
+    "zero_recall": 5,
+    "nll": 0.29061614503268174,
+    "brier": 0.11332464319712723
+  },
+  "score_parity": {
+    "num_ordered_labels": 125,
+    "api_cases": 8,
+    "packaged_api_vs_standalone_max": 0.0,
+    "sequential_vs_batched_max": 4.470348358154297e-07,
+    "concurrent_replays": 6,
+    "tolerance": 1e-05,
+    "error_http_status": {
+      "corrupt": 400,
+      "unsupported_gif": 415,
+      "crop_override": 400,
+      "pixel_limit": 413,
+      "size_limit_header": 413,
+      "missing": 503,
+      "incompatible": 503,
+      "wrong-checkpoint": 503
+    }
+  },
+  "browser": {
+    "readiness": "Regional CNN ready on this Mac",
+    "checked_models": [
+      "regional125"
+    ],
+    "cases": [
+      {
+        "file": "rice-brown-spot-correct.jpg",
+        "prediction": "rice__brown_spot",
+        "display": "43.9%",
+        "preview": true,
+        "alternatives": 3,
+        "uncalibrated_score_copy": true
+      },
+      {
+        "file": "cucumber-healthy-wrong-crop.jpg",
+        "prediction": "soybean__downy_mildew",
+        "display": "78.6%",
+        "reference": "cucumber__healthy"
+      },
+      {
+        "file": "synthetic corrupt.jpg",
+        "visible_error": "This image could not be opened. Try another JPEG or PNG."
+      }
+    ]
+  },
+  "speed": {
+    "same_regional_endpoint": true,
+    "threads": 4,
+    "fixtures": 19,
+    "timings": {
+      "sequential": {
+        "standalone": {
+          "p50_ms": 49.14245899999514,
+          "p95_ms": 95.10713759809732,
+          "n": 95
+        },
+        "http": {
+          "p50_ms": 43.27333299443126,
+          "p95_ms": 89.52663309464697,
+          "n": 95
+        }
+      },
+      "batched": {
+        "standalone": {
+          "p50_ms": 27.355958009138703,
+          "p95_ms": 72.22761609009467,
+          "n": 95
+        },
+        "http": {
+          "p50_ms": 28.320625016931444,
+          "p95_ms": 74.99155419063754,
+          "n": 95
+        }
+      }
+    },
+    "p95_relative_reduction": {
+      "standalone": 0.2405657670477549,
+      "http": 0.16235480327561336
+    },
+    "gate_passed": true
+  },
+  "field_development": {
+    "checkpoint_sha256": "63ebd4ede4cfbff1aefe7a3a30c8ac1dd8f0d86e6a1d73b1d56feb4ac7acce6c",
+    "membership_sha256": "9c2b9f4c71de05f1f25400e1a157d61826299fb7f47b489e7dc469efbc722796",
+    "scope": "Previously registered development only, known crop is an oracle diagnostic",
+    "all": {
+      "n": 98,
+      "groups": 2,
+      "automatic_correct": 13,
+      "right_crop_wrong_condition": 49,
+      "wrong_crop": 36,
+      "known_crop_correct": 28,
+      "truth_support": {
+        "cucumber__bacterial_wilt": 4,
+        "cucumber__healthy": 8,
+        "rice__brown_spot": 33,
+        "rice__sheath_blight": 53
+      }
+    },
+    "by_source": {
+      "dhan_shomadhan": {
+        "n": 86,
+        "groups": 1,
+        "automatic_correct": 11,
+        "right_crop_wrong_condition": 48,
+        "wrong_crop": 27,
+        "known_crop_correct": 24,
+        "truth_support": {
+          "rice__brown_spot": 33,
+          "rice__sheath_blight": 53
+        }
+      },
+      "sultana_cucumber": {
+        "n": 12,
+        "groups": 1,
+        "automatic_correct": 2,
+        "right_crop_wrong_condition": 1,
+        "wrong_crop": 9,
+        "known_crop_correct": 4,
+        "truth_support": {
+          "cucumber__bacterial_wilt": 4,
+          "cucumber__healthy": 8
+        }
+      }
+    }
+  },
+  "new_intake": {
+    "source": "https://data.mendeley.com/datasets/86s4jzj2m4/3",
+    "catalog_target_counts": {
+      "blast": 1326,
+      "brownspot": 2178,
+      "healthy": 1575,
+      "sheathblight": 1722
+    },
+    "counts": {
+      "downloaded": 16,
+      "raw_matches": 0,
+      "pixel_matches": 0,
+      "with_capture_timestamp": 0,
+      "publisher_groups": 1,
+      "admitted": 0
+    },
+    "remaining_checks": [
+      "perceptual overlap against all protected and prior cohorts",
+      "independent plant/site/session identity",
+      "verify lesion and exact label on each used specimen"
+    ]
+  },
+  "decision": {
+    "runtime": "ship batched Regional-only local package, preserve sequential working rollback",
+    "model": "retain existing capture_quality classifier and fixed 125 labels",
+    "new_training_started": false,
+    "eligible_new_calibration_groups": 0,
+    "eligible_new_confirmation_groups": 0,
+    "protected_cohorts_opened": false,
+    "reason": "New rice sample is a single publisher with no verified individual groups. No broad matched training overlay or independent field confirmation cohort qualified.",
+    "course_scope": "locally verified Regional extension; official scope and recipient access pending"
+  },
+  "local_evidence_directory": "~/Desktop/Regional CNN/model-regional-delivery-v1"
+}
