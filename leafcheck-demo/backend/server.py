@@ -17,6 +17,7 @@ import warnings
 import webbrowser
 
 from PIL import Image, ImageOps, UnidentifiedImageError
+import torch
 from models import DEMO_ROOT, ModelComparison
 
 WEB_ROOT = (DEMO_ROOT / "web").resolve()
@@ -50,7 +51,27 @@ def main():
     parser = argparse.ArgumentParser(description="Run LeafCheck on this Mac.")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--open-browser", action="store_true")
+    parser.add_argument("--regional-only", action="store_true", help="Start only the pinned Regional CNN.")
+    parser.add_argument("--regional-checkpoint-sha256", help="Expected weights hash for an explicitly supplied Regional artifact.")
     args = parser.parse_args()
+    regional_artifact = None
+    regional_sha256 = args.regional_checkpoint_sha256
+    revision = APP_REVISION
+    if args.regional_only:
+        regional_artifact = regional_study or DEMO_ROOT / "models/regional"
+        if not regional_study and not regional_sha256:
+            try:
+                regional_sha256 = json.loads((DEMO_ROOT / "models/regional_model.json").read_text())["checkpoint_sha256"]
+            except (OSError, ValueError, KeyError):
+                parser.error("Provide a Regional bundle or set LEAFCHECK_REGIONAL_ARTIFACT and --regional-checkpoint-sha256.")
+        if not isinstance(regional_sha256, str) or len(regional_sha256) != 64 or any(c not in "0123456789abcdef" for c in regional_sha256):
+            parser.error("--regional-checkpoint-sha256 must identify the expected Regional weights.")
+        artifact_manifest = Path(regional_artifact).expanduser() / "artifact.json"
+        manifest_bytes = artifact_manifest.read_bytes() if artifact_manifest.is_file() else b""
+        revision = hashlib.sha256(APP_REVISION.encode() + b"regional-only" + regional_sha256.encode() + manifest_bytes).hexdigest()[:16]
+        torch.set_num_threads(4)
+    elif regional_sha256:
+        parser.error("--regional-checkpoint-sha256 requires --regional-only.")
     comparison = None
 
     class Handler(SimpleHTTPRequestHandler):
@@ -76,7 +97,8 @@ def main():
 
         def do_GET(self):
             if urlsplit(self.path).path == "/api/status":
-                return self.send_json({"app_id": APP_ID, "app_revision": APP_REVISION, "mode": "live", "models": comparison.metadata})
+                return self.send_json({"app_id": APP_ID, "app_revision": revision, "mode": "live",
+                                       "regional_only": args.regional_only, "models": comparison.metadata})
             requested = unquote(urlsplit(self.path).path)
             target = (WEB_ROOT / requested.lstrip("/")).resolve()
             if not target.is_relative_to(WEB_ROOT) or any(p.startswith(".") for p in Path(requested).parts):
@@ -88,6 +110,8 @@ def main():
         def do_POST(self):
             request = urlsplit(self.path)
             regional = request.path == "/api/predict/regional"
+            if args.regional_only and not regional:
+                return self.send_json({"error": "Use the Regional CNN upload endpoint."}, 404)
             if request.path != "/api/predict" and not regional:
                 return self.send_json({"error": "Unknown endpoint."}, 404)
             crop_values = parse_qs(request.query, keep_blank_values=True).get("crop", [])
@@ -141,7 +165,7 @@ def main():
             try:
                 with urlopen(f"http://127.0.0.1:{args.port}/api/status", timeout=2) as response:
                     existing = json.load(response)
-                if existing.get("app_id") == APP_ID and existing.get("app_revision") == APP_REVISION:
+                if existing.get("app_id") == APP_ID and existing.get("app_revision") == revision:
                     webbrowser.open(f"http://127.0.0.1:{args.port}")
                     print("LeafCheck is already running. Opened it in your browser.", flush=True)
                     return
@@ -154,7 +178,7 @@ def main():
     server.daemon_threads = True
     try:
         print("Loading your saved LeafCheck models…", flush=True)
-        comparison = ModelComparison()
+        comparison = ModelComparison(args.regional_only, regional_artifact, regional_sha256)
         local_url = f"http://127.0.0.1:{server.server_port}"
         print(f"LeafCheck is ready: {local_url}", flush=True)
         print("Leave this window open. Press Control-C to stop LeafCheck.", flush=True)

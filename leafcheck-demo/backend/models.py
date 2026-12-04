@@ -169,12 +169,14 @@ class CreateML:
 class RegionalCNN:
     name = "Regional Custom CNN"
 
-    def __init__(self):
-        artifact = Path(os.environ["LEAFCHECK_REGIONAL_ARTIFACT"]).expanduser().resolve()
+    def __init__(self, artifact=None, expected_sha256=None):
+        artifact = Path(artifact or os.environ["LEAFCHECK_REGIONAL_ARTIFACT"]).expanduser().resolve()
         manifest = json.loads((artifact / "artifact.json").read_text())
         if manifest["model_version"] != "leafcheck125-regional-v1":
             raise ValueError("Expected a frozen 125-class regional model")
         freeze = json.loads((artifact / "freeze.json").read_text())
+        if expected_sha256 and manifest["checkpoint_sha256"] != expected_sha256:
+            raise ValueError("Regional weights do not match the checkpoint pinned for this launch.")
         for field in ("checkpoint_sha256", "inference_policy", "dataset_fingerprint", "selected"):
             if freeze[field] != manifest[field]:
                 raise ValueError(f"Regional model {field} differs from its freeze")
@@ -199,6 +201,7 @@ class RegionalCNN:
             raise ValueError("Regional checkpoint dataset differs from its freeze")
         self.lock = threading.Lock()
         self.metadata = {**self.model.metadata, "source": "Frozen regional refinement bundle", "recipe": freeze["selected"],
+                         "regional_inference_policy": freeze["inference_policy"],
                          "preprocessing": "224 px, EXIF/RGB and bilinear aspect-preserving padding",
                          "comparison_note": "125 regional labels and a separate evaluation protocol. Model scores are not diagnoses."}
 
@@ -210,14 +213,16 @@ class RegionalCNN:
 class ModelComparison:
     model_types = (("final177", FinalCNN), ("cnn", SmallCNN), ("starter300", Starter300CNN), ("createml", CreateML))
 
-    def __init__(self):
-        if os.environ.get("LEAFCHECK_REGIONAL_ARTIFACT"):
+    def __init__(self, regional_only=False, regional_artifact=None, regional_sha256=None):
+        if regional_only:
+            self.model_types = (("regional125", RegionalCNN),)
+        elif os.environ.get("LEAFCHECK_REGIONAL_ARTIFACT"):
             self.model_types = (*self.model_types, ("regional125", RegionalCNN))
         self.adapters = {}
         self.metadata = {}
         for key, adapter in self.model_types:
             try:
-                self.adapters[key] = adapter()
+                self.adapters[key] = adapter(regional_artifact, regional_sha256) if regional_only else adapter()
                 self.metadata[key] = self.adapters[key].metadata
             except Exception as error:
                 self.metadata[key] = {"name": getattr(adapter, "name", "Apple Create ML"),

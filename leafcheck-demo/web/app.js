@@ -2,12 +2,15 @@
 
 const $ = (selector) => document.querySelector(selector);
 const MAX_UPLOAD_PIXELS = 25_000_000;
-const MODELS = [
+const COMPARISON_MODELS = [
   { key: 'final177', letter: 'F', name: 'Final Custom CNN', kicker: 'FINAL 177-CLASS MODEL', description: 'Custom architecture · trained from random weights on the full training split', classes: 177 },
   { key: 'cnn', letter: 'A', name: 'Small CNN', kicker: 'ORIGINAL EXPERIMENT', description: 'Original custom CNN · 120 training images', classes: 3 },
   { key: 'starter300', letter: 'B', name: 'Starter 300 CNN', kicker: 'SECOND EXPERIMENT', description: '300-image dataset · 210 used for training', classes: 3 },
   { key: 'createml', letter: 'C', name: 'Apple Create ML', kicker: 'APPLE CLASSIFIER', description: 'Your broader plant image classifier', classes: 177 },
 ];
+const REGIONAL_MODEL = { key: 'regional125', letter: 'R', name: 'Regional Custom CNN', kicker: 'REGIONAL MODEL',
+  description: '125 crop and condition labels', classes: 125 };
+const MODELS = [...COMPARISON_MODELS];
 const EXAMPLES = [
   { id: 'early_blight', name: 'Early blight', image: 'assets/early_blight.jpg' },
   { id: 'healthy', name: 'Healthy', image: 'assets/healthy.jpg' },
@@ -68,7 +71,7 @@ function readyCount() {
 function updateControls() {
   const openingPhoto = state.pendingUpload !== null;
   $('#compare-button').disabled = openingPhoto || state.busy || !state.selected || !state.connected || readyCount() === 0;
-  $('#regional-button').hidden = !state.models.regional125?.ready;
+  $('#regional-button').hidden = !state.regionalOnly && !state.models.regional125?.ready;
   $('#regional-button').disabled = openingPhoto || state.busy || !state.selected || !state.connected || !state.models.regional125?.ready;
   $('#crop-context').disabled = openingPhoto || !state.selected || !state.connected;
   $('#compare-label').textContent = openingPhoto ? 'Opening your photo…' : state.busy ? 'Comparing your leaf…' : 'Run comparison';
@@ -85,7 +88,7 @@ function waitingCards() {
   for (const { key } of MODELS) {
     const model = state.models[key];
     if (model && !model.ready) placeholder(key, 'Model unavailable', model.error || 'Check the saved model file and restart the app.');
-    else placeholder(key, state.selected ? 'Ready to compare' : 'Waiting for a photo', state.selected ? 'Run the comparison to get a fresh prediction.' : 'Choose a leaf photo to get started.');
+    else placeholder(key, state.selected ? 'Photo ready' : 'Waiting for a photo', state.selected ? 'Run the model to get a fresh prediction.' : 'Choose a leaf photo to get started.');
   }
 }
 
@@ -205,27 +208,27 @@ async function connect() {
     const status = await response.json();
     if (!status.app_id?.startsWith('leafcheck-local-')) throw new Error('Restart LeafCheck with the updated launcher, then refresh this page.');
     state.models = status.models;
-    if (state.models.regional125 && !cards.regional125) {
-      const info = { key: 'regional125', letter: 'R', name: 'Regional Custom CNN', kicker: 'REGIONAL MODEL',
-        description: '125 plant and condition labels', classes: 125 };
-      MODELS.push(info);
-      addModelCard(info);
-      $('#page-title').textContent = 'One image. Five models.';
-    }
-    updateCropCoverage(state.models.final177);
+    configureModels(status.regional_only === true);
+    updateCropCoverage(state.regionalOnly ? state.models.regional125 : state.models.final177);
     $('#crop-controls').hidden = !state.models.final177?.crop_context?.potato;
     if ($('#crop-controls').hidden) $('#crop-context').value = '';
-    await loadFinalExamples();
+    if (!state.regionalOnly) {
+      renderExamples();
+      await loadFinalExamples();
+    }
     state.connected = true;
     const count = readyCount();
-    $('#connection-text').textContent = `${count} of ${MODELS.length} models ready on this Mac`;
+    $('#connection-text').textContent = state.regionalOnly
+      ? (count ? 'Regional CNN ready on this Mac' : 'Regional CNN unavailable')
+      : `${count} of ${MODELS.length} models ready on this Mac`;
     $('#connection-status').classList.toggle('connected', count === MODELS.length);
     $('#connection-status').classList.toggle('offline', count !== MODELS.length);
     for (const { key, classes } of MODELS) {
       cards[key].querySelector('.class-count').textContent = `${state.models[key]?.class_count || classes} classes`;
       cards[key].querySelector('.model-ready').textContent = state.models[key]?.ready ? '● Ready' : 'Unavailable';
     }
-    message(count === MODELS.length ? '' : 'Some saved models could not load. Their cards show the reason. Available models can still make predictions.', count === 0);
+    message(count === MODELS.length ? '' : state.regionalOnly ? 'Check the Regional bundle and restart LeafCheck.'
+      : 'Some saved models could not load. Their cards show the reason. Available models can still make predictions.', count === 0);
     if (!state.results && !state.busy) waitingCards();
   } catch (error) {
     state.connected = false;
@@ -272,8 +275,8 @@ function selectImage(selection, url, description) {
   $('#file-description').textContent = description;
   for (const button of document.querySelectorAll('[data-example]')) button.setAttribute('aria-pressed', String(button.dataset.example === selection.example?.id));
   waitingCards();
-  summary('Ready for a fresh comparison', 'Each model will process this photo using the same image preparation as its training or prediction pipeline.');
-  $('#results-context').textContent = 'Your photo is ready. Run the comparison.';
+  summary('Photo ready', state.regionalOnly ? 'Run the Regional CNN to get a fresh prediction.' : 'Run the comparison to get fresh predictions.');
+  $('#results-context').textContent = 'Your photo is ready.';
   message();
   updateControls();
 }
@@ -344,15 +347,17 @@ async function compare(regionalOnly = false) {
     if (revision !== state.revision) return;
     state.results = { ...results, image_name: selected.name, predicted_at: new Date().toISOString() };
     for (const key of requested) renderPrediction(key, results.models[key]);
-    if (regionalOnly) summary('Regional CNN only', 'The Regional CNN ranked the supported crop and condition labels. Run the comparison to see the other models.');
+    if (regionalOnly) summary('Regional CNN only', state.regionalOnly ? 'The Regional CNN ranked its 125 supported labels.'
+      : 'The Regional CNN ranked the supported crop and condition labels. Run the comparison to see the other models.');
     else renderSummary(results);
     $('#results-context').textContent = regionalOnly ? 'Fresh Regional CNN prediction · Processed on this Mac' : 'Fresh predictions · Processed on this Mac';
     if (requested.some(key => results.models[key]?.error || !results.models[key])) message('Some models could not finish. Available predictions are shown; the other cards explain the issue.');
   } catch (error) {
     if (revision !== state.revision) return;
-    for (const { key } of MODELS) placeholder(key, 'Comparison interrupted', 'Try again, or restart the launcher if the app has stopped.');
-    $('#results-context').textContent = 'The comparison did not finish.';
-    summary('No complete comparison yet', 'Run the comparison again when the local models are ready.');
+    const action = regionalOnly ? 'Prediction' : 'Comparison';
+    for (const { key } of MODELS) placeholder(key, `${action} interrupted`, 'Try again, or restart the launcher if the app has stopped.');
+    $('#results-context').textContent = `${action} did not finish.`;
+    summary(`No ${action.toLowerCase()} yet`, 'Try again when the local app is ready.');
     message(error.name === 'AbortError' ? 'The comparison took too long. Restart LeafCheck and try again.' : error.name === 'TypeError' ? 'The local app stopped responding. Restart the launcher and retry the connection.' : error.message, true);
     if (error.name === 'TypeError') {
       state.connected = false;
@@ -380,7 +385,7 @@ function reset() {
   $('#drop-zone').classList.remove('has-image');
   $('#file-name').textContent = 'No photo selected';
   $('#file-description').textContent = 'A clear photo of a single leaf works best.';
-  $('#results-context').textContent = 'Choose a photo, then run the comparison.';
+  $('#results-context').textContent = state.regionalOnly ? 'Choose a photo, then run the Regional CNN.' : 'Choose a photo, then run the comparison.';
   for (const button of document.querySelectorAll('[data-example]')) button.setAttribute('aria-pressed', 'false');
   waitingCards();
   summary('Read each model in context', 'Each card shows how many labels the model covers. Scores rank the model’s available labels.');
@@ -437,9 +442,30 @@ function addModelCard(info) {
     $('#model-grid').append(card);
 }
 
+function configureModels(regionalOnly) {
+  const models = regionalOnly ? [REGIONAL_MODEL] : [...COMPARISON_MODELS];
+  if (!regionalOnly && state.models.regional125) models.push(REGIONAL_MODEL);
+  if (MODELS.map(({key}) => key).join() !== models.map(({key}) => key).join()) {
+    reset();
+    $('#model-grid').replaceChildren();
+    for (const key of Object.keys(cards)) delete cards[key];
+    MODELS.splice(0, MODELS.length, ...models);
+    for (const info of MODELS) addModelCard(info);
+  }
+  state.regionalOnly = regionalOnly;
+  $('#page-title').textContent = regionalOnly ? 'LeafCheck Regional CNN' : `One image. ${models.length === 5 ? 'Five' : 'Four'} models.`;
+  $('.intro-copy').textContent = regionalOnly ? 'Upload a leaf photo for a crop and condition guess.' : 'Upload one leaf photo to compare predictions from the models loaded on this Mac.';
+  $('#results-title').textContent = regionalOnly ? '2. Regional prediction' : '2. Compare predictions';
+  for (const selector of ['#compare-button', '.upload-note', '.examples', '.final-evaluation', '#details-dialog .dialog-note', '#comparison-help']) {
+    $(selector).hidden = regionalOnly;
+  }
+  $('#regional-help').hidden = !regionalOnly;
+  $('#coverage-title').textContent = regionalOnly ? 'Crops and conditions the Regional CNN covers' : 'Crops and conditions the final CNN covers';
+  if (regionalOnly && !state.selected) $('#results-context').textContent = 'Choose a photo, then run the Regional CNN.';
+}
+
 function init() {
   for (const info of MODELS) addModelCard(info);
-  renderExamples();
   $('#examples').addEventListener('click', (event) => { const button = event.target.closest('[data-example]'); if (button) chooseExample(button.dataset.example); });
   $('#choose-button').addEventListener('click', () => $('#file-input').click());
   $('#drop-zone').addEventListener('click', () => $('#file-input').click());
