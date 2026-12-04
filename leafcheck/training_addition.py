@@ -34,7 +34,13 @@ class PairedTrainingAddition:
                 or not set(labels).issubset(frozen["class_to_idx"])
                 or any(not m["member"].startswith("train/") for m in members)):
             raise ValueError("Invalid training addition membership")
-        targets = np.array([frozen["class_to_idx"][row["class_name"]] for row in members], dtype=np.int64)
+        repeat_factor = options.get("repeat_factor", 1)
+        if type(repeat_factor) is not int or not 1 <= repeat_factor <= 32:
+            raise ValueError("Training addition repeat factor must be an integer from 1 to 32")
+        targets = np.tile(
+            np.array([frozen["class_to_idx"][row["class_name"]] for row in members], dtype=np.int64),
+            repeat_factor,
+        )
         self.labels = np.concatenate((base.labels, targets))
         if options["arm"] == "matched_repeat":
             rng = np.random.default_rng([seed, 972])
@@ -68,5 +74,6 @@ class PairedTrainingAddition:
         in_base = indices < len(self.base)
         pixels = np.empty((len(indices), self.size, self.size, 3), dtype=np.uint8)
         pixels[in_base] = self.base.pixels[indices[in_base]]
-        pixels[~in_base] = self.extra[indices[~in_base] - len(self.base)]
+        extra_indices = indices[~in_base] - len(self.base)
+        pixels[~in_base] = self.extra[extra_indices % len(self.extra)]
         return torch.from_numpy(pixels), torch.from_numpy(self.labels[indices].copy())

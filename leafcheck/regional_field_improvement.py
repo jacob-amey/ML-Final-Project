@@ -37,6 +37,8 @@ def startup(study, previous, protocol):
     if sha256(manifest_path) != sha256(overlay):
         raise ValueError('The matched control did not use the registered training overlay')
     common_addition = {'manifest': str(manifest_path), 'sha256': sha256(overlay)}
+    if 'repeat_factor' in spec:
+        common_addition['repeat_factor'] = spec['repeat_factor']
     recipes = []
     candidates = [('matched_control', 'matched_repeat', {}), ('field_added', 'new_field', {}),
                   ('bounded_group_weights', 'matched_repeat', {'regional_group_balance': True}),

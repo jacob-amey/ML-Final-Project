@@ -158,6 +158,15 @@ class FinalPipelineTests(unittest.TestCase):
                 self.assertTrue(np.all(repeat.extra[0] == 9))
                 self.assertTrue(np.all(field.extra[0] == 150))
                 self.assertTrue(np.all(field.extra[1] == 100))
+                repeat, field = [
+                    PairedTrainingAddition(Base(), dict(options, arm=arm, repeat_factor=3), frozen, 8, 434)
+                    for arm in ("matched_repeat", "new_field")
+                ]
+                np.testing.assert_array_equal(repeat.labels, [1, 2, 2, 1, 2, 1, 2, 1, 2])
+                np.testing.assert_array_equal(field.labels, repeat.labels)
+                images, labels = field.batch(np.array([8, 0, 5, 6]))
+                self.assertEqual(labels.tolist(), [2, 1, 1, 2])
+                self.assertEqual(images[:, 0, 0, 0].tolist(), [100, 9, 150, 100])
                 archive_path.write_bytes(b"changed")
                 with self.assertRaisesRegex(ValueError, "archive changed"):
                     PairedTrainingAddition(Base(), dict(options, arm="new_field"), frozen, 8, 434)
