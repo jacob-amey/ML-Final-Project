@@ -9,16 +9,29 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#identify">Skip to photo check</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <div class="wordmark">LeafCheck <span>Western New York</span></div>
-      <nav aria-label="Main navigation"><a id="guide-link" href="#crop-guide">Crop guide</a></nav>
+      <a class="wordmark" href="#home" aria-label="LeafCheck home">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M20 4c-1 6-1 11-6 14a6 6 0 0 1-8-1 6 6 0 0 1 0-8c3-4 9-2 14-5Z"/>
+          <path d="M4 21c3-5 6-8 11-11" stroke-linecap="round"/>
+        </svg>
+        <strong>LeafCheck</strong><span>Western New York</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#history">History</a>
+        <a href="#crop-guide">Crop Guide</a>
+        <a href="#diagnostics">Diagnostics</a>
+        <a href="#info">Info</a>
+      </nav>
     </div>
   </header>
 
-  <main class="shell" id="identify" tabindex="-1">
-    <h1>Check a leaf</h1>
+  <main class="shell" id="main-content" tabindex="-1">
+    <section class="page" id="home" aria-labelledby="home-title">
+    <h1 id="home-title" tabindex="-1">Check a leaf</h1>
     <p class="intro">Use a sharp photo of one leaf. Choose the plant if you know it.</p>
 
     <div class="workspace">
@@ -29,7 +42,12 @@
         <div id="drop-zone" class="upload">
           <img id="preview" alt="Selected leaf photo" hidden>
           <div class="upload-actions">
-            <label id="choose-photo" for="photo" class="file-button">Choose photo</label>
+            <label for="photo" class="file-button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="choose-photo">Choose photo</span>
+            </label>
             <span id="drop-hint" class="muted">or drop it here</span>
             <button id="remove-photo" class="text-button" type="button" hidden>Remove</button>
           </div>
@@ -43,12 +61,10 @@
             <select id="plant" aria-describedby="plant-note">
               <option value="">Automatic</option>
             </select>
-            <p id="plant-note" class="hint">Choose a plant to see only its conditions.</p>
+            <p id="plant-note" class="hint">Choose a plant to narrow the results.</p>
           </div>
 
-          <button id="run" class="primary-button" type="button" disabled>Check photo</button>
-          <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
-          <details>
+          <details id="photo-options">
             <summary>More options</summary>
             <div class="field">
               <label for="group">Crop group</label>
@@ -66,9 +82,12 @@
               <select id="condition" aria-describedby="condition-note">
                 <option value="">Unknown</option>
               </select>
-              <p id="condition-note" class="hint">See where a condition ranks in the results.</p>
+              <p id="condition-note" class="hint">Compare a known condition with the result.</p>
             </div>
           </details>
+          <p id="mode-note" class="callout" role="status">Automatic mode checks every supported plant.</p>
+          <button id="run" class="primary-button" type="button" disabled>Check photo</button>
+          <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
         </fieldset>
         <p id="run-error" class="error" role="alert" hidden></p>
         <button id="retry-status" class="text-button" type="button" hidden>Retry model connection</button>
@@ -78,57 +97,170 @@
         <h2 id="results-title" tabindex="-1">Results</h2>
         <p id="empty" class="empty" role="status">Check a photo to see the top matches and their scores.</p>
         <div id="results" hidden>
-          <div class="results-meta">
-            <span id="scope"></span>
-            <span>Model score</span>
-          </div>
+          <p class="results-meta" id="scope"></p>
           <ol id="predictions" class="predictions"></ol>
           <p id="reference" class="reference" role="status" hidden></p>
-          <p id="crop-note" class="hint" hidden></p>
-          <p id="score-note" class="hint"></p>
+          <div id="crop-disagreement" class="callout" hidden>
+            <p id="crop-note"></p>
+            <button id="use-automatic" class="text-button" type="button">Switch to Automatic</button>
+          </div>
+          <div class="confidence-panel">
+            <strong>Model confidence</strong> <span id="top-score" class="score"></span>
+            <p id="score-note" class="hint"></p>
+          </div>
           <p id="condition-resource" class="condition-resource" hidden></p>
           <p class="hint"><a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> can help confirm a diagnosis.</p>
         </div>
+        <p id="history-notice" class="hint" role="status" hidden></p>
         <p id="run-status" class="visually-hidden" role="status"></p>
       </section>
     </div>
 
-    <section id="crop-guide" class="reference-section" aria-labelledby="guide-title">
-      <details id="guide">
-        <summary id="guide-title">Crop guide</summary>
-        <p class="guide-intro">Look up conditions in the model, or explore crops grown in Western New York and nearby Finger Lakes counties.</p>
-        <div class="guide-controls">
-          <div class="field">
-            <label for="guide-mode">Show</label>
-            <select id="guide-mode">
-              <option value="supported">Plants the model can rank</option>
-              <option value="regional">Regional crops by reported acreage</option>
-              <option value="garden">Garden and farm-market crops</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="guide-search">Search plants or conditions</label>
-            <input id="guide-search" type="search" autocomplete="off" placeholder="e.g. apple or black rot">
-          </div>
-        </div>
-        <p id="guide-method" class="hint" hidden></p>
-        <p id="guide-count" class="hint" role="status"></p>
-        <ul id="guide-list" class="guide-list"></ul>
-        <p id="guide-sources" class="hint" hidden></p>
-      </details>
     </section>
 
-    <section class="reference-section" aria-label="Model information">
-      <details id="about">
-        <summary>Model and evaluation</summary>
-        <p>The Regional CNN analyzes a photo and ranks the crop and condition labels it learned during training. It can offer a guess even for an unfamiliar plant or unrelated photo.</p>
-        <p id="model-facts" class="hint">Loading model details…</p>
-        <p id="model-validation" class="hint" hidden></p>
-        <p class="hint">Curated validation and everyday uploads are different tests. Accuracy on independently labeled Western New York field photos remains unverified.</p>
-        <p class="hint"><a href="https://plantclinic.cornell.edu/services/collection-tips/">Cornell’s tips for collecting a diagnostic sample</a></p>
-      </details>
+    <section class="page" id="history" aria-labelledby="history-title" hidden>
+      <h1 id="history-title" tabindex="-1">Scan history</h1>
+      <p class="intro">Review successful scans saved in this browser. History stores filenames and results.</p>
+      <div class="filters" id="history-filters" hidden>
+        <div class="field">
+          <label for="history-search">Search scans</label>
+          <input id="history-search" type="search" autocomplete="off" placeholder="Filename, crop or condition">
+        </div>
+        <div class="field">
+          <label for="history-crop">Crop</label>
+          <select id="history-crop"><option value="">All crops</option></select>
+        </div>
+        <div class="field">
+          <label for="history-condition">Condition</label>
+          <select id="history-condition"><option value="">All conditions</option></select>
+        </div>
+        <div class="field">
+          <label for="history-mode">Mode</label>
+          <select id="history-mode">
+            <option value="">All modes</option>
+            <option value="automatic">Automatic</option>
+            <option value="guided">Crop-guided</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="history-sort">Sort</label>
+          <select id="history-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+        </div>
+      </div>
+      <div class="actions" id="history-actions" hidden>
+        <button class="text-button" id="history-export" type="button">Export history (JSON)</button>
+        <button class="text-button danger" id="history-clear" type="button">Clear history</button>
+      </div>
+      <p id="history-message" class="hint" role="status"></p>
+      <ul id="history-list" class="guide-list history-list"></ul>
+      <dialog id="clear-dialog" aria-labelledby="clear-title">
+        <form method="dialog">
+          <h2 id="clear-title">Clear scan history?</h2>
+          <p>All saved scans in this browser will be removed.</p>
+          <div class="actions">
+            <button class="secondary-button" value="cancel" autofocus>Cancel</button>
+            <button class="primary-button" value="clear">Clear history</button>
+          </div>
+        </form>
+      </dialog>
     </section>
-    <footer><span>Photos are processed on this Mac.</span> <span id="model-status" role="status">Loading model…</span></footer>
+
+    <section class="page" id="crop-guide" aria-labelledby="guide-title" hidden>
+      <h1 id="guide-title" tabindex="-1">Crop Guide</h1>
+      <p class="intro">Look up supported crops and explore agriculture in Western New York and nearby Finger Lakes counties.</p>
+      <div class="filters guide-controls">
+        <div class="field">
+          <label for="guide-mode">Show</label>
+          <select id="guide-mode">
+            <option value="supported">Model-supported crops</option>
+            <option value="regional">Regional crops by reported acreage</option>
+            <option value="garden">Garden and farm-market crops</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="guide-search">Search crops, conditions or symptoms</label>
+          <input id="guide-search" type="search" autocomplete="off" placeholder="e.g. apple or olive spots">
+        </div>
+      </div>
+      <p id="guide-method" class="hint" hidden></p>
+      <p id="guide-count" class="hint" role="status"></p>
+      <ul id="guide-list" class="guide-list"></ul>
+      <p id="guide-sources" class="hint" hidden></p>
+    </section>
+
+    <section class="page" id="diagnostics" aria-labelledby="diagnostics-title" hidden>
+      <h1 id="diagnostics-title" tabindex="-1">Diagnostics</h1>
+      <p class="intro">Compare a model result with visible symptoms and extension resources. Contact an expert for a confirmed diagnosis.</p>
+      <div class="filters guide-controls">
+        <div class="field">
+          <label for="diagnostics-crop">Crop</label>
+          <select id="diagnostics-crop"><option value="">All supported crops</option></select>
+        </div>
+        <div class="field">
+          <label for="diagnostics-search">Search conditions or symptoms</label>
+          <input id="diagnostics-search" type="search" autocomplete="off" placeholder="e.g. early blight or rings">
+        </div>
+      </div>
+      <p id="diagnostics-count" class="hint" role="status"></p>
+      <ul id="diagnostics-list" class="guide-list"></ul>
+      <section class="content-section">
+        <h2>Get a confirmed diagnosis</h2>
+        <p>Contact Cornell if symptoms are spreading, several plants are affected, or treatment decisions depend on knowing the cause. Note when symptoms appeared, which parts are affected, and the growing conditions.</p>
+        <p><a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> · <a href="https://plantclinic.cornell.edu/services/collection-tips/">Cornell’s sample guidance</a></p>
+        <p class="hint">These links open Cornell resources. LeafCheck processes photos locally and keeps your saved scan records in this browser.</p>
+      </section>
+    </section>
+
+    <section class="page" id="info" aria-labelledby="info-title" hidden>
+      <h1 id="info-title" tabindex="-1">About LeafCheck</h1>
+      <p class="intro">A local plant-health classifier built for a SUNY Brockport machine learning project focused on Western New York.</p>
+      <section class="content-section">
+        <h2>How to check a leaf</h2>
+        <ol class="steps">
+          <li>Take a sharp photo of one leaf in even light. Keep the leaf in focus and include the affected area. Choose or drop a JPEG or PNG on <a href="#home">Home</a>.</li>
+          <li>Use <strong>Automatic</strong> to rank all supported crop–condition combinations. Choose a crop to show only its own conditions. Use <strong>More options</strong> to compare a known condition with the ranking.</li>
+          <li>Select <strong>Check photo</strong>. Use confidence to compare the model’s ranked guesses. A high score can occur for an unfamiliar photo.</li>
+          <li>Look up crops in the <a href="#crop-guide">Crop Guide</a>, compare symptoms in <a href="#diagnostics">Diagnostics</a>, or revisit a successful scan in <a href="#history">History</a>.</li>
+        </ol>
+      </section>
+      <section class="content-section">
+        <h2>Regional CNN</h2>
+        <p class="hint" id="model-facts" role="status">Loading the verified model details…</p>
+        <dl class="facts" id="model-specs"></dl>
+        <details id="model-classes" hidden>
+          <summary>Supported crops and conditions</summary>
+          <ul id="model-class-list" class="guide-list"></ul>
+        </details>
+      </section>
+      <section class="content-section">
+        <h2>Evaluation and limitations</h2>
+        <p id="model-validation" hidden></p>
+        <p id="model-test" hidden>The historical test split was excluded from this refinement after prior exposure. Field accuracy for independently labeled Western New York photos remains unverified.</p>
+        <p>Model confidence describes the model’s score for a guess. Validation accuracy measures how often the top prediction matched known labels on a labeled dataset. Confirm important decisions with <a href="#diagnostics">diagnostic resources</a>.</p>
+      </section>
+      <section class="content-section">
+        <h2>Run and customize LeafCheck</h2>
+        <p>From the app folder, set up a Python environment and install the pinned dependencies. The Python server serves both the frontend and the inference API.</p>
+        <pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -B server.py</code></pre>
+        <p>Open the loopback URL printed by the server. On macOS, <code>Launch Regional Web App.command</code> also opens the browser. Restart the launcher if the footer reports a model problem. If model verification fails, restore the complete checkpoint bundle from the project and check the terminal message.</p>
+        <p>The bundle lives in <code>models/regional/</code>. To update it, keep the checkpoint, ordered class map, preprocessing, configuration, freeze record, and matching runtime together. Update the manifest and checkpoint pins in <code>server.py</code> after verification. Update condition notes to match the new labels and rerun the tests.</p>
+        <p><a id="model-download" href="/api/model/checkpoint" download hidden>Download the verified regional checkpoint (.pt)</a></p>
+      </section>
+    </section>
   </main>
+
+  <footer class="shell">
+    <span>Photos are processed locally. Scan history stays in this browser.</span>
+    <div class="system-line" id="system-line" data-state="initializing">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="model-status" role="status">Initializing</span>
+      <details class="status-details">
+        <summary>Details</summary>
+        <p id="status-detail">Connecting to the local backend.</p>
+      </details>
+    </div>
+  </footer>
 </body>
 </html>
