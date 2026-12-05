@@ -22,6 +22,11 @@ const example = {
 };
 
 beforeEach(() => {
+  // Use the single-tab fallback unless a test explicitly supplies a lock manager.
+  Object.defineProperty(globalThis.navigator, "locks", {
+    configurable: true,
+    value: undefined,
+  });
   globalThis.localStorage = {
     getItem: (key) => stored.get(key) ?? null,
     setItem: (key, value) => stored.set(key, value),

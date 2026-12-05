@@ -83,7 +83,7 @@ Cornell diagnosis, the upstate growing calendar, and the USDA New York county da
 | `4780899` | Add model status, checkpoint download, reference data, and handler tests |
 | `c43d1d6` | Add the five views, scan behavior improvements, and navigation |
 | `e30fd96` | Harden browser history, add Node tests, and expand diagnostic profiles |
-| Commit containing this report | Add the run instructions and independent audit. Use `git log -1 --oneline -- regional-web-app/FRONTEND_ENHANCEMENT_REPORT.md` to identify it. |
+| Handoff documentation and final test-runner adjustment | Record the setup and independent audit. Use `git log -1 --oneline -- regional-web-app/FRONTEND_ENHANCEMENT_REPORT.md` to identify it. |
 
 The working tree of the isolated checkout was clean at final verification. The original branch’s modified demo files, documentation, Python scripts, and untracked data were preserved. There was no remote push.
 
