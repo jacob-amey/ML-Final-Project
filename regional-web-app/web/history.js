@@ -12,10 +12,20 @@ const describeMatch = (label) => {
 function readScans() {
   const records = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
   if (!Array.isArray(records)) throw new Error("Unexpected history format");
-  return records;
+  return records.filter((scan) => scan && typeof scan.id === "string" &&
+    typeof scan.filename === "string" && Number.isFinite(Date.parse(scan.time)) &&
+    Array.isArray(scan.matches) && scan.matches.length > 0 &&
+    scan.matches.every((match) => match && typeof match.label === "string" && match.label.includes("__") &&
+      Number.isFinite(match.score) && match.score >= 0 && match.score <= 1));
 }
 
-export function saveScan({ filename, crop, condition, modelVersion, result }) {
+function updateScans(action) {
+  // Serialize changes across open tabs when the browser supports Web Locks.
+  const locks = navigator.locks;
+  return locks ? locks.request(historyKey, action) : Promise.resolve().then(action);
+}
+
+export async function saveScan({ filename, crop, condition, modelVersion, result }) {
   const scan = {
     id: crypto.randomUUID(),
     time: new Date().toISOString(),
@@ -27,8 +37,20 @@ export function saveScan({ filename, crop, condition, modelVersion, result }) {
     matches: result.ranking.slice(0, 3),
     automaticMatch: result.automatic_label,
   };
-  localStorage.setItem(historyKey, JSON.stringify([...readScans(), scan]));
-  return scan;
+  return updateScans(() => {
+    localStorage.setItem(historyKey, JSON.stringify([...readScans(), scan]));
+    return scan;
+  });
+}
+
+export function deleteScan(scanId) {
+  return updateScans(() => {
+    localStorage.setItem(historyKey, JSON.stringify(readScans().filter(({ id }) => id !== scanId)));
+  });
+}
+
+export function clearScans() {
+  return updateScans(() => localStorage.removeItem(historyKey));
 }
 
 export function setupHistory() {
@@ -57,7 +79,7 @@ export function setupHistory() {
     const details = element("details");
     const summary = element("summary");
     summary.append(element("strong", scan.filename), element("span", describeMatch(scan.matches[0].label)),
-      element("span", percent(scan.matches[0].score)));
+      element("span", `${percent(scan.matches[0].score)} confidence`));
     const time = element("time", dateFormat.format(new Date(scan.time)));
     time.dateTime = scan.time;
     const meta = element("p");
@@ -77,9 +99,9 @@ export function setupHistory() {
     remove.className = "text-button danger";
     remove.type = "button";
     remove.setAttribute("aria-label", `Delete scan of ${scan.filename}`);
-    remove.addEventListener("click", () => {
+    remove.addEventListener("click", async () => {
       try {
-        localStorage.setItem(historyKey, JSON.stringify(readScans().filter(({ id }) => id !== scan.id)));
+        await deleteScan(scan.id);
         render();
         (list.querySelector("summary") ?? document.getElementById("history-title")).focus();
       } catch {
@@ -107,6 +129,8 @@ export function setupHistory() {
       return;
     }
     if (!records.length) {
+      search.value = crop.value = condition.value = mode.value = "";
+      sort.value = "newest";
       message.replaceChildren("No saved scans yet. ", link("Check a leaf", "#home"), " to add your first result.");
       return;
     }
@@ -141,10 +165,10 @@ export function setupHistory() {
     dialog.returnValue = "cancel";
     dialog.showModal();
   });
-  dialog.addEventListener("close", () => {
+  dialog.addEventListener("close", async () => {
     if (dialog.returnValue !== "clear") return;
     try {
-      localStorage.removeItem(historyKey);
+      await clearScans();
       render();
       document.getElementById("history-title").focus();
     } catch {

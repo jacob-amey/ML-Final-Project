@@ -31,96 +31,96 @@
 
   <main class="shell" id="main-content" tabindex="-1">
     <section class="page" id="home" aria-labelledby="home-title">
-    <h1 id="home-title" tabindex="-1">Check a leaf</h1>
-    <p class="intro">Use a sharp photo of one leaf. Choose the plant if you know it.</p>
+      <h1 id="home-title" tabindex="-1">Check a leaf</h1>
+      <p class="intro">Use a sharp photo of one leaf. Choose the plant if you know it.</p>
 
-    <div class="workspace">
-      <section aria-labelledby="photo-title">
-        <h2 id="photo-title">Leaf photo</h2>
-        <input id="photo" class="visually-hidden" type="file" aria-describedby="file-info"
-               accept=".jpg,.jpeg,.png,.mpo,image/jpeg,image/png,image/mpo">
-        <div id="drop-zone" class="upload">
-          <img id="preview" alt="Selected leaf photo" hidden>
-          <div class="upload-actions">
-            <label for="photo" class="file-button">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span id="choose-photo">Choose photo</span>
-            </label>
-            <span id="drop-hint" class="muted">or drop it here</span>
-            <button id="remove-photo" class="text-button" type="button" hidden>Remove</button>
-          </div>
-        </div>
-        <p id="file-info" class="file-info" aria-live="polite">JPEG or PNG · up to 10 MB and 25 megapixels</p>
-
-        <fieldset id="context" disabled>
-          <legend class="visually-hidden">Optional photo details</legend>
-          <div class="field">
-            <label for="plant">Plant <span class="muted">(optional)</span></label>
-            <select id="plant" aria-describedby="plant-note">
-              <option value="">Automatic</option>
-            </select>
-            <p id="plant-note" class="hint">Choose a plant to narrow the results.</p>
-          </div>
-
-          <details id="photo-options">
-            <summary>More options</summary>
-            <div class="field">
-              <label for="group">Crop group</label>
-              <select id="group" aria-describedby="group-note">
-                <option value="">All crop groups</option>
-                <option value="fruit">Fruit &amp; berries</option>
-                <option value="vegetable">Vegetables</option>
-                <option value="field">Field crops</option>
-                <option value="tea">Tea</option>
-              </select>
-              <p id="group-note" class="hint">Narrow the list of plants above.</p>
+      <div class="workspace">
+        <section aria-labelledby="photo-title">
+          <h2 id="photo-title">Leaf photo</h2>
+          <input id="photo" class="visually-hidden" type="file" aria-describedby="file-info"
+                 accept=".jpg,.jpeg,.png,.mpo,image/jpeg,image/png,image/mpo">
+          <div id="drop-zone" class="upload">
+            <img id="preview" alt="Selected leaf photo" hidden>
+            <div class="upload-actions">
+              <label for="photo" class="file-button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="choose-photo">Choose photo</span>
+              </label>
+              <span id="drop-hint" class="muted">or drop it here</span>
+              <button id="remove-photo" class="text-button" type="button" hidden>Remove</button>
             </div>
-            <div class="field">
-              <label for="condition">Known condition</label>
-              <select id="condition" aria-describedby="condition-note">
-                <option value="">Unknown</option>
-              </select>
-              <p id="condition-note" class="hint">Compare a known condition with the result.</p>
-            </div>
-          </details>
-          <p id="mode-note" class="callout" role="status">Automatic mode checks every supported plant.</p>
-          <button id="run" class="primary-button" type="button" disabled>Check photo</button>
-          <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
-        </fieldset>
-        <p id="run-error" class="error" role="alert" hidden></p>
-        <button id="retry-status" class="text-button" type="button" hidden>Retry model connection</button>
-      </section>
+          </div>
+          <p id="file-info" class="file-info" aria-live="polite">JPEG or PNG · up to 10 MB and 25 megapixels</p>
 
-      <section class="results-panel" aria-labelledby="results-title">
-        <h2 id="results-title" tabindex="-1">Results</h2>
-        <p id="empty" class="empty" role="status">Check a photo to see the top matches and their scores.</p>
-        <div id="results" hidden>
-          <p class="results-meta" id="scope"></p>
-          <ol id="predictions" class="predictions"></ol>
-          <p id="reference" class="reference" role="status" hidden></p>
-          <div id="crop-disagreement" class="callout" hidden>
-            <p id="crop-note"></p>
-            <button id="use-automatic" class="text-button" type="button">Switch to Automatic</button>
+          <fieldset id="context" disabled>
+            <legend class="visually-hidden">Optional photo details</legend>
+            <div class="field">
+              <label for="plant">Plant <span class="muted">(optional)</span></label>
+              <select id="plant" aria-describedby="plant-note">
+                <option value="">Automatic</option>
+              </select>
+              <p id="plant-note" class="hint">Choose a plant to narrow the results.</p>
+            </div>
+
+            <details id="photo-options">
+              <summary>More options</summary>
+              <div class="field">
+                <label for="group">Crop group</label>
+                <select id="group" aria-describedby="group-note">
+                  <option value="">All crop groups</option>
+                  <option value="fruit">Fruit &amp; berries</option>
+                  <option value="vegetable">Vegetables</option>
+                  <option value="field">Field crops</option>
+                  <option value="tea">Tea</option>
+                </select>
+                <p id="group-note" class="hint">Narrow the list of plants above.</p>
+              </div>
+              <div class="field">
+                <label for="condition">Known condition</label>
+                <select id="condition" aria-describedby="condition-note">
+                  <option value="">Unknown</option>
+                </select>
+                <p id="condition-note" class="hint">Compare a known condition with the result.</p>
+              </div>
+            </details>
+            <p id="mode-note" class="callout" role="status">Automatic mode checks every supported plant.</p>
+            <button id="run" class="primary-button" type="button" disabled>Check photo</button>
+            <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
+          </fieldset>
+          <p id="run-error" class="error" role="alert" hidden></p>
+          <button id="retry-status" class="text-button" type="button" hidden>Retry model connection</button>
+        </section>
+
+        <section class="results-panel" aria-labelledby="results-title">
+          <h2 id="results-title" tabindex="-1">Results</h2>
+          <p id="empty" class="empty" role="status">Check a photo to see the top matches and their scores.</p>
+          <div id="results" hidden>
+            <p class="results-meta" id="scope"></p>
+            <ol id="predictions" class="predictions"></ol>
+            <p id="reference" class="reference" role="status" hidden></p>
+            <div id="crop-disagreement" class="callout" hidden>
+              <p id="crop-note"></p>
+              <button id="use-automatic" class="text-button" type="button">Switch to Automatic</button>
+            </div>
+            <div class="confidence-panel">
+              <strong>Model confidence</strong> <span id="top-score" class="score"></span>
+              <p id="score-note" class="hint"></p>
+            </div>
+            <p id="condition-resource" class="condition-resource" hidden></p>
+            <p class="hint"><a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> can help confirm a diagnosis.</p>
           </div>
-          <div class="confidence-panel">
-            <strong>Model confidence</strong> <span id="top-score" class="score"></span>
-            <p id="score-note" class="hint"></p>
-          </div>
-          <p id="condition-resource" class="condition-resource" hidden></p>
-          <p class="hint"><a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> can help confirm a diagnosis.</p>
-        </div>
-        <p id="history-notice" class="hint" role="status" hidden></p>
-        <p id="run-status" class="visually-hidden" role="status"></p>
-      </section>
-    </div>
+          <p id="history-notice" class="hint" role="status" hidden></p>
+          <p id="run-status" class="visually-hidden" role="status"></p>
+        </section>
+      </div>
 
     </section>
 
     <section class="page" id="history" aria-labelledby="history-title" hidden>
       <h1 id="history-title" tabindex="-1">Scan history</h1>
-      <p class="intro">Review successful scans saved in this browser. History stores filenames and results.</p>
+      <p class="intro">Review successful scans saved in this browser. Each record shows the filename, your selections when you checked the photo, and the model’s result.</p>
       <div class="filters" id="history-filters" hidden>
         <div class="field">
           <label for="history-search">Search scans</label>

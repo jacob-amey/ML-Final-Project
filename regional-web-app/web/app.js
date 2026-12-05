@@ -228,13 +228,13 @@ function render(result) {
 function completeScan(result, scan) {
   latestResult = result;
   render(result);
-  try {
-    saveScan({ ...scan, result });
+  saveScan({ ...scan, result }).then(() => {
     if (activePage === "history") renderHistory();
-  } catch {
+  }).catch(() => {
+    if (latestResult !== result) return;
     ui["history-notice"].textContent = "This scan could not be saved in this browser.";
     ui["history-notice"].hidden = false;
-  }
+  });
 }
 
 async function predict(event) {

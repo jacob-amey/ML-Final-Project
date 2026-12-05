@@ -154,7 +154,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(WEB), **kwargs)
 
     def end_headers(self):
-        cache_control = "no-store" if urlsplit(getattr(self, "path", "")).path.startswith("/api/") else "public, max-age=300"
+        cache_control = "no-store" if urlsplit(getattr(self, "path", "")).path.startswith("/api/") else "no-cache"
         self.send_header("Cache-Control", cache_control)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")

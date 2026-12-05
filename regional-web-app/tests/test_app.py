@@ -210,7 +210,7 @@ class RegionalAppTests(unittest.TestCase):
         with self.response("/api/status") as response:
             self.assertEqual(response.headers.get("Cache-Control"), "no-store")
         with self.response("/") as response:
-            self.assertEqual(response.headers.get("Cache-Control"), "public, max-age=300")
+            self.assertEqual(response.headers.get("Cache-Control"), "no-cache")
 
     def test_model_download_is_the_verified_checkpoint(self):
         with self.response("/api/model/checkpoint") as response:

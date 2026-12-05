@@ -12,6 +12,14 @@
       "name": "University of Minnesota Extension’s cedar-apple rust guide",
       "url": "https://extension.umn.edu/plant-diseases/cedar-apple-rust"
     },
+    "beanHalo": {
+      "name": "UC IPM’s dry bean halo blight guide",
+      "url": "https://ipm.ucanr.edu/agriculture/dry-beans/halo-blight/"
+    },
+    "beanRust": {
+      "name": "UC IPM’s bean rust guide",
+      "url": "https://ipm.ucanr.edu/home-and-landscape/bean-rust/"
+    },
     "bell_pepper__bacterial_spot": {
       "name": "UC IPM’s guide to bacterial spot in peppers",
       "url": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/"
@@ -19,6 +27,10 @@
     "bell_pepper__blossom_end_rot": {
       "name": "University of Minnesota Extension’s pepper fruit guide",
       "url": "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/pepper/fruitrotten.html"
+    },
+    "blueberryBlossoms": {
+      "name": "Cornell’s blueberry blossom symptom guide",
+      "url": "https://blogs.cornell.edu/berrytool/blueberries/blueberries-flowers-turn-brown/"
     },
     "blueberry__mummy_berry": {
       "name": "Cooperative Extension’s mummy berry reference",
@@ -31,6 +43,14 @@
     "cabbageBlack": {
       "name": "University of Minnesota Extension’s cabbage symptom guide",
       "url": "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/cabbage/leavesbrown.html"
+    },
+    "carrotCavitySpot": {
+      "name": "UC IPM’s carrot cavity spot guide",
+      "url": "https://ipm.ucanr.edu/agriculture/carrot/cavity-spot/"
+    },
+    "carrotLeafBlight": {
+      "name": "Cornell’s carrot leaf blight guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/carrot-leaf-blight-diseases-and-their-management/"
     },
     "cherry__leaf_spot": {
       "name": "University of Minnesota Extension’s cherry leaf spot guide",
@@ -88,6 +108,10 @@
       "name": "Cornell IPM grapevine downy mildew guide",
       "url": "https://cals.cornell.edu/integrated-pest-management/grapevine-downy-mildew-plasmopara-viticola-fruit-fact-sheet"
     },
+    "grapeLeafroll": {
+      "name": "Cornell’s grapevine leafroll reference",
+      "url": "https://blogs.cornell.edu/grapedisease/research/leafroll-virus/"
+    },
     "growing": {
       "name": "Cornell’s upstate planting calendar",
       "url": "https://www.vegetables.cornell.edu/crops/vegetable-planting-dates-for-upstate-new-york/"
@@ -127,6 +151,18 @@
     "nyVegetable": {
       "name": "Cornell Vegetable Program",
       "url": "https://cce.cornell.edu/cornell-vegetable-program"
+    },
+    "onionIris": {
+      "name": "UC IPM’s iris yellow spot of onion guide",
+      "url": "https://ipm.ucanr.edu/agriculture/onion-and-garlic/iris-yellow-spot/"
+    },
+    "onionPurple": {
+      "name": "University of Wisconsin Extension’s onion purple blotch guide",
+      "url": "https://barron.extension.wisc.edu/files/2023/02/Onion-Disorder-Purple-Blotch.pdf"
+    },
+    "peaLeaf": {
+      "name": "University of Minnesota Extension’s pea symptom guide",
+      "url": "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/peas/leavesdiscolored.html"
     },
     "peach__brown_rot": {
       "name": "Penn State Extension’s home orchard brown rot guide",
@@ -184,9 +220,17 @@
       "name": "University of Minnesota Extension’s soybean powdery mildew guide",
       "url": "https://extension.umn.edu/agriculture/crop-production/soybean/powdery-mildew-on-soybean"
     },
+    "strawberryLeaf": {
+      "name": "University of Minnesota Extension’s strawberry symptom guide",
+      "url": "https://apps.extension.umn.edu/garden/diagnose/plant/fruit/strawberry/leavesspots.html"
+    },
     "tomatoGuide": {
       "name": "Cornell’s tomato disease resources",
       "url": "https://www.vegetables.cornell.edu/crops/tomatoes/"
+    },
+    "tomatoVirus": {
+      "name": "Cornell’s tomato virus symptom guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/keys-for-identifying-vegetable-diseases/tomato-diagnostic-key/symptoms-on-leaves/virus-symptoms/"
     },
     "tomato__leaf_mold": {
       "name": "University of Minnesota Extension’s tomato leaf mold guide",
@@ -199,6 +243,14 @@
     "treeFruit": {
       "name": "Cornell Extension tree fruit disease guides",
       "url": "https://ccesuffolk.org/horticulture-lab/horticulture-factsheets/tree-fruit-diseases"
+    },
+    "wheatHead": {
+      "name": "Penn State Extension’s small grains disease scouting guide",
+      "url": "https://extension.psu.edu/evaluating-late-season-diseases-in-small-grains"
+    },
+    "wheatRust": {
+      "name": "Crop Protection Network’s guide to distinguishing wheat rusts",
+      "url": "https://cropprotectionnetwork.org/publications/an-overview-of-stripe-rust-of-wheat"
     },
     "wilt": {
       "name": "University of Minnesota Extension bacterial wilt guide",
@@ -457,6 +509,20 @@
       "prevent": "Consider resistant cultivars and manage fallen leaf litter with local orchard advice.",
       "source": "scab"
     },
+    "bean__halo_blight": {
+      "what": "A bacterial disease of beans.",
+      "signs": "Check for small, water-soaked spots with surrounding pale yellow-green halos. Warm conditions may make halos less distinct.",
+      "respond": "Inspect both leaf surfaces and ask Extension to distinguish it from other bacterial leaf spots.",
+      "source": "beanHalo",
+      "prevent": "Use healthy planting stock and follow local advice on crop rotation."
+    },
+    "bean__rust": {
+      "what": "A fungal disease of bean foliage.",
+      "signs": "Look for raised rust-colored pustules, especially on the underside of leaves.",
+      "respond": "Check several leaves. Flat spots and raised pustules can point to different causes.",
+      "source": "beanRust",
+      "prevent": "Compare bean varieties for locally appropriate rust resistance."
+    },
     "bell_pepper__bacterial_spot": {
       "what": "Bacterial spot is caused by bacteria that can arrive on pepper seed or transplants.",
       "context": "It spreads more readily when leaves stay wet, especially in warm, humid weather.",
@@ -473,6 +539,18 @@
       "prevent": "Water consistently during fruit development. Use a soil test or local advice before adding calcium.",
       "source": "bell_pepper__blossom_end_rot"
     },
+    "blueberry__anthracnose": {
+      "what": "Anthracnose can affect blueberry blossoms and fruit.",
+      "signs": "Brown flowers can overlap visually with frost damage, Botrytis and scorch.",
+      "respond": "Check which plant parts are affected and consult the crop-specific photos before deciding on a cause.",
+      "source": "blueberryBlossoms"
+    },
+    "blueberry__botrytis_blight": {
+      "what": "Botrytis can damage blueberry blossoms.",
+      "signs": "Brown blossoms can develop gray, powdery fungal growth.",
+      "respond": "Check several flower clusters and compare with other causes of browned blossoms in Cornell’s guide.",
+      "source": "blueberryBlossoms"
+    },
     "blueberry__mummy_berry": {
       "what": "Mummy berry is a fungal disease of blueberry that can damage young shoots and fruit.",
       "context": "Shriveled berries can carry the fungus through winter. In moist spring weather the fungus can spread from last year’s berries.",
@@ -480,6 +558,12 @@
       "respond": "Collect fallen and shriveled berries around affected bushes and compare the symptoms with Cornell’s berry references.",
       "prevent": "Rake up old berries before spring growth. Follow local guidance on mulching to cover any remaining dried berries.",
       "source": "blueberry__mummy_berry"
+    },
+    "blueberry__scorch": {
+      "what": "Scorch is a broad model label. Cornell includes blueberry scorch virus among causes of browned blossoms.",
+      "signs": "Look for blighted flower clusters and compare the whole bush with neighboring plants.",
+      "respond": "Use Cornell’s symptom guide to compare scorch, frost injury and other causes. Ask Extension before making management decisions.",
+      "source": "blueberryBlossoms"
     },
     "cabbage__alternaria_leaf_spot": {
       "what": "An Alternaria fungal leaf spot on brassica crops.",
@@ -494,6 +578,28 @@
       "respond": "Inspect whole plants and have a suspected case confirmed before treatment.",
       "prevent": "Choose clean seed or transplants and rotate away from brassicas.",
       "source": "cabbageBlack"
+    },
+    "carrot__alternaria_leaf_blight": {
+      "what": "A fungal disease affecting carrot foliage.",
+      "signs": "Look for irregular brown to black patches, often near leaf margins on older foliage.",
+      "respond": "Compare older leaves and stalks with the Cornell guide. Cercospora can produce similar leaf symptoms.",
+      "source": "carrotLeafBlight",
+      "context": "Wet foliage can increase disease pressure.",
+      "prevent": "Use the guide to review rotation and reduce prolonged leaf wetness."
+    },
+    "carrot__cavity_spot": {
+      "what": "A carrot root disorder associated with soilborne water molds.",
+      "signs": "Shallow, sunken depressions can develop on taproots. A leaf image alone cannot show these signs.",
+      "respond": "Inspect the roots before interpreting this result.",
+      "source": "carrotCavitySpot",
+      "context": "Cavity spot is associated with wet soils and poor drainage.",
+      "prevent": "Review soil drainage and irrigation with local crop guidance."
+    },
+    "carrot__cercospora_leaf_blight": {
+      "what": "A fungal leaf blight that can resemble Alternaria on carrots.",
+      "signs": "Look for small lesions with pale centers and darker outlines. Check young foliage too.",
+      "respond": "Compare several leaves across the canopy and contact Extension if the two blights look similar.",
+      "source": "carrotLeafBlight"
     },
     "cherry__leaf_spot": {
       "what": "Cherry leaf spot is caused by a fungus that survives winter in fallen infected leaves.",
@@ -572,10 +678,35 @@
       "prevent": "Consult regional Extension about canopy airflow and cultivar susceptibility.",
       "source": "grapeDowny"
     },
+    "grape__leafroll_disease": {
+      "what": "Grapevine leafroll is a virus-associated disease. Symptoms vary according to grape variety.",
+      "signs": "Some red-fruited varieties show red areas between veins and downward leaf rolling. Symptoms in white-fruited varieties can be subtle.",
+      "respond": "Record the cultivar and check the pattern across the vine. Consult Cornell if leafroll is suspected.",
+      "source": "grapeLeafroll"
+    },
+    "onion__iris_yellow_virus": {
+      "what": "Iris yellow spot virus can affect onion leaves and flowering stalks.",
+      "signs": "Check for pale yellow to tan marks. Long dry marks can resemble thrips injury. Diamond-shaped marks are easier to see on flowering stalks.",
+      "respond": "Compare damage on multiple plants and get Extension confirmation before acting.",
+      "source": "onionIris"
+    },
+    "onion__purple_blotch": {
+      "what": "A fungal leaf disease of onion.",
+      "signs": "Spots may start water-soaked, then develop a purple center and expanding zones of discoloration.",
+      "respond": "Check leaves and flower stalks. Compare with other onion blights before diagnosing from a leaf image.",
+      "source": "onionPurple",
+      "prevent": "Follow onion crop sanitation and rotation advice from Extension."
+    },
     "pea__fresh_leaf": {
       "what": "The training label for fresh pea leaves. The photo only shows the visible leaf surface.",
       "respond": "Inspect the entire plant if you notice poor growth or wilting.",
       "source": "healthy"
+    },
+    "pea__powdery_mildew": {
+      "what": "Powdery mildew is a fungal disease of peas.",
+      "signs": "White powdery spots can expand over leaves, stems and pods.",
+      "respond": "Examine both sides of leaves and check pods before interpreting the result.",
+      "source": "peaLeaf"
     },
     "peach__brown_rot": {
       "what": "Brown rot is a fungal disease of peaches and other stone fruits. It can damage blossoms, twigs, and fruit.",
@@ -713,6 +844,12 @@
       "prevent": "Choose varieties with powdery mildew resistance and scout older foliage regularly.",
       "source": "powder"
     },
+    "strawberry__leaf_scorch": {
+      "what": "A strawberry leaf disease that can resemble other strawberry leaf spots.",
+      "signs": "Small purple spots may merge and dry, making the leaf look scorched.",
+      "respond": "Compare several leaves with Extension’s photos. Check which areas of the leaf turn brown.",
+      "source": "strawberryLeaf"
+    },
     "tomato__bacterial_spot": {
       "what": "A bacterial disease of tomato foliage and fruit.",
       "context": "Rain or irrigation splashes can move bacteria among leaves.",
@@ -745,6 +882,12 @@
       "prevent": "Space and stake plants for airflow. Clean supports between seasons and ask about resistant varieties if the problem recurs.",
       "source": "tomato__leaf_mold"
     },
+    "tomato__mosaic_virus": {
+      "what": "Mosaic describes a mottled pattern. More than one virus can cause it in tomatoes.",
+      "signs": "Compare light and dark patches with leaf distortion on newer growth.",
+      "respond": "Ask Extension to confirm the cause before assuming which virus is involved.",
+      "source": "tomatoVirus"
+    },
     "tomato__septoria_leaf_spot": {
       "what": "A fungus that affects tomato leaves.",
       "context": "Plant debris can harbor it, and splashing water can carry it to lower leaves.",
@@ -760,6 +903,36 @@
       "respond": "Check nearby plants and relieve drought stress. If you find mites, consult the guide for ways to wash them off or protect their natural predators.",
       "prevent": "Water according to the crop’s needs and inspect leaf undersides during hot weather.",
       "source": "tomato__spider_mites_two_spotted_spider_mite"
+    },
+    "wheat__brown_rust": {
+      "what": "Brown rust is commonly called leaf rust of wheat.",
+      "signs": "Small red-brown pustules often appear individually on leaves, in contrast with the stripes associated with yellow rust.",
+      "respond": "Compare the pattern with the wheat rust guide and consult Extension if uncertain.",
+      "source": "wheatRust"
+    },
+    "wheat__head_scab": {
+      "what": "Head scab is also called Fusarium head blight.",
+      "signs": "Parts of otherwise green grain heads can bleach early. A photograph of leaves alone is insufficient to assess the heads.",
+      "respond": "Check several heads and speak with Extension if the crop may be affected.",
+      "source": "wheatHead"
+    },
+    "wheat__powdery_mildew": {
+      "what": "A fungal disease that can affect wheat foliage.",
+      "signs": "Look for light powdery patches on leaves that are distinct from rust-colored pustules.",
+      "respond": "Check upper and lower foliage and compare the overall growth pattern with Extension guidance.",
+      "source": "wheatHead"
+    },
+    "wheat__stem_rust": {
+      "what": "Stem rust is a wheat disease that can affect stems and leaf sheaths.",
+      "signs": "Check stems and sheaths for elongated rust-colored pustules and torn tissue around affected areas.",
+      "respond": "Use whole-plant inspection and contact Extension to distinguish this from leaf and stripe rust.",
+      "source": "wheatRust"
+    },
+    "wheat__yellow_rust": {
+      "what": "Yellow rust is also called stripe rust of wheat.",
+      "signs": "Yellow to orange pustules can line up in stripes along leaf veins. This pattern can help distinguish it from brown leaf rust.",
+      "respond": "Check several plants. Ask Extension about a confirmed identification and local variety response.",
+      "source": "wheatRust"
     },
     "zucchini__bacterial_wilt": {
       "what": "A bacterial disease that blocks water movement in vines.",
