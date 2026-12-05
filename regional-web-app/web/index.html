@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>LeafCheck Regional</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#identify">Skip to photo check</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="wordmark">LeafCheck <span>Western New York</span></div>
+      <nav aria-label="Main navigation"><a id="guide-link" href="#crop-guide">Crop guide</a></nav>
+    </div>
+  </header>
+
+  <main class="shell" id="identify" tabindex="-1">
+    <h1>Check a leaf</h1>
+    <p class="intro">Use a sharp photo of one leaf. Choose the plant if you know it.</p>
+
+    <div class="workspace">
+      <section aria-labelledby="photo-title">
+        <h2 id="photo-title">Leaf photo</h2>
+        <input id="photo" class="visually-hidden" type="file" aria-describedby="file-info"
+               accept=".jpg,.jpeg,.png,.mpo,image/jpeg,image/png,image/mpo">
+        <div id="drop-zone" class="upload">
+          <img id="preview" alt="Selected leaf photo" hidden>
+          <div class="upload-actions">
+            <label id="choose-photo" for="photo" class="file-button">Choose photo</label>
+            <span id="drop-hint" class="muted">or drop it here</span>
+            <button id="remove-photo" class="text-button" type="button" hidden>Remove</button>
+          </div>
+        </div>
+        <p id="file-info" class="file-info" aria-live="polite">JPEG or PNG · up to 10 MB and 25 megapixels</p>
+
+        <fieldset id="context" disabled>
+          <legend class="visually-hidden">Optional photo details</legend>
+          <div class="field">
+            <label for="plant">Plant <span class="muted">(optional)</span></label>
+            <select id="plant" aria-describedby="plant-note">
+              <option value="">Automatic</option>
+            </select>
+            <p id="plant-note" class="hint">Choose a plant to see only its conditions.</p>
+          </div>
+
+          <button id="run" class="primary-button" type="button" disabled>Check photo</button>
+          <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
+          <details>
+            <summary>More options</summary>
+            <div class="field">
+              <label for="group">Crop group</label>
+              <select id="group" aria-describedby="group-note">
+                <option value="">All crop groups</option>
+                <option value="fruit">Fruit &amp; berries</option>
+                <option value="vegetable">Vegetables</option>
+                <option value="field">Field crops</option>
+                <option value="tea">Tea</option>
+              </select>
+              <p id="group-note" class="hint">Narrow the list of plants above.</p>
+            </div>
+            <div class="field">
+              <label for="condition">Known condition</label>
+              <select id="condition" aria-describedby="condition-note">
+                <option value="">Unknown</option>
+              </select>
+              <p id="condition-note" class="hint">See where a condition ranks in the results.</p>
+            </div>
+          </details>
+        </fieldset>
+        <p id="run-error" class="error" role="alert" hidden></p>
+        <button id="retry-status" class="text-button" type="button" hidden>Retry model connection</button>
+      </section>
+
+      <section class="results-panel" aria-labelledby="results-title">
+        <h2 id="results-title" tabindex="-1">Results</h2>
+        <p id="empty" class="empty" role="status">Check a photo to see the top matches and their scores.</p>
+        <div id="results" hidden>
+          <div class="results-meta">
+            <span id="scope"></span>
+            <span>Model score</span>
+          </div>
+          <ol id="predictions" class="predictions"></ol>
+          <p id="reference" class="reference" role="status" hidden></p>
+          <p id="crop-note" class="hint" hidden></p>
+          <p id="score-note" class="hint"></p>
+          <p id="condition-resource" class="condition-resource" hidden></p>
+          <p class="hint"><a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> can help confirm a diagnosis.</p>
+        </div>
+        <p id="run-status" class="visually-hidden" role="status"></p>
+      </section>
+    </div>
+
+    <section id="crop-guide" class="reference-section" aria-labelledby="guide-title">
+      <details id="guide">
+        <summary id="guide-title">Crop guide</summary>
+        <p class="guide-intro">Look up conditions in the model, or explore crops grown in Western New York and nearby Finger Lakes counties.</p>
+        <div class="guide-controls">
+          <div class="field">
+            <label for="guide-mode">Show</label>
+            <select id="guide-mode">
+              <option value="supported">Plants the model can rank</option>
+              <option value="regional">Regional crops by reported acreage</option>
+              <option value="garden">Garden and farm-market crops</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guide-search">Search plants or conditions</label>
+            <input id="guide-search" type="search" autocomplete="off" placeholder="e.g. apple or black rot">
+          </div>
+        </div>
+        <p id="guide-method" class="hint" hidden></p>
+        <p id="guide-count" class="hint" role="status"></p>
+        <ul id="guide-list" class="guide-list"></ul>
+        <p id="guide-sources" class="hint" hidden></p>
+      </details>
+    </section>
+
+    <section class="reference-section" aria-label="Model information">
+      <details id="about">
+        <summary>Model and evaluation</summary>
+        <p>The Regional CNN analyzes a photo and ranks the crop and condition labels it learned during training. It can offer a guess even for an unfamiliar plant or unrelated photo.</p>
+        <p id="model-facts" class="hint">Loading model details…</p>
+        <p id="model-validation" class="hint" hidden></p>
+        <p class="hint">Curated validation and everyday uploads are different tests. Accuracy on independently labeled Western New York field photos remains unverified.</p>
+        <p class="hint"><a href="https://plantclinic.cornell.edu/services/collection-tips/">Cornell’s tips for collecting a diagnostic sample</a></p>
+      </details>
+    </section>
+    <footer><span>Photos are processed on this Mac.</span> <span id="model-status" role="status">Loading model…</span></footer>
+  </main>
+</body>
+</html>

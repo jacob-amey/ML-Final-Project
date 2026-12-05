@@ -1,0 +1,40 @@
+{
+  "experiment": "capture_quality",
+  "hypothesis": "Simulated detail loss reduced validation macro F1 by 0.5456. Test mild stochastic downsampling.",
+  "seed": 936,
+  "device": "mps",
+  "cpu_threads": 4,
+  "input_size": 224,
+  "model": {
+    "architecture": "residual_v1",
+    "channels": [
+      24,
+      48,
+      96,
+      192
+    ],
+    "num_classes": 125,
+    "dropout": 0.2
+  },
+  "batch_size": 128,
+  "validation_batch_size": 256,
+  "learning_rate": 8e-05,
+  "weight_decay": 0.0001,
+  "gradient_clip": 5.0,
+  "augmentation": "dihedral_capture",
+  "class_weight_power": 0.5,
+  "label_smoothing": 0.0,
+  "max_epochs": 6,
+  "min_epochs": 6,
+  "patience": 6,
+  "early_min_delta": 0.001,
+  "regional_dataset": {
+    "root": "/Users/jacobamey/Desktop/Regional CNN/dataset/leafcheck_upstate_master_v2",
+    "cache_root": "/Users/jacobamey/Desktop/Regional CNN/model-study/cache",
+    "fingerprint": "ec982b7cd5b299e0ce4b636119cdffd66dfdddbc1eba35fd92552ccffa92b7ae"
+  },
+  "initial_checkpoint": {
+    "path": "/Users/jacobamey/Desktop/Regional CNN/model-study/final/model.pt",
+    "sha256": "9ad805fbe2c1f2d78a2fc38277294b3412ffad659c0351eac026c42fb23a3d1f"
+  }
+}
