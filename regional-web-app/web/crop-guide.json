@@ -2,7 +2,7 @@
   "sources": {
     "field": {
       "name": "USDA county crop tables",
-      "url": "https://www.nass.usda.gov/publications/agcensus/2022/full-report/volume-1-chapter-2-county-level/new-york"
+      "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1%2C_Chapter_2_County_Level/New_York/"
     },
     "fruit": {
       "name": "Cornell Lake Ontario Fruit Program",

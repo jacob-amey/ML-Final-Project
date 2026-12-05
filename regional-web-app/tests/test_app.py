@@ -1,9 +1,12 @@
 """Check the real HTTP server with the bundled inference runtime."""
 
 from http import HTTPStatus
+from http.client import HTTPResponse
 from io import BytesIO
 import json
+import os
 from threading import Thread
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -16,6 +19,39 @@ import server
 
 
 FIXTURES = server.ROOT / "demo-fixtures"
+MEMORY_TRANSPORT = os.environ.get("LEAFCHECK_TEST_TRANSPORT") == "memory"
+
+
+class BufferedConnection:
+    """Run the real handler against an HTTP request when loopback binding is unavailable."""
+
+    def __init__(self, request):
+        self.request = request
+        self.response = BytesIO()
+
+    def makefile(self, mode, *_):
+        return BytesIO(self.request)
+
+    def sendall(self, data):
+        self.response.write(data)
+
+
+def buffered_request(httpd, path, data=None):
+    method = "GET" if data is None else "POST"
+    headers = f"Content-Length: {len(data)}\r\n" if data is not None else ""
+    raw = f"{method} {path} HTTP/1.0\r\nHost: localhost\r\n{headers}\r\n".encode()
+    connection = BufferedConnection(raw + (data or b""))
+    server.Handler(connection, ("127.0.0.1", 12345), httpd)
+    response = HTTPResponse(SimpleNamespace(makefile=lambda *_: BytesIO(connection.response.getvalue())))
+    response.begin()
+    return response
+
+
+def start_test_server(predictor):
+    if MEMORY_TRANSPORT:
+        with patch.object(server.RegionalServer, "server_bind"), patch.object(server.RegionalServer, "server_activate"):
+            return server.RegionalServer(("127.0.0.1", 0), predictor)
+    return server.RegionalServer(("127.0.0.1", 0), predictor)
 
 
 class RegionalAppTests(unittest.TestCase):
@@ -23,25 +59,31 @@ class RegionalAppTests(unittest.TestCase):
     def setUpClass(cls):
         torch.set_num_threads(4)
         cls.model = server.load_model()
-        cls.httpd = server.RegionalServer(("127.0.0.1", 0), cls.model)
-        cls.url = f"http://127.0.0.1:{cls.httpd.server_port}"
-        cls.thread = Thread(target=cls.httpd.serve_forever, daemon=True)
-        cls.thread.start()
+        cls.httpd = start_test_server(cls.model)
+        if not MEMORY_TRANSPORT:
+            cls.url = f"http://127.0.0.1:{cls.httpd.server_port}"
+            cls.thread = Thread(target=cls.httpd.serve_forever, daemon=True)
+            cls.thread.start()
 
     @classmethod
     def tearDownClass(cls):
-        cls.httpd.shutdown()
+        if not MEMORY_TRANSPORT:
+            cls.httpd.shutdown()
+            cls.thread.join(timeout=5)
         cls.httpd.server_close()
-        cls.thread.join(timeout=5)
 
-    def send(self, path, data=None):
+    def response(self, path, data=None):
+        if MEMORY_TRANSPORT:
+            return buffered_request(self.httpd, path, data)
         request = Request(self.url + path, data=data)
         try:
-            with urlopen(request, timeout=10) as response:
-                return response.status, json.load(response)
+            return urlopen(request, timeout=10)
         except HTTPError as error:
-            with error:
-                return error.code, json.load(error)
+            return error
+
+    def send(self, path, data=None):
+        with self.response(path, data) as response:
+            return response.status, json.load(response)
 
     def test_ready_and_pinned(self):
         status, payload = self.send("/api/status")
@@ -54,8 +96,14 @@ class RegionalAppTests(unittest.TestCase):
         self.assertEqual(len(payload["crops"]), 25)
         self.assertEqual(payload["model"]["version"], self.model.metadata["model_version"])
         self.assertEqual(payload["model"]["recipe"], "capture_quality")
-        self.assertEqual(payload["model"]["validation"], self.model.metadata["deployment_validation"])
-        with urlopen(self.url + "/", timeout=5) as response:
+        self.assertEqual(payload["state"], "ready")
+        self.assertEqual(payload["model"]["parameter_count"], self.model.metadata["parameters"])
+        self.assertEqual(payload["model"]["selected_epoch"], self.model.metadata["selected_epoch"])
+        validation = payload["model"]["validation"]
+        for key, expected in self.model.metadata["deployment_validation"].items():
+            self.assertEqual(validation[key], expected)
+        self.assertAlmostEqual(validation["weighted_f1"], 0.920200, places=6)
+        with self.response("/") as response:
             self.assertIn("<title>LeafCheck Regional</title>", response.read().decode())
 
     def test_automatic_matches_standalone(self):
@@ -159,7 +207,50 @@ class RegionalAppTests(unittest.TestCase):
         self.assertEqual(third["elapsed_ms"], 0.0)
 
     def test_cache_control_headers(self):
-        with urlopen(self.url + "/api/status", timeout=5) as response:
+        with self.response("/api/status") as response:
             self.assertEqual(response.headers.get("Cache-Control"), "no-store")
-        with urlopen(self.url + "/", timeout=5) as response:
+        with self.response("/") as response:
             self.assertEqual(response.headers.get("Cache-Control"), "public, max-age=300")
+
+    def test_model_download_is_the_verified_checkpoint(self):
+        with self.response("/api/model/checkpoint") as response:
+            self.assertEqual(response.status, HTTPStatus.OK)
+            self.assertIn("attachment;", response.headers["Content-Disposition"])
+            self.assertEqual(response.read(), (server.ARTIFACT / "model.pt").read_bytes())
+
+    def test_model_lifecycle_exposes_catalog_before_inference(self):
+        with start_test_server(None) as httpd:
+            with buffered_request(httpd, "/api/status") as response:
+                status = json.load(response)
+                self.assertEqual(status["state"], "initializing")
+                self.assertFalse(status["ready"])
+                self.assertEqual(status["classes"], self.model.classes)
+            with buffered_request(httpd, "/api/predict/regional", b"photo") as response:
+                self.assertEqual(response.status, HTTPStatus.SERVICE_UNAVAILABLE)
+            httpd.model_error = True
+            with buffered_request(httpd, "/api/status") as response:
+                self.assertEqual(json.load(response)["state"], "limited")
+            with buffered_request(httpd, "/api/model/checkpoint") as response:
+                self.assertEqual(response.status, HTTPStatus.SERVICE_UNAVAILABLE)
+
+    def test_error_status_recovers_after_successful_inference(self):
+        data = (FIXTURES / "rice-brown-spot-correct.jpg").read_bytes()
+        with self.httpd.model_lock:
+            self.httpd.prediction_cache.clear()
+        with patch.object(self.model, "predict", side_effect=RuntimeError("Test inference failure")):
+            self.assertEqual(self.send("/api/predict/regional", data)[0], HTTPStatus.SERVICE_UNAVAILABLE)
+            self.assertEqual(self.send("/api/status")[1]["state"], "limited")
+        self.assertEqual(self.send("/api/predict/regional", data)[0], HTTPStatus.OK)
+        self.assertEqual(self.send("/api/status")[1]["state"], "ready")
+
+    def test_reference_notes_match_exact_model_labels(self):
+        status, data = self.send("/field-notes.json")
+        self.assertEqual(status, HTTPStatus.OK)
+        self.assertEqual(set(data["crops"]), set(self.httpd.crops))
+        self.assertLessEqual(set(data["conditions"]), set(self.model.classes))
+        for condition in [data["healthy"], *data["conditions"].values()]:
+            self.assertIn(condition["source"], data["sources"])
+        for crop in data["crops"].values():
+            for key in ("careSource", "regionalSource", "diagnosticSource"):
+                if crop.get(key):
+                    self.assertIn(crop[key], data["sources"])

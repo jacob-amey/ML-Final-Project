@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from threading import Lock
+from threading import Lock, Thread
 from urllib.parse import parse_qs, urlsplit
 import webbrowser
 
@@ -23,6 +23,7 @@ WEB = ROOT / "web"
 ARTIFACT = ROOT / "models/regional"
 CHECKPOINT_SHA256 = "63ebd4ede4cfbff1aefe7a3a30c8ac1dd8f0d86e6a1d73b1d56feb4ac7acce6c"
 MANIFEST_SHA256 = "70d50acd033900b46471a0baf7ff93f04f12b07856a26d502529a9f715507942"
+DEFAULT_PORT = 8765
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 25_000_000
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
@@ -55,19 +56,97 @@ def load_model():
     return Predictor(ARTIFACT, device="cpu", load_evaluation=False)
 
 
+def add_validation_evidence(predictor, validation, evidence):
+    metrics = evidence["metrics"]
+    policy = evidence["inference_policy"]
+    if not (
+        evidence["checkpoint_sha256"] == CHECKPOINT_SHA256
+        and evidence["dataset_fingerprint"] == predictor.metadata["dataset_fingerprint"]
+        and evidence["evaluation_role"] == "development_validation"
+        and policy["name"] == predictor.policy["name"]
+        and policy["temperature"] == predictor.policy["temperature"]
+        and metrics["samples"] == validation["sample_count"]
+        and metrics["accuracy"] == validation["accuracy"]
+        and metrics["macro_f1"] == validation["macro_f1"]
+    ):
+        return None
+    validation.update({key: metrics[key] for key in ("weighted_f1", "macro_precision", "macro_recall")})
+    return evidence["refinement_minutes"]
+
+
+def read_bundled_classes():
+    """Keep the reference pages usable while the checkpoint initializes."""
+    manifest_path = ARTIFACT / "artifact.json"
+    class_path = ARTIFACT / "class_to_idx.json"
+    try:
+        if sha256(manifest_path) != MANIFEST_SHA256:
+            return []
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if sha256(class_path) != manifest["files"]["class_to_idx.json"]:
+            return []
+        mapping = json.loads(class_path.read_text(encoding="utf-8"))
+        return sorted(mapping, key=mapping.__getitem__)
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+
+
 class RegionalServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address, predictor):
-        self.predictor = predictor
+    def __init__(self, address, predictor=None):
+        self.predictor = None
+        self.model_info = None
+        self.model_error = False
+        self.inference_error = False
         self.model_lock = Lock()
         self.prediction_cache = OrderedDict()
         self.prediction_cache_size = 32
         self.crops = {}
+        self.bundled_classes = read_bundled_classes() if predictor is None else predictor.classes
+        if predictor is not None:
+            self.set_predictor(predictor)
+        super().__init__(address, Handler)
+
+    def set_predictor(self, predictor):
         for label in predictor.classes:
             crop, condition = label.split("__", 1)
             self.crops.setdefault(crop, []).append(condition)
-        super().__init__(address, Handler)
+        config = json.loads((ARTIFACT / "config.json").read_text(encoding="utf-8"))
+        preprocessing = json.loads((ARTIFACT / "preprocessing.json").read_text(encoding="utf-8"))
+        validation = dict(predictor.metadata["deployment_validation"])
+        try:
+            archived = json.loads((ARTIFACT / "evaluation-clean.json").read_text(encoding="utf-8"))
+            refinement_minutes = add_validation_evidence(predictor, validation, archived)
+        except (OSError, ValueError, KeyError, TypeError):
+            refinement_minutes = None
+        self.model_info = {
+            "version": predictor.metadata["model_version"],
+            "recipe": predictor.artifact["selected"],
+            "input_size": predictor.metadata["input_size"],
+            "inference_policy": predictor.policy["name"],
+            "validation": validation,
+            "architecture": config["model"]["architecture"],
+            "channels": config["model"]["channels"],
+            "parameter_count": sum(parameter.numel() for parameter in predictor.model.parameters()),
+            "file_size": (ARTIFACT / "model.pt").stat().st_size,
+            "augmentation": config["augmentation"],
+            "refinement_epochs": config["max_epochs"],
+            "dataset": predictor.metadata["dataset"],
+            "training_images": predictor.metadata["train_images"],
+            "selected_epoch": predictor.metadata["selected_epoch"],
+            "preprocessing": preprocessing["version"],
+            "refinement_minutes": refinement_minutes,
+            "frozen_utc": predictor.artifact["frozen_utc"],
+        }
+        self.predictor = predictor
+
+    def initialize_model(self):
+        try:
+            self.set_predictor(load_model())
+            print("Regional CNN loaded.", flush=True)
+        except (OSError, ValueError, KeyError, AssertionError, RuntimeError) as error:
+            self.model_error = True
+            print(f"Regional CNN could not load its bundled model. {error}", file=sys.stderr, flush=True)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -78,6 +157,7 @@ class Handler(SimpleHTTPRequestHandler):
         cache_control = "no-store" if urlsplit(getattr(self, "path", "")).path.startswith("/api/") else "public, max-age=300"
         self.send_header("Cache-Control", cache_control)
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
         self.send_header(
             "Content-Security-Policy",
             "default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'",
@@ -96,27 +176,52 @@ class Handler(SimpleHTTPRequestHandler):
             pass  # The browser canceled or replaced this upload.
 
     def do_GET(self):
-        if urlsplit(self.path).path == "/api/status":
+        path = urlsplit(self.path).path
+        if path == "/api/status":
             predictor = self.server.predictor
-            return self.send_json({
-                "ready": True,
-                "checkpoint_sha256": CHECKPOINT_SHA256,
-                "classes": self.server.predictor.classes,
-                "crops": self.server.crops,
-                "model": {
-                    "version": predictor.metadata["model_version"],
-                    "recipe": predictor.artifact["selected"],
-                    "input_size": predictor.metadata["input_size"],
-                    "inference_policy": predictor.policy["name"],
-                    "validation": predictor.metadata["deployment_validation"],
-                },
-            })
+            state = "limited" if self.server.model_error or self.server.inference_error else (
+                "ready" if predictor is not None else "initializing"
+            )
+            payload = {"ready": predictor is not None, "state": state}
+            if predictor is not None:
+                payload.update(
+                    checkpoint_sha256=CHECKPOINT_SHA256,
+                    classes=predictor.classes,
+                    crops=self.server.crops,
+                    model=self.server.model_info,
+                )
+            elif self.server.bundled_classes:
+                payload.update(checkpoint_sha256=CHECKPOINT_SHA256, classes=self.server.bundled_classes)
+            return self.send_json(payload)
+        if path == "/api/model/checkpoint":
+            return self.send_checkpoint()
         return super().do_GET()
+
+    def send_checkpoint(self):
+        if self.server.predictor is None:
+            return self.send_json({"error": "The model is unavailable."}, HTTPStatus.SERVICE_UNAVAILABLE)
+        try:
+            body = (ARTIFACT / "model.pt").read_bytes()
+        except OSError:
+            return self.send_json({"error": "The checkpoint is unavailable."}, HTTPStatus.SERVICE_UNAVAILABLE)
+        if hashlib.sha256(body).hexdigest() != CHECKPOINT_SHA256:
+            return self.send_json({"error": "The checkpoint could not be verified."}, HTTPStatus.SERVICE_UNAVAILABLE)
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Content-Disposition", 'attachment; filename="leafcheck125-regional-v1.pt"')
+        self.send_header("Content-Length", str(len(body)))
+        try:
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
 
     def do_POST(self):
         request = urlsplit(self.path)
         if request.path != "/api/predict/regional":
             return self.send_json({"error": "Unknown upload route."}, HTTPStatus.NOT_FOUND)
+        if self.server.predictor is None:
+            return self.send_json({"error": "The local model is not ready yet."}, HTTPStatus.SERVICE_UNAVAILABLE)
         crop_values = parse_qs(request.query, keep_blank_values=True).get("crop", [])
         if crop_values and (len(crop_values) != 1 or crop_values[0] not in self.server.crops):
             return self.send_json({"error": "Choose a supported plant or use Automatic."}, HTTPStatus.BAD_REQUEST)
@@ -148,7 +253,15 @@ class Handler(SimpleHTTPRequestHandler):
                         if source.width * source.height > MAX_PIXELS:
                             raise Image.DecompressionBombError("Photo exceeds the pixel limit")
                     buffer.seek(0)
-                    result = self.server.predictor.predict(buffer)
+                    try:
+                        result = self.server.predictor.predict(buffer)
+                    except RuntimeError:
+                        self.server.inference_error = True
+                        return self.send_json(
+                            {"error": "The model could not process this photo. Try again."},
+                            HTTPStatus.SERVICE_UNAVAILABLE,
+                        )
+                    self.server.inference_error = False
                     automatic_label = result["label"]
                     scores = result["class_scores"]
                     elapsed_ms = result["elapsed_ms"]
@@ -176,22 +289,19 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=0, help="Local port, or 0 for a free port.")
+    parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"Local port (default {DEFAULT_PORT}), or 0 for a temporary port.")
     parser.add_argument("--open-browser", action="store_true")
     args = parser.parse_args()
     threads = int(os.environ.get("LEAFCHECK_THREADS", min(4, os.cpu_count() or 1)))
     torch.set_num_threads(max(1, threads))
     try:
-        predictor = load_model()
-    except (OSError, ValueError, KeyError, AssertionError, RuntimeError) as error:
-        parser.exit(1, f"Regional CNN could not load its bundled model. {error}\n")
-    try:
-        server = RegionalServer(("127.0.0.1", args.port), predictor)
+        server = RegionalServer(("127.0.0.1", args.port))
     except OSError as error:
         parser.exit(1, f"Could not open the local server. Try --port 0. {error}\n")
     with server:
         url = f"http://127.0.0.1:{server.server_port}"
-        print(f"Regional Web App is ready: {url}", flush=True)
+        print(f"Open LeafCheck Regional: {url}", flush=True)
+        Thread(target=server.initialize_model, daemon=True).start()
         print("Keep this window open. Press Control-C to stop.", flush=True)
         if args.open_browser:
             webbrowser.open(url)
