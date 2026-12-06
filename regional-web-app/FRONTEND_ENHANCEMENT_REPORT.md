@@ -1,5 +1,19 @@
 # LeafCheck Regional frontend enhancement report
 
+## Follow-up interface revision
+
+The current release combines the two reference views in a single Crop & Disease Guide. Choose a plant to see its growing notes, then choose a supported condition for the matching profile. The original diagnostics deep links still open the selected plant and condition. The regional acreage and garden views are available from the Browse control.
+
+The scanner now lets crop group, plant, and disease narrow the ranking together. This applies to both fresh and cached predictions. The model and its raw scores are the same. History preserves the selected scope for new scans and still reads existing records.
+
+The Home welcome and side panels focus on local growers, photo quality, and crop lookup. Contact links are on About. The footer uses plain status text. Route headings keep accessible focus without a visible outline, and interactive controls retain their focus indicators.
+
+Crop data is fetched only on the guide page, with acreage and garden data fetched only from those views. Routine status polls use the brief endpoint and pause while the page is hidden. The scan result links directly to the matching reference rather than loading the disease notes on Home.
+
+The follow-up passed 17 Python tests using the live HTTP server, seven JavaScript unit tests, and 22 Safari checks. The Safari checks used the real server to scan the rice fixture with all three filters, confirmed the unfiltered ranking, checked the combined guide and old diagnostics links, measured Home and guide at a 390-pixel viewport, and reloaded the history view to confirm the records survived. The Desktop handoff keeps the same loopback origin for existing scan history.
+
+The sections below record the prior release and its original handoff.
+
 ## Outcome
 
 The standalone LeafCheck app now has Home, History, Crop Guide, Diagnostics, and Info views that share its original typography, green palette, and two-column scan layout. The existing regional checkpoint serves all predictions. Its ranking, preprocessing, and raw confidence scores were verified against the shipped inference runtime. The app is usable from the standalone folder in this checkout.

@@ -73,7 +73,7 @@ test("serializes changes and keeps other records when a scan is deleted", async 
 
   const [guided, automatic] = await Promise.all([
     saveScan(example),
-    saveScan({ ...example, crop: null }),
+    saveScan({ ...example, crop: null, condition: null }),
   ]);
   assert.notEqual(guided.id, automatic.id);
   assert.equal(automatic.mode, "automatic");
@@ -107,4 +107,14 @@ test("skips unusable saved records and keeps scans from the current schema", asy
   stored.set(historyKey, JSON.stringify([null, { filename: "outdated.jpg" }, good]));
   const next = await saveScan({ ...example, filename: "new.jpg" });
   assert.deepEqual(read(), [good, next]);
+});
+
+test("preserves crop group and disease filters even without a specific plant", async () => {
+  const record = await saveScan({ ...example, group: "Vegetables", crop: null });
+  assert.equal(record.mode, "guided");
+  assert.equal(record.knownGroup, "Vegetables");
+  assert.equal(record.knownCrop, null);
+  assert.equal(record.knownCondition, "healthy");
+  const disease = await saveScan({ ...example, crop: null });
+  assert.equal(disease.mode, "guided");
 });

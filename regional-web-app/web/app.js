@@ -1,15 +1,9 @@
-import { guideLink, diagnosticLink, setupReference } from "./guide.js";
+import { guideLink, setupReference } from "./guide.js";
 import { percent, title } from "./format.js";
 import { setupNavigation } from "./navigation.js";
 import { saveScan, setupHistory } from "./history.js";
 import { showModelInfo } from "./info.js";
 
-const groupPlants = {
-  fruit: ["apple", "blueberry", "cherry", "grape", "peach", "strawberry"],
-  vegetable: ["bell_pepper", "cabbage", "carrot", "cucumber", "onion", "pea", "potato", "pumpkin", "squash", "tomato", "zucchini"],
-  field: ["bean", "corn", "rice", "rye", "sorghum", "soybean", "wheat"],
-  tea: ["tea"],
-};
 const fileHint = "JPEG or PNG · up to 10 MB and 25 megapixels";
 const emptyText = "Check a photo to see the top matches and their scores.";
 const imageTypes = new Set(["image/jpeg", "image/jpg", "image/pjpeg", "image/png", "image/mpo", "image/x-mpo"]);
@@ -18,14 +12,15 @@ const maxBytes = 10 * 1024 * 1024;
 const ui = Object.fromEntries([
   "model-status", "context", "photo", "drop-zone", "preview", "file-info",
   "choose-photo", "drop-hint", "remove-photo", "plant", "group", "condition",
-  "run", "run-error", "run-status", "results", "predictions", "reference",
-  "crop-note", "scope", "empty", "view-results", "retry-status",
-  "score-note", "top-score", "condition-resource", "model-facts", "model-download",
-  "crop-disagreement", "use-automatic", "mode-note", "plant-note", "system-line", "status-detail",
+  "run", "run-error", "run-status", "results", "predictions",
+  "automatic-note", "scope", "empty", "view-results", "retry-status",
+  "top-score", "condition-resource", "model-facts", "model-download",
+  "scope-disagreement", "use-automatic", "mode-note",
   "history-notice",
 ].map((id) => [id, document.getElementById(id)]));
 
-let catalog = null;
+let catalog = {};
+let groups = {};
 let photo = null;
 let previewURL = null;
 let request = null;
@@ -35,7 +30,6 @@ let modelLabels = new Set();
 let modelReady = false;
 let modelVersion = null;
 let checkpoint = null;
-let knownCondition = "";
 let activePage = "home";
 let activeParams = new URLSearchParams();
 let backendState = "initializing";
@@ -44,11 +38,13 @@ let statusRequest = null;
 let statusTimer;
 
 const renderHistory = setupHistory();
-const reference = setupReference((plant) => {
+const reference = setupReference((plant, condition) => {
   ui.group.value = "";
-  replaceOptions(ui.plant, "Automatic", availablePlants());
+  updateFilters();
   ui.plant.value = plant;
-  updateConditions();
+  updateFilters();
+  ui.condition.value = condition;
+  updateFilters();
   clearResults();
   location.hash = "home";
 });
@@ -60,40 +56,39 @@ setupNavigation((page, params) => {
   reference.show(page, params);
 });
 
-function replaceOptions(select, defaultText, choices) {
+function replaceOptions(select, defaultText, choices, describe = title) {
   const previous = select.value;
-  select.replaceChildren(new Option(defaultText, ""));
-  for (const key of choices) select.add(new Option(title(key), key));
+  select.replaceChildren(new Option(defaultText, ""), ...choices.map((key) => new Option(describe(key), key)));
   if (choices.includes(previous)) select.value = previous;
 }
 
-function availablePlants() {
-  const group = groupPlants[ui.group.value];
-  return Object.keys(catalog).sort().filter((plant) => !group || group.includes(plant) || plant === ui.plant.value);
+function selectedScope() {
+  return { group: ui.group.value || null, crop: ui.plant.value || null, condition: ui.condition.value || null };
 }
 
-function updateConditions() {
-  const plant = ui.plant.value;
-  const plants = plant ? [plant] : Object.keys(catalog);
-  const choices = [...new Set(plants.flatMap((key) => catalog[key]))].sort();
-  replaceOptions(ui.condition, "Unknown", choices);
-  const conflict = Boolean(knownCondition && !choices.includes(knownCondition));
-  if (conflict) ui.condition.add(new Option(`${title(knownCondition)} (outside this crop’s labels)`, knownCondition));
-  ui.condition.value = knownCondition;
+function eligibleLabels({ group, crop, condition }) {
+  const plants = crop ? [crop] : group ? groups[group].plants : Object.keys(catalog);
+  return new Set(plants.flatMap((plant) => catalog[plant]
+    .filter((key) => !condition || key === condition).map((key) => `${plant}__${key}`)));
+}
 
-  const scope = plant
-    ? `Crop-guided mode shows only ${title(plant)} conditions, using their original scores.`
-    : `Automatic mode ranks all ${modelLabels.size} crop–condition labels.`;
-  const comparison = conflict
-    ? ` ${title(knownCondition)} is saved for this scan. Switch to Automatic to compare it with the full ranking.`
-    : knownCondition ? ` ${title(knownCondition)} is for comparison only.` : "";
-  ui["mode-note"].textContent = scope + comparison;
-  ui["mode-note"].dataset.conflict = String(conflict);
+function describeScope({ group, crop, condition }) {
+  return [group && groups[group]?.name, crop && title(crop), condition && title(condition)].filter(Boolean);
+}
 
-  const outsideGroup = plant && ui.group.value && !groupPlants[ui.group.value].includes(plant);
-  ui["plant-note"].textContent = outsideGroup
-    ? "Your selected plant stays in the list when you change the crop group."
-    : "Choose a plant to narrow the results.";
+function updateFilters() {
+  const previous = selectedScope();
+  const plants = (groups[previous.group]?.plants ?? Object.keys(catalog)).slice().sort();
+  replaceOptions(ui.plant, "Any plant", plants);
+  const available = ui.plant.value ? [ui.plant.value] : plants;
+  const conditions = [...new Set(available.flatMap((plant) => catalog[plant]))].sort();
+  replaceOptions(ui.condition, "Any condition", conditions);
+  const scope = selectedScope();
+  const active = describeScope(scope);
+  const cleared = (previous.crop && !scope.crop) || (previous.condition && !scope.condition);
+  const context = active.length ? `Showing ${eligibleLabels(scope).size} matching labels when you scan.` :
+    "Automatic uses every supported crop and condition.";
+  ui["mode-note"].textContent = cleared ? `Incompatible filters were cleared. ${context}` : context;
 }
 
 function clearResults() {
@@ -148,43 +143,21 @@ function showError(message) {
   ui["run-error"].hidden = false;
 }
 
-async function renderConditionResource(result) {
-  const [crop, condition] = result.ranking[0].label.split("__");
-  const panel = ui["condition-resource"];
-  panel.replaceChildren(guideLink(crop), " · ", diagnosticLink(crop, condition));
-  panel.hidden = false;
-  const note = await reference.summary(crop, condition);
-  if (latestResult === result && note?.signs) panel.prepend(note.signs, document.createElement("br"));
-}
-
-function validateRanking(payload, crop) {
+function validateRanking(payload, scope, eligible) {
   const ranking = payload?.ranking;
-  const expectedCount = crop ? catalog[crop].length : modelLabels.size;
-  if (payload?.crop !== crop || !Array.isArray(ranking) || ranking.length !== expectedCount ||
-      new Set(ranking.map((entry) => entry?.label)).size !== expectedCount ||
+  if (!payload || Object.keys(scope).some((key) => payload[key] !== scope[key]) ||
+      !Array.isArray(ranking) || ranking.length !== eligible.size ||
+      new Set(ranking.map((entry) => entry?.label)).size !== eligible.size ||
       !modelLabels.has(payload.automatic_label) ||
-      !ranking.every((entry, index) =>
-        entry && modelLabels.has(entry.label) && (!crop || entry.label.startsWith(`${crop}__`)) &&
+      !ranking.every((entry, index) => entry && eligible.has(entry.label) &&
         Number.isFinite(entry.score) && entry.score >= 0 && entry.score <= 1 &&
         (index === 0 || entry.score <= ranking[index - 1].score))) {
     throw new Error("LeafCheck returned an unreadable result. Check the photo again.");
   }
 }
 
-function renderReference() {
-  ui.reference.hidden = true;
-  if (!latestResult || !knownCondition) return;
-  const { ranking } = latestResult;
-  const index = ranking.findIndex(({ label }) => label.split("__")[1] === knownCondition);
-  if (index < 0) return;
-  ui.reference.textContent = index === 0
-    ? `The top match is your selected condition, ${title(knownCondition)}.`
-    : `${title(knownCondition)} ranked ${index + 1} of ${ranking.length} (${percent(ranking[index].score)} model score).`;
-  ui.reference.hidden = false;
-}
-
 function render(result) {
-  const { ranking, crop, automatic_label: automatic } = result;
+  const { ranking, automatic_label: automatic } = result;
   ui.predictions.replaceChildren();
   for (const [index, { label, score }] of ranking.slice(0, 3).entries()) {
     const [plant, condition] = label.split("__");
@@ -197,11 +170,9 @@ function render(result) {
     const name = document.createElement("strong");
     name.textContent = title(condition);
     description.append(name);
-    if (condition !== "healthy") {
-      const cropName = document.createElement("small");
-      cropName.textContent = title(plant);
-      description.append(cropName);
-    }
+    const cropName = document.createElement("small");
+    cropName.textContent = title(plant);
+    description.append(cropName);
     const value = document.createElement("span");
     value.className = "score";
     value.textContent = percent(score);
@@ -211,17 +182,18 @@ function render(result) {
     ui.predictions.append(item);
   }
 
-  ui.scope.textContent = crop ? `Crop-guided · ${title(crop)}` : "Automatic";
-  const automaticCrop = automatic.split("__")[0];
-  ui["crop-note"].textContent = `Automatic mode ranked ${title(automaticCrop)} first. Check the plant selection if you expected a different crop.`;
-  ui["crop-disagreement"].hidden = !crop || crop === automaticCrop;
-  renderReference();
+  const active = describeScope(result);
+  ui.scope.textContent = active.length ? `Filtered · ${active.join(" · ")}` : "Automatic";
+  const [automaticCrop, automaticCondition] = automatic.split("__");
+  ui["automatic-note"].textContent = `Without filters, LeafCheck ranked ${title(automaticCondition)} on ${title(automaticCrop)} first.`;
+  ui["scope-disagreement"].hidden = !active.length || ranking[0].label === automatic;
   ui.empty.hidden = true;
   ui.results.hidden = false;
   ui["view-results"].hidden = false;
   ui["top-score"].textContent = percent(ranking[0].score);
-  ui["score-note"].textContent = "Confidence is the model’s score for its first match. Unfamiliar photos can still score highly.";
-  renderConditionResource(result);
+  const [crop, condition] = ranking[0].label.split("__");
+  ui["condition-resource"].replaceChildren(guideLink(crop, condition));
+  ui["condition-resource"].hidden = false;
   ui["run-status"].textContent = "Photo checked. Results are ready.";
 }
 
@@ -238,19 +210,20 @@ function completeScan(result, scan) {
 }
 
 async function predict(event) {
-  if (!modelReady || !photo || request || event.detail > 1) return;
+  if (!modelReady || !photo || request || event?.detail > 1) return;
   clearResults();
-  const crop = ui.plant.value || null;
+  const scope = selectedScope();
+  const eligible = eligibleLabels(scope);
   const activePhoto = photo;
-  const scan = { filename: activePhoto.name, crop, condition: knownCondition || null, modelVersion };
+  const scan = { filename: activePhoto.name, ...scope, group: groups[scope.group]?.name, modelVersion };
   if (cachedPrediction && cachedPrediction.photo === activePhoto && backendState === "ready") {
     try {
       const ranking = Object.entries(cachedPrediction.class_scores)
-        .filter(([label]) => !crop || label.startsWith(`${crop}__`))
+        .filter(([label]) => eligible.has(label))
         .map(([label, score]) => ({ label, score }))
         .sort((a, b) => b.score - a.score);
-      const result = { crop, automatic_label: cachedPrediction.automatic_label, ranking };
-      validateRanking(result, crop);
+      const result = { ...scope, automatic_label: cachedPrediction.automatic_label, ranking };
+      validateRanking(result, scope, eligible);
       completeScan(result, scan);
     } catch (error) {
       ui.empty.textContent = "No result for this photo.";
@@ -265,7 +238,9 @@ async function predict(event) {
   ui.run.textContent = "Checking…";
   ui.empty.textContent = "Checking photo…";
   const query = new URLSearchParams();
-  if (crop) query.set("crop", crop);
+  for (const [key, value] of Object.entries(scope)) {
+    if (value) query.set(key, value);
+  }
   const timeout = setTimeout(() => controller.abort("timeout"), requestTimeout);
   try {
     const url = query.size ? `/api/predict/regional?${query}` : "/api/predict/regional";
@@ -279,7 +254,7 @@ async function predict(event) {
       throw new Error(result?.error || "LeafCheck could not check this photo. Try again.");
     }
     if (request !== controller) return;
-    validateRanking(result, crop);
+    validateRanking(result, scope, eligible);
     if (result.class_scores && typeof result.class_scores === "object") {
       cachedPrediction = {
         photo: activePhoto,
@@ -334,26 +309,18 @@ window.addEventListener("dragover", (event) => {
 window.addEventListener("drop", (event) => {
   if (event.dataTransfer.types.includes("Files")) event.preventDefault();
 });
-ui.group.addEventListener("change", () => {
-  const previousPlant = ui.plant.value;
-  replaceOptions(ui.plant, "Automatic", availablePlants());
-  updateConditions();
-  if (ui.plant.value !== previousPlant) clearResults();
-});
-ui.plant.addEventListener("change", () => {
-  updateConditions();
-  clearResults();
-});
-ui.condition.addEventListener("change", () => {
-  knownCondition = ui.condition.value;
-  updateConditions();
-  renderReference();
-});
+for (const select of [ui.group, ui.plant, ui.condition]) {
+  select.addEventListener("change", () => {
+    updateFilters();
+    clearResults();
+  });
+}
 ui["use-automatic"].addEventListener("click", () => {
-  ui.plant.value = "";
-  updateConditions();
+  ui.group.value = ui.plant.value = ui.condition.value = "";
+  updateFilters();
   clearResults();
   ui.run.focus();
+  predict();
 });
 ui.run.addEventListener("click", predict);
 
@@ -382,46 +349,52 @@ const statuses = {
 
 function updateStatusDisplay() {
   const state = request ? "processing" : backendState;
-  const [label, detail] = statuses[state];
-  ui["system-line"].dataset.state = state;
+  const [label] = statuses[state];
   if (ui["model-status"].textContent !== label) ui["model-status"].textContent = label;
-  if (ui["status-detail"].textContent !== detail) ui["status-detail"].textContent = detail;
   ui["retry-status"].hidden = state !== "limited" && state !== "unavailable";
+}
+
+async function getStatus(brief = false) {
+  const path = brief ? "/api/status?brief=1" : "/api/status";
+  const response = await fetch(path, { signal: AbortSignal.timeout(2500), cache: "no-store" });
+  if (!response.ok) throw new Error("Local backend unavailable");
+  const status = await response.json();
+  if (!Object.hasOwn(statuses, status.state) || typeof status.ready !== "boolean") {
+    throw new Error("Unreadable system state");
+  }
+  return status;
 }
 
 async function readStatus() {
   try {
-    const response = await fetch("/api/status", { signal: AbortSignal.timeout(2500), cache: "no-store" });
-    if (!response.ok) throw new Error("Local backend unavailable");
-    const status = await response.json();
-    if (!Object.hasOwn(statuses, status.state) || typeof status.ready !== "boolean") {
-      throw new Error("Unreadable system state");
+    let status = await getStatus(Boolean(lastStatusKey));
+    const statusKey = (value) => `${value.checkpoint_sha256}:${value.ready}`;
+    if (lastStatusKey && status.checkpoint_sha256 && lastStatusKey !== statusKey(status)) {
+      status = await getStatus();
     }
     backendState = status.state;
     modelReady = status.ready;
-    if (status.classes?.length) {
-      const statusKey = `${status.checkpoint_sha256}:${modelReady}`;
-      if (lastStatusKey !== statusKey) {
-        const nextCatalog = loadCatalog(status);
-        if (checkpoint !== status.checkpoint_sha256) cachedPrediction = null;
-        checkpoint = status.checkpoint_sha256;
-        catalog = nextCatalog;
-        modelLabels = new Set(status.classes);
-        modelVersion = status.model?.version ?? modelVersion;
-        reference.setCatalog(catalog);
-        reference.show(activePage, activeParams);
-        replaceOptions(ui.plant, "Automatic", availablePlants());
-        updateConditions();
-        showModelInfo(catalog, status.model, modelReady);
-        lastStatusKey = statusKey;
-      }
-    } else if (!catalog) {
+    if (status.classes?.length && lastStatusKey !== statusKey(status)) {
+      const nextCatalog = loadCatalog(status);
+      if (checkpoint !== status.checkpoint_sha256) cachedPrediction = null;
+      checkpoint = status.checkpoint_sha256;
+      catalog = nextCatalog;
+      groups = status.groups ?? {};
+      modelLabels = new Set(status.classes);
+      modelVersion = status.model?.version ?? modelVersion;
+      reference.setCatalog(catalog);
+      reference.show(activePage, activeParams);
+      replaceOptions(ui.group, "All crop groups", Object.keys(groups), (key) => groups[key].name);
+      updateFilters();
+      showModelInfo(catalog, status.model, modelReady);
+      lastStatusKey = statusKey(status);
+    } else if (!lastStatusKey) {
       ui["model-facts"].textContent = statuses[backendState][1];
     }
   } catch {
     modelReady = false;
     backendState = "unavailable";
-    if (!catalog) ui["model-facts"].textContent = statuses.unavailable[1];
+    if (!lastStatusKey) ui["model-facts"].textContent = statuses.unavailable[1];
   }
   ui.context.disabled = !modelReady;
   ui.run.disabled = !modelReady || !photo;
@@ -434,13 +407,14 @@ function refreshStatus() {
   clearTimeout(statusTimer);
   statusRequest = readStatus().finally(() => {
     statusRequest = null;
-    statusTimer = setTimeout(refreshStatus, backendState === "ready" ? 12000 : 2000);
+    if (!document.hidden) statusTimer = setTimeout(refreshStatus, backendState === "ready" ? 15000 : 2000);
   });
   return statusRequest;
 }
 
 ui["retry-status"].addEventListener("click", refreshStatus);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) refreshStatus();
+  if (document.hidden) clearTimeout(statusTimer);
+  else refreshStatus();
 });
 refreshStatus();

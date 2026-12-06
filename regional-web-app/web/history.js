@@ -3,7 +3,7 @@ import { pageLink } from "./navigation.js";
 
 export const historyKey = "leafcheck.scan-history.v1";
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
-const describeMode = (mode) => mode === "guided" ? "Crop-guided" : "Automatic";
+const describeMode = (mode) => mode === "guided" ? "Filtered" : "Automatic";
 const describeMatch = (label) => {
   const [crop, condition] = label.split("__");
   return `${title(condition)} · ${title(crop)}`;
@@ -25,12 +25,13 @@ function updateScans(action) {
   return locks ? locks.request(historyKey, action) : Promise.resolve().then(action);
 }
 
-export async function saveScan({ filename, crop, condition, modelVersion, result }) {
+export async function saveScan({ filename, group, crop, condition, modelVersion, result }) {
   const scan = {
     id: crypto.randomUUID(),
     time: new Date().toISOString(),
     filename,
-    mode: crop ? "guided" : "automatic",
+    mode: group || crop || condition ? "guided" : "automatic",
+    ...(group ? { knownGroup: group } : {}),
     knownCrop: crop,
     knownCondition: condition,
     modelVersion,
@@ -84,16 +85,16 @@ export function setupHistory() {
     time.dateTime = scan.time;
     const meta = element("p");
     meta.append(time, ` · ${describeMode(scan.mode)}`);
-    const selections = element("p",
-      `Your selections: ${scan.knownCrop ? title(scan.knownCrop) : "Any crop"} · ${scan.knownCondition ? title(scan.knownCondition) : "Unknown condition"}`);
+    const filters = [scan.knownGroup, scan.knownCrop && title(scan.knownCrop),
+      scan.knownCondition && title(scan.knownCondition)].filter(Boolean);
+    const selections = element("p", filters.length ? `Your selections · ${filters.join(" · ")}` : "All supported labels");
     const scores = element("ol");
     for (const match of scan.matches) {
       scores.append(element("li", `${describeMatch(match.label)} (${percent(match.score)} model confidence)`));
     }
     const references = element("p");
     references.append(
-      link("Crop Guide", pageLink("crop-guide", { crop: predictedCrop })), " · ",
-      link("Diagnostics", pageLink("diagnostics", { crop: predictedCrop, condition: predictedCondition })),
+      link("Read about this match in the guide", pageLink("crop-guide", { crop: predictedCrop, condition: predictedCondition })),
     );
     const remove = element("button", "Delete scan");
     remove.className = "text-button danger";
@@ -145,7 +146,7 @@ export function setupHistory() {
       (!crop.value || crops.includes(crop.value)) &&
       (!condition.value || conditions.includes(condition.value)) &&
       (!mode.value || scan.mode === mode.value) &&
-      matchesSearch(search.value, [scan.filename, ...crops, ...conditions])
+      matchesSearch(search.value, [scan.filename, scan.knownGroup, ...crops, ...conditions])
     );
     selected.sort((a, b) => sort.value === "oldest"
       ? a.scan.time.localeCompare(b.scan.time)

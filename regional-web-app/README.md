@@ -19,23 +19,22 @@ Use the same browser profile, host, and port to keep access to your scan history
 ## Check a leaf
 
 1. Choose or drop one JPEG or PNG up to 10 MB and 25 megapixels.
-2. Leave the crop on **Automatic** to rank all supported labels. Select a crop to show only that crop's conditions with their original scores.
-3. Use **More options** to narrow the crop picker or compare a known condition. The condition is a comparison and does not change the model scores.
-4. Select **Check photo**. The first result and its confidence appear together in the results panel. A confidence score can be high for an unfamiliar photo. Use **Diagnostics** to compare symptoms and find Extension resources.
-5. Successful scans appear in **History**, including the selections used at submission time. **Crop Guide** includes the model's supported crops, USDA acreage for the app's 14-county region, and separate examples for gardens and farm markets.
+2. Use any combination of **Crop group**, **Specific plant**, and **Specific disease or condition**. LeafCheck narrows the options to valid combinations. Leave the filters open to use Automatic.
+3. Select **Check photo**. Filters narrow the ranking using the original model scores. If a filter changes the first match, LeafCheck also shows the unfiltered first match.
+4. Open the **Crop & Disease Guide** from a result or the menu. Pick a plant and condition for symptom notes, or browse regional acreage and garden crops. Open **History** to revisit earlier scans.
 
 ### Demonstration fixtures
 
 - Use `demo-fixtures/rice-brown-spot-correct.jpg` in Automatic mode. Expect **Brown spot · Rice**, about **43.9% model confidence**. Image from Hossain et al., *Dhan-Shomadhan*, original file `bsf_11.jpg`, licensed CC BY 4.0. [Original dataset](https://data.mendeley.com/datasets/znsxdctwtt/1)
-- Use `demo-fixtures/cucumber-healthy-wrong-crop.jpg` to show a model limitation. The source label is healthy cucumber. Automatic ranks **Downy mildew · Soybean** first. Guiding it to Cucumber ranks **Angular leaf spot** first. Select **Healthy** under More options to see where it ranks. Image from Sultana et al., *Cucumber Disease Recognition Dataset*, original file `Original Image/Fresh Leaf/Fresh Leaf (105).jpg`, licensed CC BY 4.0. [Original dataset](https://data.mendeley.com/datasets/y6d3z6f8z9/1)
+- Use `demo-fixtures/cucumber-healthy-wrong-crop.jpg` to show a model limitation. The source label is healthy cucumber. Automatic ranks **Downy mildew · Soybean** first. Guiding it to Cucumber ranks **Angular leaf spot** first. Choose **Healthy** under Specific disease or condition to see the raw score for that one matching label. Image from Sultana et al., *Cucumber Disease Recognition Dataset*, original file `Original Image/Fresh Leaf/Fresh Leaf (105).jpg`, licensed CC BY 4.0. [Original dataset](https://data.mendeley.com/datasets/y6d3z6f8z9/1)
 
 ## Model and verification
 
 | File or folder | Contents |
 |---|---|
-| `web/index.html`, `web/styles.css` | Five views, shared navigation, and responsive styles |
+| `web/index.html`, `web/styles.css` | Four views, shared navigation, and responsive styles |
 | `web/app.js`, `web/history.js` | Scan workflow, mode feedback, live status, and browser history |
-| `web/guide.js`, `web/crop-guide.json`, `web/field-notes.json` | Local crop records, condition references, and extension sources |
+| `web/guide.js`, `web/crop-guide.json`, `web/field-notes.json` | On-demand crop records, dependent condition selection, and extension sources |
 | `web/info.js` | Verified model specifications and validation results |
 | `server.py` | Loopback HTTP server, input checks, regional inference, and verified checkpoint download |
 | `models/regional/` | Weights, class map, preprocessing, freeze record, and runtime |

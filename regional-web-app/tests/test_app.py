@@ -129,6 +129,49 @@ class RegionalAppTests(unittest.TestCase):
             self.assertTrue(row["label"].startswith("cucumber__"))
             self.assertEqual(row["score"], payload["class_scores"][row["label"]])
 
+    def test_brief_status_skips_catalog_and_model_metadata(self):
+        with self.response("/api/status") as response:
+            detailed = response.read()
+        with self.response("/api/status?brief=1") as response:
+            brief = response.read()
+        source = json.loads(detailed)
+        self.assertEqual(json.loads(brief), {key: source[key] for key in ("ready", "state", "checkpoint_sha256")})
+        self.assertLess(len(brief) * 5, len(detailed))
+        groups = source["groups"].values()
+        self.assertCountEqual([plant for group in groups for plant in group["plants"]], source["crops"])
+
+    def test_group_crop_and_condition_filters_intersect_without_rescoring(self):
+        image = (FIXTURES / "rice-brown-spot-correct.jpg").read_bytes()
+        route = "/api/predict/regional"
+        _, baseline = self.send(route, image)
+        for parameters, expected in (
+            ("group=field", [label for label in self.model.classes
+                             if label.partition("__")[0] in self.httpd.groups["field"]["plants"]]),
+            ("condition=brown_spot", ["rice__brown_spot", "soybean__brown_spot"]),
+            ("group=field&crop=rice&condition=brown_spot", ["rice__brown_spot"]),
+            ("group=vegetable&condition=early_blight", ["potato__early_blight", "tomato__early_blight"]),
+        ):
+            with self.subTest(parameters=parameters):
+                status, scoped = self.send(f"{route}?{parameters}", image)
+                self.assertEqual(status, HTTPStatus.OK)
+                self.assertEqual(scoped["class_scores"], baseline["class_scores"])
+                self.assertEqual(scoped["elapsed_ms"], 0.0)
+                self.assertEqual(scoped["automatic_label"], baseline["automatic_label"])
+                self.assertCountEqual([row["label"] for row in scoped["ranking"]], expected)
+                for row in scoped["ranking"]:
+                    self.assertEqual(row["score"], baseline["class_scores"][row["label"]])
+
+    def test_incompatible_and_duplicate_scan_filters_return_errors(self):
+        for parameters in (
+            "group=fruit&crop=rice", "crop=apple&condition=brown_spot",
+            "group=fruit&condition=early_blight", "group=unknown",
+            "condition=", "crop=rice&crop=soybean",
+        ):
+            with self.subTest(parameters=parameters):
+                status, result = self.send(f"/api/predict/regional?{parameters}", b"invalid image")
+                self.assertEqual(status, HTTPStatus.BAD_REQUEST)
+                self.assertNotIn("could not be read", result["error"])
+
     def test_common_photo_encodings(self):
         for mode, image_format in (("L", "PNG"), ("RGBA", "PNG"), ("RGB", "JPEG")):
             with self.subTest(mode=mode):

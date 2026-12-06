@@ -10,7 +10,8 @@ export function setupNavigation(activate) {
 
   function showPage(focus) {
     const [hash, query] = location.hash.slice(1).split("?", 2);
-    const name = pages.has(hash) ? hash : "home";
+    const route = hash === "diagnostics" ? "crop-guide" : hash;
+    const name = pages.has(route) ? route : "home";
     const changed = active !== name;
     active = name;
     for (const [id, page] of pages) page.hidden = id !== name;

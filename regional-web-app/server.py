@@ -27,6 +27,13 @@ DEFAULT_PORT = 8765
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 25_000_000
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+CROP_GROUPS = {
+    "fruit": {"name": "Fruit & berries", "plants": ["apple", "blueberry", "cherry", "grape", "peach", "strawberry"]},
+    "vegetable": {"name": "Vegetables", "plants": ["bell_pepper", "cabbage", "carrot", "cucumber", "onion",
+                                                "pea", "potato", "pumpkin", "squash", "tomato", "zucchini"]},
+    "field": {"name": "Field crops", "plants": ["bean", "corn", "rice", "rye", "sorghum", "soybean", "wheat"]},
+    "tea": {"name": "Tea", "plants": ["tea"]},
+}
 RUNTIME_FILES = (
     "model.pt", "class_to_idx.json", "preprocessing.json", "config.json",
     "runtime/leafcheck/__init__.py", "runtime/leafcheck/inference.py",
@@ -101,13 +108,24 @@ class RegionalServer(ThreadingHTTPServer):
         self.model_lock = Lock()
         self.prediction_cache = OrderedDict()
         self.prediction_cache_size = 32
-        self.crops = {}
         self.bundled_classes = read_bundled_classes() if predictor is None else predictor.classes
+        self.groups = self.crop_groups(self.bundled_classes)
+        self.crops = {}
         if predictor is not None:
             self.set_predictor(predictor)
         super().__init__(address, Handler)
 
+    @staticmethod
+    def crop_groups(classes):
+        plants = {label.partition("__")[0] for label in classes}
+        return {
+            key: {"name": group["name"], "plants": [plant for plant in group["plants"] if plant in plants]}
+            for key, group in CROP_GROUPS.items() if plants.intersection(group["plants"])
+        }
+
     def set_predictor(self, predictor):
+        self.groups = self.crop_groups(predictor.classes)
+        self.crops = {}
         for label in predictor.classes:
             crop, condition = label.split("__", 1)
             self.crops.setdefault(crop, []).append(condition)
@@ -176,13 +194,18 @@ class Handler(SimpleHTTPRequestHandler):
             pass  # The browser canceled or replaced this upload.
 
     def do_GET(self):
-        path = urlsplit(self.path).path
-        if path == "/api/status":
+        request = urlsplit(self.path)
+        if request.path == "/api/status":
             predictor = self.server.predictor
             state = "limited" if self.server.model_error or self.server.inference_error else (
                 "ready" if predictor is not None else "initializing"
             )
             payload = {"ready": predictor is not None, "state": state}
+            if predictor is not None or self.server.bundled_classes:
+                payload["checkpoint_sha256"] = CHECKPOINT_SHA256
+            if parse_qs(request.query).get("brief") == ["1"]:
+                return self.send_json(payload)
+            payload["groups"] = self.server.groups
             if predictor is not None:
                 payload.update(
                     checkpoint_sha256=CHECKPOINT_SHA256,
@@ -193,7 +216,7 @@ class Handler(SimpleHTTPRequestHandler):
             elif self.server.bundled_classes:
                 payload.update(checkpoint_sha256=CHECKPOINT_SHA256, classes=self.server.bundled_classes)
             return self.send_json(payload)
-        if path == "/api/model/checkpoint":
+        if request.path == "/api/model/checkpoint":
             return self.send_checkpoint()
         return super().do_GET()
 
@@ -222,10 +245,29 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({"error": "Unknown upload route."}, HTTPStatus.NOT_FOUND)
         if self.server.predictor is None:
             return self.send_json({"error": "The local model is not ready yet."}, HTTPStatus.SERVICE_UNAVAILABLE)
-        crop_values = parse_qs(request.query, keep_blank_values=True).get("crop", [])
-        if crop_values and (len(crop_values) != 1 or crop_values[0] not in self.server.crops):
+        query = parse_qs(request.query, keep_blank_values=True)
+        scope = {}
+        for key in ("group", "crop", "condition"):
+            values = query.get(key, [])
+            if values and (len(values) != 1 or not values[0]):
+                return self.send_json({"error": "Choose one value for each filter."}, HTTPStatus.BAD_REQUEST)
+            scope[key] = values[0] if values else None
+
+        group, crop, condition = (scope[key] for key in ("group", "crop", "condition"))
+        if group is not None and group not in self.server.groups:
+            return self.send_json({"error": "Choose a supported crop group."}, HTTPStatus.BAD_REQUEST)
+        if crop is not None and crop not in self.server.crops:
             return self.send_json({"error": "Choose a supported plant or use Automatic."}, HTTPStatus.BAD_REQUEST)
-        crop = crop_values[0] if crop_values else None
+        plants = self.server.groups[group]["plants"] if group else self.server.crops
+        if crop and crop not in plants:
+            return self.send_json({"error": "Choose a plant in the selected crop group."}, HTTPStatus.BAD_REQUEST)
+        if crop:
+            plants = [crop]
+        labels = {f"{plant}__{label}" for plant in plants for label in self.server.crops[plant]
+                  if condition is None or condition == label}
+        if not labels:
+            return self.send_json({"error": "This condition is outside the selected plant or crop group."},
+                                  HTTPStatus.BAD_REQUEST)
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
@@ -275,11 +317,10 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({"error": "Choose a photo up to 25 megapixels."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
         except (UnidentifiedImageError, OSError, ValueError, SyntaxError):
             return self.send_json({"error": "This photo could not be read. Try another JPEG or PNG."}, HTTPStatus.BAD_REQUEST)
-        eligible = scores if crop is None else {label: score for label, score in scores.items()
-                                                if label.split("__", 1)[0] == crop}
-        ranking = sorted(eligible.items(), key=lambda item: -item[1])
+        ranking = sorted(((label, score) for label, score in scores.items() if label in labels),
+                         key=lambda item: -item[1])
         return self.send_json({
-            "crop": crop,
+            **scope,
             "automatic_label": automatic_label,
             "ranking": [{"label": label, "score": score} for label, score in ranking],
             "class_scores": scores,

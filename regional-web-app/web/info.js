@@ -1,4 +1,4 @@
-import { element, title } from "./format.js";
+import { element } from "./format.js";
 
 const number = new Intl.NumberFormat();
 const percent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 2 });
@@ -8,14 +8,6 @@ export function showModelInfo(catalog, model, ready) {
   const entries = Object.entries(catalog);
   const classCount = entries.reduce((count, [, conditions]) => count + conditions.length, 0);
   get("model-facts").textContent = `${entries.length} crops · ${classCount} crop–condition labels`;
-  const classes = get("model-class-list");
-  classes.replaceChildren();
-  for (const [crop, conditions] of entries) {
-    const item = element("li");
-    item.append(element("strong", title(crop)), element("p", [...conditions].sort().map(title).join(", ")));
-    classes.append(item);
-  }
-  get("model-classes").hidden = false;
   get("model-download").hidden = !ready;
   if (!model) return;
 
