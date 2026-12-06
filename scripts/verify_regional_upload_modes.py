@@ -74,9 +74,18 @@ def verify(url, artifact, registered, output, repetitions):
         samples = list(pool.map(lambda _: request(url, endpoint['regional_only'], data, mime)['models'][key], range(6)))
     if any(row['class_scores'] != standalone[path]['class_scores'] for row in samples):
         raise ValueError('Concurrent regional results changed their scores')
+    apple = {name: value for name, value in standalone[path]['class_scores'].items() if name.startswith('apple__')}
+    for mode, key_name in [('regional_only', 'crop'), ('comparison', 'regional_crop')]:
+        scoped = request(url, f'{endpoint[mode]}?{key_name}=apple', data, mime)['models'][key]
+        if (scoped['crop'] != 'apple' or list(scoped['class_scores']) != list(apple)
+                or scoped['label'] != max(apple, key=apple.__getitem__)
+                or scoped['score'] != scoped['class_scores'][scoped['label']]
+                or any(abs(scoped['class_scores'][name] - score) > 1e-5 for name, score in apple.items())):
+            raise ValueError('Known apple changed score semantics or returned candidates outside the selected crop')
     errors = {}
     for route, body, expected in [(endpoint['regional_only'], b'invalid image', 400),
-                                  (endpoint['regional_only'] + '?crop=potato', data, 400)]:
+                                  (endpoint['regional_only'] + '?crop=unsupported', data, 400),
+                                  (endpoint['regional_only'] + '?crop=apple&crop=potato', data, 400)]:
         try:
             request(url, route, body)
         except HTTPError as error:

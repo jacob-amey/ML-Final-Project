@@ -199,15 +199,27 @@ class RegionalCNN:
         self.model = predictor(artifact)
         if self.model.metadata["dataset_fingerprint"] != freeze["dataset_fingerprint"]:
             raise ValueError("Regional checkpoint dataset differs from its freeze")
+        self.crop_classes = {}
+        for label in self.model.classes:
+            crop = label.split("__", 1)[0]
+            self.crop_classes.setdefault(crop, []).append(label)
         self.lock = threading.Lock()
         self.metadata = {**self.model.metadata, "source": "Frozen regional refinement bundle", "recipe": freeze["selected"],
+                         "supported_crops": {crop: len(labels) for crop, labels in self.crop_classes.items()},
                          "regional_inference_policy": freeze["inference_policy"],
                          "preprocessing": "224 px, EXIF/RGB and bilinear aspect-preserving padding",
                          "comparison_note": "125 regional labels and a separate evaluation protocol. Model scores are not diagnoses."}
 
-    def predict(self, path):
+    def predict(self, path, crop=None):
         with self.lock:
-            return self.model.predict(path)
+            result = self.model.predict(path)
+        if crop is None:
+            return result
+        scores = {label: result["class_scores"][label] for label in self.crop_classes[crop]}
+        label = max(scores, key=scores.__getitem__)
+        return {**result, "label": label, "score": scores[label], "class_scores": scores, "crop": crop,
+                "automatic_crop_agrees": result["label"] in scores,
+                "score_interpretation": "Only conditions for the selected crop are shown. Scores are the original uncalibrated model scores across all 125 labels."}
 
 
 class ModelComparison:
@@ -229,7 +241,7 @@ class ModelComparison:
                                       "ready": False, "error": str(error)}
                 print(f"{key}: {error}", file=sys.stderr)
 
-    def predict(self, path, crop=None):
+    def predict(self, path, crop=None, regional_crop=None):
         results = {}
         for key, _ in self.model_types:
             if key not in self.adapters:
@@ -238,6 +250,8 @@ class ModelComparison:
             try:
                 if key == "final177" and crop is not None:
                     results[key] = self.adapters[key].predict(path, crop=crop)
+                elif key == "regional125" and regional_crop is not None:
+                    results[key] = self.adapters[key].predict(path, crop=regional_crop)
                 else:
                     results[key] = self.adapters[key].predict(path)
             except Exception as error:

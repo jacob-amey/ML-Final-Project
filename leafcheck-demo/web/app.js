@@ -20,6 +20,7 @@ const state = { models: {}, cropCoverage: new Map(), connected: false, connectin
 const cards = {};
 const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const percent = (value) => `${(Number(value) * 100).toFixed(1)}%`;
+const roundsToZero = (value) => percent(value) === '0.0%';
 const clampScore = (value) => Math.min(1, Math.max(0, Number(value)));
 const leafIcon = '<svg aria-hidden="true"><use href="#leaf"/></svg>';
 
@@ -57,6 +58,18 @@ function updateCropCoverage(model) {
   $('#crop-coverage').hidden = names.length === 0;
 }
 
+function updateRegionalCrops() {
+  const model = state.models.regional125;
+  const crops = model?.ready ? model.supported_crops || {} : {};
+  const control = $('#regional-crop-context');
+  const previousCrop = control.value;
+  const options = Object.entries(crops).sort(([a], [b]) => a.localeCompare(b));
+  control.replaceChildren(new Option('Automatic · all crops', ''), ...options.map(([crop, count]) =>
+    new Option(`${prettyLabel(crop)} · ${count} ${count === 1 ? 'condition' : 'conditions'}`, crop)));
+  if (Object.hasOwn(crops, previousCrop)) control.value = previousCrop;
+  $('#regional-crop-controls').hidden = options.length === 0;
+}
+
 function message(text = '', error = false) {
   $('#app-message').hidden = !text;
   $('#app-message').textContent = text;
@@ -74,6 +87,7 @@ function updateControls() {
   $('#regional-button').hidden = !state.regionalOnly && !state.models.regional125?.ready;
   $('#regional-button').disabled = openingPhoto || state.busy || !state.selected || !state.connected || !state.models.regional125?.ready;
   $('#crop-context').disabled = openingPhoto || !state.selected || !state.connected;
+  $('#regional-crop-context').disabled = state.busy || !state.connected || !state.models.regional125?.ready;
   $('#compare-label').textContent = openingPhoto ? 'Opening your photo…' : state.busy ? 'Comparing your leaf…' : 'Run comparison';
   $('#export-button').disabled = openingPhoto || state.busy || !state.results;
   for (const { key } of MODELS) cards[key].classList.toggle('loading', state.busy);
@@ -130,24 +144,37 @@ function renderPrediction(key, prediction) {
     return;
   }
   const uncertain = prediction.decision === 'uncertain';
-  const heading = uncertain ? 'Uncertain guess'
+  // Flag a forced result when even its strongest score rounds to zero at the displayed precision.
+  const weakCropMatch = key === 'regional125' && Boolean(prediction.crop) && roundsToZero(prediction.score);
+  const heading = weakCropMatch ? 'WEAK MATCH FOR SELECTED CROP'
+    : uncertain ? 'Uncertain guess'
     : prediction.scope === 'known_potato' ? 'POTATO-ONLY PREDICTION'
     : prediction.score_origin === 'field_candidate' ? 'FIELD STUDY SUGGESTION'
     : prediction.decision === 'suggestion' ? 'MODEL SUGGESTION' : 'TOP PREDICTION';
   const label = labelParts(prediction.label);
+  const showPlant = key !== 'regional125' || label.title !== 'Healthy';
   if (key === 'createml' && !String(prediction.label).includes('__')) label.plant = 'Original model label';
   const entries = Object.entries(prediction.class_scores).sort((a, b) => b[1] - a[1]);
   const score = clampScore(prediction.score);
+  const displayScore = (value) => key === 'regional125' && value > 0 && roundsToZero(value) ? '&lt;0.05%' : percent(value);
+  const differentCrop = key === 'regional125' && prediction.automatic_crop_agrees === false;
   cards[key].querySelector('.model-result').innerHTML = `
-    <p class="prediction-label${uncertain ? ' uncertain' : ''}">${heading}</p>
+    <p class="prediction-label${uncertain || weakCropMatch ? ' uncertain' : ''}">${heading}</p>
     <h4 class="prediction-name">${escapeHTML(label.title)}</h4>
-    <p class="prediction-plant" title="${escapeHTML(prediction.label)}">${escapeHTML(label.plant)}</p>
-    <div class="score-line"><strong class="score-value">${percent(score)}</strong><span>model score</span></div>
+    ${showPlant ? `<p class="prediction-plant" title="${escapeHTML(prediction.label)}">${escapeHTML(label.plant)}</p>` : ''}
+    <div class="score-line"><strong class="score-value">${displayScore(score)}</strong><span>model score</span></div>
     <meter min="0" max="1" value="${score}" aria-label="Top prediction score"></meter>
     ${uncertain ? '<p class="prediction-note">The top score fell below the suggestion cutoff. Check the other matches below.</p>' : ''}
+    ${weakCropMatch ? '<p class="prediction-note">Every condition for this crop scored below 0.05%. The guess is weak.</p>' : ''}
+    ${differentCrop ? '<p class="prediction-note">In Automatic mode, the model’s strongest guess is for a different crop. Check the crop selection.</p>' : ''}
     ${key === 'regional125' ? `<p class="prediction-note">${escapeHTML(prediction.score_interpretation)} Unfamiliar plants, conditions, and other objects can still receive a high score. For an unclear guess, retake the photo with one affected leaf in focus.</p>` : ''}
     <div class="scores"><div class="scores-heading"><span>CLASS SCORES</span><span>${entries.length > 3 ? `TOP 3 OF ${entries.length}` : `ALL ${entries.length} CLASSES`}</span></div>
-    ${entries.slice(0, 3).map(([name, value]) => `<div class="score-row"><div><span class="class-label" title="${escapeHTML(name)}">${escapeHTML(prettyLabel(name))}</span><span class="class-value">${percent(value)}</span></div><meter min="0" max="1" value="${clampScore(value)}" aria-label="${escapeHTML(name)} score"></meter></div>`).join('')}</div>`;
+    ${entries.slice(0, 3).map(([name, value]) => {
+      const healthy = key === 'regional125' && labelParts(name).title === 'Healthy';
+      const title = healthy ? 'Healthy' : prettyLabel(name);
+      const accessibleLabel = healthy ? title : name;
+      return `<div class="score-row"><div><span class="class-label" title="${escapeHTML(accessibleLabel)}">${escapeHTML(title)}</span><span class="class-value">${displayScore(value)}</span></div><meter min="0" max="1" value="${clampScore(value)}" aria-label="${escapeHTML(accessibleLabel)} score"></meter></div>`;
+    }).join('')}</div>`;
   cards[key].querySelector('.model-time').textContent = `Live prediction · ${Math.round(prediction.elapsed_ms)} ms`;
 }
 
@@ -210,6 +237,7 @@ async function connect() {
     state.models = status.models;
     configureModels(status.regional_only === true);
     updateCropCoverage(state.regionalOnly ? state.models.regional125 : state.models.final177);
+    updateRegionalCrops();
     $('#crop-controls').hidden = !state.models.final177?.crop_context?.potato;
     if ($('#crop-controls').hidden) $('#crop-context').value = '';
     if (!state.regionalOnly) {
@@ -233,6 +261,7 @@ async function connect() {
   } catch (error) {
     state.connected = false;
     $('#crop-coverage').hidden = true;
+    $('#regional-crop-controls').hidden = true;
     $('#connection-text').textContent = 'Local app disconnected';
     $('#connection-status').classList.add('offline');
     $('#connection-status').classList.remove('connected');
@@ -326,6 +355,7 @@ async function compare(regionalOnly = false) {
   const revision = state.revision;
   const selected = state.selected;
   const crop = $('#crop-context').value;
+  const regionalCrop = $('#regional-crop-context').value;
   state.busy = true;
   state.results = null;
   state.controller = new AbortController();
@@ -340,14 +370,20 @@ async function compare(regionalOnly = false) {
   $('#results-context').textContent = regionalOnly ? 'Running the Regional CNN…' : 'Running your saved models…';
   try {
     const body = selected.file || await (await fetch(selected.example.image)).blob();
-    const endpoint = regionalOnly ? '/api/predict/regional' : crop === 'potato' ? '/api/predict?crop=potato' : '/api/predict';
+    const params = new URLSearchParams();
+    if (regionalCrop) params.set(regionalOnly ? 'crop' : 'regional_crop', regionalCrop);
+    if (!regionalOnly && crop === 'potato') params.set('crop', crop);
+    const route = regionalOnly ? '/api/predict/regional' : '/api/predict';
+    const endpoint = params.size ? `${route}?${params}` : route;
     const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': body.type || 'image/jpeg' }, body, signal: state.controller.signal });
     const results = await response.json();
     if (!response.ok) throw new Error(results.error || 'The comparison could not finish.');
     if (revision !== state.revision) return;
     state.results = { ...results, image_name: selected.name, predicted_at: new Date().toISOString() };
     for (const key of requested) renderPrediction(key, results.models[key]);
-    if (regionalOnly) summary('Regional CNN only', state.regionalOnly ? 'The Regional CNN ranked its 125 supported labels.'
+    if (regionalOnly && results.models.regional125?.crop) {
+      summary('Known crop applied', 'The Regional CNN ranked only the conditions for the selected crop.');
+    } else if (regionalOnly) summary('Regional CNN only', state.regionalOnly ? 'The Regional CNN ranked its 125 supported labels.'
       : 'The Regional CNN ranked the supported crop and condition labels. Run the comparison to see the other models.');
     else renderSummary(results);
     $('#results-context').textContent = regionalOnly ? 'Fresh Regional CNN prediction · Processed on this Mac' : 'Fresh predictions · Processed on this Mac';
@@ -375,6 +411,7 @@ function reset() {
   state.pendingUpload = null;
   invalidateResults();
   $('#crop-context').value = '';
+  $('#regional-crop-context').value = '';
   clearObjectURL();
   state.selected = null;
   $('#file-input').value = '';
@@ -477,6 +514,13 @@ function init() {
   $('#compare-button').addEventListener('click', () => compare());
   $('#regional-button').addEventListener('click', () => compare(true));
   $('#coverage-crop').addEventListener('change', showCoveredConditions);
+  $('#regional-crop-context').addEventListener('change', () => {
+    invalidateResults();
+    waitingCards();
+    $('#results-context').textContent = state.selected ? 'Run the Regional CNN with your selection.' : 'Choose a photo, then run the Regional CNN.';
+    summary('Regional crop selection updated', 'This choice applies to the Regional CNN.');
+    message();
+  });
   $('#crop-context').addEventListener('change', () => {
     invalidateResults();
     waitingCards();

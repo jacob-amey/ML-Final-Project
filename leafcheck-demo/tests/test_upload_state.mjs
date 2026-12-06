@@ -28,10 +28,10 @@ function harness(regionalResult) {
   }
   const context = createContext({ document: { querySelector: element, querySelectorAll: () => [] },
     Image: TestImage, URL: { createObjectURL: (file) => `blob:${file.name}`, revokeObjectURL: (url) => revoked.add(url) },
-    AbortController, setTimeout, clearTimeout,
+    AbortController, URLSearchParams, setTimeout, clearTimeout,
     fetch: (path) => {
       requests.push(path);
-      if (path === '/api/predict/regional' && regionalResult) {
+      if ((path === '/api/predict/regional' || path.startsWith('/api/predict/regional?')) && regionalResult) {
         return Promise.resolve({ ok: true, json: async () => ({ source: 'live', models: { regional125: regionalResult } }) });
       }
       throw new Error('Unexpected upload');
@@ -146,8 +146,41 @@ test('Regional-only upload retains the guess and intentionally skips other model
   await app.compare(true);
   assert.deepEqual(app.requests, ['/api/predict/regional']);
   assert.match(app.element('#card-regional125/.model-result').innerHTML, /Leaf blast/);
-  assert.match(app.element('#card-regional125/.model-result').innerHTML, /Rice · healthy/);
+  assert.match(app.element('#card-regional125/.model-result').innerHTML, />Healthy</);
   assert.match(app.element('#card-final177/.model-result').innerHTML, /Skipped for this upload/);
   assert.match(app.element('#results-context').textContent, /Fresh Regional CNN prediction/);
   assert.equal(app.element('#export-button').disabled, false);
+});
+
+test('known crop is sent with the uploaded photo and a healthy result hides the crop name', async () => {
+  const app = harness({ label: 'apple__healthy', score: .42, crop: 'apple', elapsed_ms: 30,
+    score_interpretation: 'Only conditions for the selected crop are shown.', class_scores: {apple__healthy: .42} });
+  app.element('#regional-crop-context').value = 'apple';
+  const upload = app.accept('leaf.jpg');
+  app.resolve('leaf.jpg');
+  await upload;
+  await app.compare(true);
+  assert.deepEqual(app.requests, ['/api/predict/regional?crop=apple']);
+  const card = app.element('#card-regional125/.model-result').innerHTML;
+  assert.match(card, /class="prediction-name">Healthy</);
+  assert.match(card, /class="class-label" title="Healthy">Healthy</);
+  assert.doesNotMatch(card, /prediction-plant|apple/i);
+  assert.match(app.element('#comparison-summary').innerHTML, /Known crop applied/);
+  app.reset();
+  assert.equal(app.element('#regional-crop-context').value, '');
+});
+
+test('tiny known-crop scores keep a visible guess and explain the weak match', () => {
+  const result = { label: 'apple__scab', score: .0000925, crop: 'apple', automatic_crop_agrees: false, elapsed_ms: 40,
+    class_scores: { apple__scab: .0000925, apple__rust: .0000024, apple__black_rot: .00000015 } };
+  const app = harness(result);
+  app.renderPrediction('regional125', result);
+  const card = app.element('#card-regional125/.model-result').innerHTML;
+  assert.match(card, /WEAK MATCH FOR SELECTED CROP/);
+  assert.match(card, /class="prediction-name">Scab</);
+  assert.match(card, /class="score-value">&lt;0\.05%</);
+  assert.match(card, /strongest guess is for a different crop/);
+
+  app.renderPrediction('regional125', { ...result, score: .427, class_scores: { apple__scab: .427 } });
+  assert.doesNotMatch(app.element('#card-regional125/.model-result').innerHTML, /WEAK MATCH FOR SELECTED CROP/);
 });

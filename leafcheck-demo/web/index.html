@@ -64,6 +64,13 @@
           </select>
           <p id="crop-guidance">Choose potato only when you know the crop.</p>
         </div>
+        <div class="crop-context" id="regional-crop-controls" hidden>
+          <label for="regional-crop-context">Known crop for Regional CNN (optional)</label>
+          <select id="regional-crop-context" aria-describedby="regional-crop-guidance">
+            <option value="">Automatic · all crops</option>
+          </select>
+          <p id="regional-crop-guidance">Choose a crop you know to see only its conditions.</p>
+        </div>
         <button class="primary-button full-width" id="compare-button" disabled><span id="compare-label">Run comparison</span><svg><use href="#arrow"/></svg></button>
         <button class="secondary-button full-width" id="regional-button" hidden disabled>Run Regional CNN only</button>
         <p class="upload-note">Each available model processes the same photo.</p>

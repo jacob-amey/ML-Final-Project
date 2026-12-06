@@ -27,6 +27,15 @@ Once dependencies are in place, photos and predictions stay on the Mac.
 The app needs the packaged runtime and weights. It does not need the training
 dataset, notebooks, a GPU, or any other model weights.
 
+**Known crop for Regional CNN** defaults to **Automatic**. Selecting a crop
+limits the Regional guess and alternatives to conditions for that crop. The
+displayed scores keep the original full-model scale. Select **Automatic**
+again when the crop is unknown. A healthy result is displayed as **Healthy**,
+while the full crop-specific label remains in the exported prediction.
+The app flags a weak match if every condition for the selected crop scores
+below the display precision of 0.05%. It still shows the highest-ranked guess.
+A separate note appears if the top automatic guess belongs to another crop.
+
 The manifest and `models/regional_model.json` identify this delivery’s
 source, checkpoint, release and inference policy. The app rejects an invalid
 or mismatched weights bundle. The default port of zero in the command asks

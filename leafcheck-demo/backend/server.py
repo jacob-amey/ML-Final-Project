@@ -114,14 +114,18 @@ def main():
                 return self.send_json({"error": "Use the Regional CNN upload endpoint."}, 404)
             if request.path != "/api/predict" and not regional:
                 return self.send_json({"error": "Unknown endpoint."}, 404)
-            crop_values = parse_qs(request.query, keep_blank_values=True).get("crop", [])
-            if regional and crop_values:
-                return self.send_json({"error": "The Regional CNN uses automatic crop classification."}, 400)
+            query = parse_qs(request.query, keep_blank_values=True)
+            crop_values = [] if regional else query.get("crop", [])
             if crop_values and crop_values != ["potato"]:
                 return self.send_json({"error": "Crop context must be potato, or omitted for automatic mode."}, 400)
-            if regional and "regional125" not in comparison.adapters:
+            regional_values = query.get("crop" if regional else "regional_crop", [])
+            regional_model = comparison.adapters.get("regional125")
+            if (regional or regional_values) and regional_model is None:
                 return self.send_json({"error": "The Regional CNN is unavailable. Check its model bundle and restart LeafCheck."}, 503)
+            if regional_values and (len(regional_values) != 1 or regional_values[0] not in regional_model.crop_classes):
+                return self.send_json({"error": "Choose one supported Regional crop, or use automatic mode."}, 400)
             crop = crop_values[0] if crop_values else None
+            regional_crop = regional_values[0] if regional_values else None
             try:
                 length = int(self.headers.get("Content-Length", "0"))
             except ValueError:
@@ -141,7 +145,7 @@ def main():
                         if regional:
                             # The frozen Regional CNN runtime decodes the original bytes and applies its own
                             # EXIF and RGB preprocessing. This avoids lossless staging and other models.
-                            result = comparison.adapters["regional125"].predict(BytesIO(raw))
+                            result = regional_model.predict(BytesIO(raw), crop=regional_crop)
                             return self.send_json({"source": "live", "models": {"regional125": result}})
                         source.seek(0)
                         source.load()
@@ -150,7 +154,7 @@ def main():
                     path = Path(folder) / "upload.png"
                     # The temporary lossless PNG preserves the RGB pixels for every model.
                     image.save(path, compress_level=0)
-                    result = comparison.predict(path, crop=crop)
+                    result = comparison.predict(path, crop=crop, regional_crop=regional_crop)
                 return self.send_json(result)
             except (Image.DecompressionBombError, Image.DecompressionBombWarning):
                 return self.send_json({"error": PIXEL_LIMIT_MESSAGE}, 413)
