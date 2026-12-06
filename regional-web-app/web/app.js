@@ -44,6 +44,7 @@ const reference = setupReference((plant, condition) => {
   ui.plant.value = plant;
   updateFilters();
   ui.condition.value = condition;
+  if (condition) document.getElementById("photo-options").open = true;
   updateFilters();
   clearResults();
   location.hash = "home";

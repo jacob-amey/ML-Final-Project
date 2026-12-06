@@ -1,5 +1,11 @@
 # LeafCheck Regional frontend enhancement report
 
+## Compact layout revision
+
+The Home page returns to the original two-column scanner and results layout. The plant selector stays visible and crop group and condition filters are in More options. The Crop & Disease Guide remains one page, now with a clearly labeled Crop Guide section and a separate Disease Guide section. A shared plant selection keeps condition choices in sync. Acreage and garden crop lists are available in a collapsed browse section.
+
+All 17 live Python tests and seven JavaScript tests passed. Safari passed 24 checks, including the compact scanner on desktop and at 390 pixels, independent guide sections, the disease dropdown, existing diagnostics links, live scoped inference, and persistent history. This revision changes frontend files and documentation only.
+
 ## Follow-up interface revision
 
 The current release combines the two reference views in a single Crop & Disease Guide. Choose a plant to see its growing notes, then choose a supported condition for the matching profile. The original diagnostics deep links still open the selected plant and condition. The regional acreage and garden views are available from the Browse control.

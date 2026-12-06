@@ -21,10 +21,9 @@ export function setupReference(onPlantSelected) {
   const plant = get("guide-plant");
   const condition = get("guide-condition");
   const search = get("guide-search");
-  const reference = get("guide-reference");
   const cropPanel = get("guide-crop");
   const diseasePanel = get("guide-disease");
-  const records = get("guide-regional");
+  const browse = get("guide-browse");
   const list = get("guide-list");
   const count = get("guide-count");
   let catalog = {};
@@ -51,64 +50,78 @@ export function setupReference(onPlantSelected) {
     condition.disabled = !choices.length;
   }
 
+  function scanButton(label, crop, selectedCondition = "") {
+    const button = element("button", label);
+    button.type = "button";
+    button.className = "text-button";
+    button.addEventListener("click", () => onPlantSelected(crop, selectedCondition));
+    return button;
+  }
+
   function renderDisease() {
-    diseasePanel.replaceChildren(element("h2", condition.value ? title(condition.value) : "Compare leaf symptoms"));
+    diseasePanel.replaceChildren();
+    if (!plant.value) {
+      diseasePanel.append(element("p", "Choose a plant in the Crop Guide to see its conditions."));
+      return;
+    }
     if (!condition.value) {
-      diseasePanel.append(element("p", "Choose a disease or condition to read its signs, context, and next steps."));
+      diseasePanel.append(element("p", "Choose a condition to compare its symptoms."));
       return;
     }
 
-    const facts = health?.crops[plant.value];
-    const content = health?.conditions[`${plant.value}__${condition.value}`] ??
-      (condition.value === "healthy" ? health?.healthy : null);
-    if (!content) {
-      diseasePanel.append(element("p", "The model covers this condition. Use the crop resource below for symptom and diagnosis guidance."));
-      addSource(diseasePanel, health, facts?.diagnosticSource);
+    const crop = plant.value;
+    const selected = condition.value;
+    diseasePanel.append(element("h3", title(selected)));
+    if (!health) {
+      diseasePanel.append(element("p", health === null ? "Condition notes are unavailable." : "Loading condition notes…"));
       return;
     }
 
-    const details = element("dl");
-    details.className = "disease-facts";
-    for (const [key, heading] of [
-      ["what", "About this condition"], ["signs", "What to look for"], ["context", "Disease context"],
-      ["respond", "Next steps"], ["prevent", "Prevention"],
-    ]) {
-      if (content[key]) details.append(element("dt", heading), element("dd", content[key]));
+    const content = health.conditions[`${crop}__${selected}`] ?? (selected === "healthy" ? health.healthy : null);
+    if (content) {
+      const details = element("dl");
+      details.className = "disease-facts";
+      for (const [key, heading] of [
+        ["what", "About this condition"], ["signs", "What to look for"], ["context", "Disease context"],
+        ["respond", "Next steps"], ["prevent", "Prevention"],
+      ]) {
+        if (content[key]) details.append(element("dt", heading), element("dd", content[key]));
+      }
+      diseasePanel.append(details);
+      addSource(diseasePanel, health, content.source);
+    } else {
+      diseasePanel.append(element("p", "See the crop resource for symptom and diagnosis guidance."));
+      addSource(diseasePanel, health, health.crops[crop]?.diagnosticSource);
     }
-    diseasePanel.append(details);
-    addSource(diseasePanel, health, content.source);
+    diseasePanel.append(scanButton("Use this condition in a scan", crop, selected));
   }
 
   function renderPlant() {
     const key = plant.value;
-    reference.hidden = !key;
-    count.textContent = key ? "" : plant.disabled
-      ? "The supported plant list appears when LeafCheck connects."
-      : "Choose a plant to get started.";
+    cropPanel.hidden = !key;
+    count.textContent = plant.disabled ? "The plant list appears when LeafCheck connects." : "";
     cropPanel.replaceChildren();
-    if (!key) return;
-    const facts = health?.crops[key];
-    cropPanel.append(element("h2", title(key)));
-    if (facts) {
-      if (facts.scientific) cropPanel.append(element("i", facts.scientific));
-      cropPanel.append(element("p", facts.description), element("p", facts.regional));
-      addSource(cropPanel, health, facts.regionalSource);
-      if (facts.care) cropPanel.append(element("p", facts.care));
-      if (facts.careSource !== facts.regionalSource) addSource(cropPanel, health, facts.careSource);
-    } else {
-      cropPanel.append(element("p", health ? "This plant is supported by the model." : "Loading the plant reference…"));
+    if (key) {
+      const facts = health?.crops[key];
+      cropPanel.append(element("h3", title(key)));
+      if (facts) {
+        if (facts.scientific) cropPanel.append(element("i", facts.scientific));
+        cropPanel.append(element("p", facts.description), element("p", facts.regional));
+        addSource(cropPanel, health, facts.regionalSource);
+        if (facts.care) cropPanel.append(element("p", facts.care));
+        if (facts.careSource !== facts.regionalSource) addSource(cropPanel, health, facts.careSource);
+      } else {
+        cropPanel.append(element("p", health === undefined ? "Loading growing notes…" : "Growing notes are unavailable."));
+      }
+      cropPanel.append(scanButton(`Use ${title(key)} for a scan`, key));
     }
-    const use = element("button", `Use ${title(key)} for a scan`);
-    use.type = "button";
-    use.className = "text-button";
-    use.addEventListener("click", () => onPlantSelected(key, condition.value));
-    cropPanel.append(use);
     renderDisease();
   }
 
   function renderRegional() {
     const regional = mode.value === "regional";
     const method = get("guide-method");
+    const regionalCount = get("guide-regional-count");
     const sources = get("guide-sources");
     method.textContent = regional
       ? "2022 USDA acreage for 14 Western New York and Finger Lakes counties. County values withheld by USDA are excluded."
@@ -117,7 +130,7 @@ export function setupReference(onPlantSelected) {
     list.replaceChildren();
     const rows = regional ? agriculture?.crops : agriculture?.garden;
     if (!rows) {
-      count.textContent = agriculture === null ? "Regional crop records are unavailable." : "Loading regional crop records…";
+      regionalCount.textContent = agriculture === null ? "Regional crop records are unavailable." : "Loading regional crop records…";
       return;
     }
     const source = agriculture.sources[regional ? "field" : "vegetable"];
@@ -152,38 +165,39 @@ export function setupReference(onPlantSelected) {
       entries.append(item);
     }
     list.append(entries);
-    count.textContent = matches ? `${matches} of ${rows.length} crop entries` : "No crops match that search.";
+    regionalCount.textContent = matches ? `${matches} of ${rows.length} crop entries` : "No crops match that search.";
+  }
+
+  function isVisible() {
+    return !get("crop-guide").hidden;
+  }
+
+  function showRegional() {
+    if (!browse.open || !isVisible()) return;
+    if (!agricultureRequest) {
+      agricultureRequest = readLocal("crop-guide.json").then((guide) => {
+        agriculture = guide;
+        if (browse.open && isVisible()) renderRegional();
+      });
+    }
+    renderRegional();
   }
 
   function render() {
-    const educational = mode.value !== "supported";
-    get("guide-plant-field").hidden = get("guide-condition-field").hidden = educational;
-    get("guide-search-field").hidden = !educational;
-    records.hidden = !educational;
-    const visible = () => !get("crop-guide").hidden;
     if (!healthRequest) {
       healthRequest = readLocal("field-notes.json").then((notes) => {
         health = notes;
-        if (!visible()) return;
-        if (mode.value === "supported") renderPlant();
-        else renderRegional();
+        if (!isVisible()) return;
+        renderPlant();
+        if (browse.open) renderRegional();
       });
     }
-    if (educational) {
-      reference.hidden = true;
-      if (!agricultureRequest) {
-        agricultureRequest = readLocal("crop-guide.json").then((guide) => {
-          agriculture = guide;
-          if (visible() && mode.value !== "supported") renderRegional();
-        });
-      }
-      renderRegional();
-    } else {
-      renderPlant();
-    }
+    renderPlant();
+    showRegional();
   }
 
-  mode.addEventListener("change", render);
+  browse.addEventListener("toggle", showRegional);
+  mode.addEventListener("change", showRegional);
   search.addEventListener("input", renderRegional);
   plant.addEventListener("change", () => {
     condition.value = "";
@@ -197,7 +211,7 @@ export function setupReference(onPlantSelected) {
       if (page !== "crop-guide") return;
       const requested = params.get("crop");
       if (requested && Object.hasOwn(catalog, requested)) {
-        mode.value = "supported";
+        browse.open = false;
         plant.value = requested;
         updateConditions();
         condition.value = catalog[requested].includes(params.get("condition")) ? params.get("condition") : "";

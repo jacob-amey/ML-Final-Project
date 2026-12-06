@@ -19,14 +19,14 @@ Use the same browser profile, host, and port to keep access to your scan history
 ## Check a leaf
 
 1. Choose or drop one JPEG or PNG up to 10 MB and 25 megapixels.
-2. Use any combination of **Crop group**, **Specific plant**, and **Specific disease or condition**. LeafCheck narrows the options to valid combinations. Leave the filters open to use Automatic.
+2. Choose a **Plant** and open **More options** for **Crop group** and **Disease or condition**. Use any combination of the three. LeafCheck narrows the options to valid combinations. Leave the filters open to use Automatic.
 3. Select **Check photo**. Filters narrow the ranking using the original model scores. If a filter changes the first match, LeafCheck also shows the unfiltered first match.
-4. Open the **Crop & Disease Guide** from a result or the menu. Pick a plant and condition for symptom notes, or browse regional acreage and garden crops. Open **History** to revisit earlier scans.
+4. Open the **Crop & Disease Guide** from a result or the menu. Pick a plant in **Crop Guide** and select a condition in **Disease Guide** for its profile. Find regional acreage and garden crops under **Browse regional and garden crops**. Open **History** to revisit earlier scans.
 
 ### Demonstration fixtures
 
 - Use `demo-fixtures/rice-brown-spot-correct.jpg` in Automatic mode. Expect **Brown spot · Rice**, about **43.9% model confidence**. Image from Hossain et al., *Dhan-Shomadhan*, original file `bsf_11.jpg`, licensed CC BY 4.0. [Original dataset](https://data.mendeley.com/datasets/znsxdctwtt/1)
-- Use `demo-fixtures/cucumber-healthy-wrong-crop.jpg` to show a model limitation. The source label is healthy cucumber. Automatic ranks **Downy mildew · Soybean** first. Guiding it to Cucumber ranks **Angular leaf spot** first. Choose **Healthy** under Specific disease or condition to see the raw score for that one matching label. Image from Sultana et al., *Cucumber Disease Recognition Dataset*, original file `Original Image/Fresh Leaf/Fresh Leaf (105).jpg`, licensed CC BY 4.0. [Original dataset](https://data.mendeley.com/datasets/y6d3z6f8z9/1)
+- Use `demo-fixtures/cucumber-healthy-wrong-crop.jpg` to show a model limitation. The source label is healthy cucumber. Automatic ranks **Downy mildew · Soybean** first. Guiding it to Cucumber ranks **Angular leaf spot** first. Choose **Healthy** under More options, then Disease or condition to see the raw score for that one matching label. Image from Sultana et al., *Cucumber Disease Recognition Dataset*, original file `Original Image/Fresh Leaf/Fresh Leaf (105).jpg`, licensed CC BY 4.0. [Original dataset](https://data.mendeley.com/datasets/y6d3z6f8z9/1)
 
 ## Model and verification
 

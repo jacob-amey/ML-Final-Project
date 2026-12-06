@@ -30,91 +30,74 @@
 
   <main class="shell" id="main-content" tabindex="-1">
     <section class="page" id="home" aria-labelledby="home-title">
-      <div class="home-welcome">
-        <h1 id="home-title" tabindex="-1">LeafCheck for Western New York</h1>
-        <p class="intro">A first look at leaf symptoms for local farmers and growers. Our goal is to help you narrow down what you’re seeing and find the right place to learn more.</p>
-      </div>
+      <h1 id="home-title" tabindex="-1">Check a leaf</h1>
+      <p class="intro">Use a sharp photo of one leaf. Choose the plant if you know it.</p>
 
-      <div class="home-layout">
-        <div class="workspace" aria-label="Check a leaf">
-          <section aria-labelledby="photo-title">
-            <h2 id="photo-title">Check a leaf photo</h2>
-            <input id="photo" class="visually-hidden" type="file" aria-describedby="file-info"
-                   accept=".jpg,.jpeg,.png,.mpo,image/jpeg,image/png,image/mpo">
-            <div id="drop-zone" class="upload">
-              <img id="preview" alt="Selected leaf photo" hidden>
-              <div class="upload-actions">
-                <label for="photo" class="file-button">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span id="choose-photo">Choose photo</span>
-                </label>
-                <span id="drop-hint" class="muted">or drop it here</span>
-                <button id="remove-photo" class="text-button" type="button" hidden>Remove</button>
-              </div>
+      <div class="workspace" aria-label="Check a leaf">
+        <section aria-labelledby="photo-title">
+          <h2 id="photo-title">Leaf photo</h2>
+          <input id="photo" class="visually-hidden" type="file" aria-describedby="file-info"
+                 accept=".jpg,.jpeg,.png,.mpo,image/jpeg,image/png,image/mpo">
+          <div id="drop-zone" class="upload">
+            <img id="preview" alt="Selected leaf photo" hidden>
+            <div class="upload-actions">
+              <label for="photo" class="file-button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="choose-photo">Choose photo</span>
+              </label>
+              <span id="drop-hint" class="muted">or drop it here</span>
+              <button id="remove-photo" class="text-button" type="button" hidden>Remove</button>
             </div>
-            <p id="file-info" class="file-info" aria-live="polite">JPEG or PNG · up to 10 MB and 25 megapixels</p>
+          </div>
+          <p id="file-info" class="file-info" aria-live="polite">JPEG or PNG · up to 10 MB and 25 megapixels</p>
 
-            <fieldset id="context" disabled>
-              <legend>Optional filters</legend>
+          <fieldset id="context" disabled>
+            <legend class="visually-hidden">Optional photo details</legend>
+            <div class="field">
+              <label for="plant">Plant <span class="muted">(optional)</span></label>
+              <select id="plant" aria-describedby="plant-note"><option value="">Any plant</option></select>
+              <p class="hint" id="plant-note">Choose a plant to narrow the results.</p>
+            </div>
+            <details id="photo-options">
+              <summary>More options</summary>
               <div class="field">
                 <label for="group">Crop group</label>
                 <select id="group"><option value="">All crop groups</option></select>
               </div>
               <div class="field">
-                <label for="plant">Specific plant</label>
-                <select id="plant"><option value="">Any plant</option></select>
-              </div>
-              <div class="field">
-                <label for="condition">Specific disease or condition</label>
+                <label for="condition">Disease or condition</label>
                 <select id="condition"><option value="">Any condition</option></select>
               </div>
-              <p id="mode-note" class="hint" role="status">Leave the filters open to check every supported plant.</p>
-            </fieldset>
-            <button id="run" class="primary-button" type="button" disabled>Check photo</button>
-            <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
-            <p id="run-error" class="error" role="alert" hidden></p>
-            <button id="retry-status" class="text-button" type="button" hidden>Retry model connection</button>
-          </section>
+            </details>
+            <p id="mode-note" class="callout" role="status">Automatic uses every supported crop and condition.</p>
+          </fieldset>
+          <button id="run" class="primary-button" type="button" disabled>Check photo</button>
+          <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
+          <p id="run-error" class="error" role="alert" hidden></p>
+          <button id="retry-status" class="text-button" type="button" hidden>Retry model connection</button>
+        </section>
 
-          <section class="results-panel" aria-labelledby="results-title">
-            <h2 id="results-title" tabindex="-1">What the photo matches</h2>
-            <p id="empty" class="empty" role="status">Check a photo to see the top matches and their scores.</p>
-            <div id="results" hidden>
-              <p class="results-meta" id="scope"></p>
-              <ol id="predictions" class="predictions"></ol>
-              <div id="scope-disagreement" class="callout" hidden>
-                <p id="automatic-note"></p>
-                <button id="use-automatic" class="text-button" type="button">Show unfiltered results</button>
-              </div>
-              <div class="confidence-panel">
-                <strong>Model confidence</strong> <span id="top-score" class="score"></span>
-                <p class="hint">The score shows how strongly the model matched this photo. Filters keep the original score.</p>
-              </div>
-              <p id="condition-resource" class="condition-resource" hidden></p>
+        <section class="results-panel" aria-labelledby="results-title">
+          <h2 id="results-title" tabindex="-1">Results</h2>
+          <p id="empty" class="empty" role="status">Check a photo to see the top matches and their scores.</p>
+          <div id="results" hidden>
+            <p class="results-meta" id="scope"></p>
+            <ol id="predictions" class="predictions"></ol>
+            <div id="scope-disagreement" class="callout" hidden>
+              <p id="automatic-note"></p>
+              <button id="use-automatic" class="text-button" type="button">Show unfiltered results</button>
             </div>
-            <p id="history-notice" class="hint" role="status" hidden></p>
-            <p id="run-status" class="visually-hidden" role="status"></p>
-          </section>
-        </div>
-
-        <aside class="home-panel photo-panel" aria-labelledby="photo-tips-title">
-          <h2 id="photo-tips-title">Take a useful photo</h2>
-          <p>Use even light and a sharp view of one leaf. Keep the edge of the leaf and the affected area in frame.</p>
-          <p>For spots or growth, check the underside too.</p>
-        </aside>
-
-        <aside class="home-panel crops-panel" aria-labelledby="local-crops-title">
-          <h2 id="local-crops-title">Explore local crops</h2>
-          <p>Look up growing notes and common leaf problems.</p>
-          <ul>
-            <li><a href="#crop-guide?crop=apple">Apple</a></li>
-            <li><a href="#crop-guide?crop=grape">Grape</a></li>
-            <li><a href="#crop-guide?crop=corn">Corn</a></li>
-            <li><a href="#crop-guide?crop=tomato">Tomato</a></li>
-          </ul>
-        </aside>
+            <div class="confidence-panel">
+              <strong>Model confidence</strong> <span id="top-score" class="score"></span>
+              <p class="hint">The score shows how strongly the model matched this photo. Filters keep the original score.</p>
+            </div>
+            <p id="condition-resource" class="condition-resource" hidden></p>
+          </div>
+          <p id="history-notice" class="hint" role="status" hidden></p>
+          <p id="run-status" class="visually-hidden" role="status"></p>
+        </section>
       </div>
     </section>
 
@@ -167,43 +150,47 @@
 
     <section class="page" id="crop-guide" aria-labelledby="guide-title" hidden>
       <h1 id="guide-title" tabindex="-1">Crop &amp; Disease Guide</h1>
-      <p class="intro">Choose a plant to see its growing notes, then pick a disease or condition to compare symptoms.</p>
-      <div class="filters guide-controls" aria-label="Guide selection">
-        <div class="field">
-          <label for="guide-mode">Browse</label>
-          <select id="guide-mode">
-            <option value="supported">Plant and disease reference</option>
-            <option value="regional">Regional crops by reported acreage</option>
-            <option value="garden">Garden and farm-market crops</option>
-          </select>
-        </div>
-        <div class="field" id="guide-plant-field">
+      <p class="intro">Look up a plant’s growing notes or compare its leaf symptoms.</p>
+
+      <section class="content-section" aria-labelledby="crop-reference-title">
+        <h2 id="crop-reference-title">Crop Guide</h2>
+        <div class="field guide-field">
           <label for="guide-plant">Plant</label>
           <select id="guide-plant" disabled><option value="">Choose a plant</option></select>
         </div>
-        <div class="field" id="guide-condition-field">
+        <p id="guide-count" class="hint" role="status"></p>
+        <div id="guide-crop" class="reference-note" hidden></div>
+
+        <details id="guide-browse">
+          <summary>Browse regional and garden crops</summary>
+          <div class="filters">
+            <div class="field">
+              <label for="guide-mode">Crop list</label>
+              <select id="guide-mode">
+                <option value="regional">Regional crops by reported acreage</option>
+                <option value="garden">Garden and farm-market crops</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guide-search">Search the crop list</label>
+              <input id="guide-search" type="search" autocomplete="off" placeholder="For example, apple">
+            </div>
+          </div>
+          <p id="guide-method" class="hint"></p>
+          <p id="guide-regional-count" class="hint" role="status"></p>
+          <ul id="guide-list" class="guide-list"></ul>
+          <p id="guide-sources" class="hint"></p>
+        </details>
+      </section>
+
+      <section class="content-section" aria-labelledby="disease-reference-title">
+        <h2 id="disease-reference-title">Disease Guide</h2>
+        <div class="field guide-field">
           <label for="guide-condition">Disease or condition</label>
           <select id="guide-condition" disabled><option value="">Choose a plant first</option></select>
         </div>
-        <div class="field" id="guide-search-field" hidden>
-          <label for="guide-search">Search crops or symptoms</label>
-          <input id="guide-search" type="search" autocomplete="off" placeholder="For example, apple or leaf spots">
-        </div>
-      </div>
-      <p id="guide-count" class="hint" role="status"></p>
-      <div class="reference-layout" id="guide-reference" hidden>
-        <article class="reference-panel" id="guide-crop"></article>
-        <article class="reference-panel" id="guide-disease"></article>
-      </div>
-      <div id="guide-regional" hidden>
-        <p id="guide-method" class="hint"></p>
-        <ul id="guide-list" class="guide-list"></ul>
-        <p id="guide-sources" class="hint"></p>
-      </div>
-      <section class="content-section">
-        <h2>Confirm a diagnosis with Extension</h2>
-        <p>Contact the clinic if symptoms spread, several plants are affected, or the answer will affect how you manage the crop. Note when symptoms appeared and which parts of the plant are affected.</p>
-        <p><a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> · <a href="https://plantclinic.cornell.edu/services/collection-tips/">Sample collection guidance</a></p>
+        <div id="guide-disease" class="reference-note"></div>
+        <p class="hint">For a confirmed diagnosis, contact the <a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> or read its <a href="https://plantclinic.cornell.edu/services/collection-tips/">sample collection guidance</a>.</p>
       </section>
     </section>
 
@@ -218,7 +205,7 @@
         <h2>How to use LeafCheck</h2>
         <ol class="steps">
           <li>Go to <a href="#home">Home</a> and choose a JPEG or PNG.</li>
-          <li>Use any combination of crop group, plant, and disease when it helps narrow the search. Leave them blank to rank every supported label.</li>
+          <li>Choose a plant if you know it. Open <strong>More options</strong> to add a crop group or disease filter.</li>
           <li>Check the photo, then open the <a href="#crop-guide">Crop &amp; Disease Guide</a> to compare the result with visible symptoms.</li>
         </ol>
       </section>

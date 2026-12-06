@@ -47,10 +47,12 @@ h2 { font-size: 21px; line-height: 1.25; }
 .intro { margin-top: 8px; color: var(--muted); }
 
 .workspace {
-  grid-area: scan;
   display: grid;
   grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
   gap: 36px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
 
 .results-panel {
@@ -268,67 +270,13 @@ dialog::backdrop { background: rgb(35 41 33 / 45%); }
 /* Route headings receive programmatic focus for screen readers. */
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 
-.home-welcome {
-  margin-bottom: 26px;
-  padding: 24px 28px;
-  border-left: 4px solid var(--green);
-  background: #edf2e8;
-}
-.home-welcome .intro { max-width: 68ch; }
-.home-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: "scan scan" "photo crops";
-  align-items: start;
-  gap: 24px;
-}
-.home-panel {
-  min-width: 0;
-  padding: 16px;
-  border-top: 2px solid #8da488;
-  background: #eff2eb;
-}
-.photo-panel { grid-area: photo; }
-.crops-panel { grid-area: crops; }
-.home-panel h2 { font-size: 17px; }
-.home-panel p, .home-panel ul { margin: 8px 0 0; font-size: 14px; }
-.home-panel ul { padding-left: 18px; }
-#context legend { padding: 0; font-weight: 650; }
-#context .field:first-of-type { margin-top: 5px; }
-#context .field + .field { margin-top: 8px; }
-#mode-note { min-height: 1.55em; }
-.reference-layout {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: 18px;
-  margin-top: 14px;
-}
-.reference-panel {
-  min-width: 0;
-  padding: 16px 18px;
-  border: 1px solid var(--border);
-  border-top: 3px solid #8da488;
-  background: var(--paper);
-}
-.reference-panel h2 { margin-bottom: 7px; }
-.reference-panel p { margin: 8px 0; }
+.guide-field { max-width: 360px; margin-top: 10px; }
+#photo-options .field:first-of-type { margin-top: 4px; }
+.reference-note { margin: 12px 0 10px; max-width: 74ch; }
+.reference-note h3 { margin: 0; font-size: 17px; }
+.reference-note > i { color: var(--muted); }
+.reference-note p { margin-top: 6px; }
+.reference-note .text-button { padding-left: 0; }
 .disease-facts { margin: 0 0 9px; }
 .disease-facts dt { margin-top: 10px; font-weight: 650; }
 .disease-facts dd { margin: 2px 0 0; }
-
-@media (min-width: 1180px) {
-  body:has(#home:not([hidden])) .shell { width: min(100% - 48px, 1320px); }
-  .home-layout {
-    grid-template-columns: minmax(145px, .75fr) minmax(0, 4fr) minmax(145px, .75fr);
-    grid-template-areas: "photo scan crops";
-  }
-}
-
-@media (max-width: 660px) {
-  .home-welcome { padding: 17px 15px; }
-  .reference-layout { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 380px) {
-  .home-layout { grid-template-columns: 1fr; grid-template-areas: "scan" "photo" "crops"; }
-}
