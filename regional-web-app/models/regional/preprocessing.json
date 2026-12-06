@@ -1,0 +1,23 @@
+{
+  "version": "exif_rgb_letterbox_bilinear_v1",
+  "input_size": 224,
+  "mean": [
+    0.494876813599813,
+    0.5258287793878224,
+    0.43776448572832766
+  ],
+  "std": [
+    0.21937254049159158,
+    0.20025616817794042,
+    0.24316396595626227
+  ],
+  "statistics_split": "train",
+  "statistics_images": 60513,
+  "resize": "Pillow ImageOps.pad bilinear, RGB padding 128",
+  "orientation": "EXIF transpose",
+  "channels": "RGB",
+  "frame": 0,
+  "scaling": "uint8 / 255, then (x - mean) / std",
+  "tensor_layout": "NCHW",
+  "statistics_fingerprint": "ec982b7cd5b299e0ce4b636119cdffd66dfdddbc1eba35fd92552ccffa92b7ae"
+}

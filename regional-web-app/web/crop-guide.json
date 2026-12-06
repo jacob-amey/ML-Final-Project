@@ -1,0 +1,381 @@
+{
+  "sources": {
+    "field": {
+      "name": "USDA county crop tables",
+      "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1%2C_Chapter_2_County_Level/New_York/"
+    },
+    "fruit": {
+      "name": "Cornell Lake Ontario Fruit Program",
+      "url": "https://cce.cornell.edu/lake-ontario-fruit-program"
+    },
+    "grape": {
+      "name": "Cornell Lake Erie Regional Grape Program",
+      "url": "https://cce.cornell.edu/lake-erie-regional-grape-program"
+    },
+    "vegetable": {
+      "name": "Cornell upstate vegetable planting guide",
+      "url": "https://www.vegetables.cornell.edu/crops/vegetable-planting-dates-for-upstate-new-york/"
+    }
+  },
+  "crops": [
+    {
+      "name": "Field corn",
+      "plants": [
+        "corn"
+      ],
+      "acres": 477546,
+      "withheld": 1,
+      "note": "Grain and silage combined. The model groups field and sweet corn under Corn.",
+      "source": "field"
+    },
+    {
+      "name": "Hay and forage",
+      "plants": [
+        "alfalfa_or_species_specific_forage"
+      ],
+      "acres": 410912,
+      "withheld": 0,
+      "note": "A land-use category that includes several grasses and legumes.",
+      "source": "field"
+    },
+    {
+      "name": "Soybeans",
+      "plants": [
+        "soybean"
+      ],
+      "acres": 211832,
+      "withheld": 0,
+      "source": "field"
+    },
+    {
+      "name": "Wheat",
+      "plants": [
+        "wheat"
+      ],
+      "acres": 69759,
+      "withheld": 0,
+      "source": "field"
+    },
+    {
+      "name": "Apples",
+      "plants": [
+        "apple"
+      ],
+      "acres": 36537,
+      "withheld": 3,
+      "note": "Lake Ontario fruit growers include Niagara, Orleans, Monroe and Wayne counties.",
+      "source": "fruit"
+    },
+    {
+      "name": "Grapes",
+      "plants": [
+        "grape"
+      ],
+      "acres": 27871,
+      "withheld": 3,
+      "note": "Lake Erie vineyards include Concord juice grapes. Cornell’s regional program also works with wine grape growers.",
+      "source": "grape"
+    },
+    {
+      "name": "Snap beans",
+      "plants": [
+        "bean"
+      ],
+      "acres": 14714,
+      "withheld": 5,
+      "note": "Snap and dry beans share the model’s Bean group.",
+      "source": "field"
+    },
+    {
+      "name": "Sweet corn",
+      "plants": [
+        "corn"
+      ],
+      "acres": 12101,
+      "withheld": 1,
+      "note": "A fresh-market crop distinct from field corn in the Census. The model has one Corn group.",
+      "source": "field"
+    },
+    {
+      "name": "Oats",
+      "plants": [
+        "oat"
+      ],
+      "acres": 11820,
+      "withheld": 1,
+      "source": "field"
+    },
+    {
+      "name": "Dry beans",
+      "plants": [
+        "bean"
+      ],
+      "acres": 6599,
+      "withheld": 3,
+      "note": "Cornell’s Vegetable Program supports commercial dry bean and potato growers.",
+      "source": "field"
+    },
+    {
+      "name": "Green peas",
+      "plants": [
+        "pea"
+      ],
+      "acres": 5855,
+      "withheld": 3,
+      "source": "field"
+    },
+    {
+      "name": "Cabbage",
+      "plants": [
+        "cabbage"
+      ],
+      "acres": 5760,
+      "withheld": 2,
+      "source": "field"
+    },
+    {
+      "name": "Rye",
+      "plants": [
+        "rye"
+      ],
+      "acres": 3415,
+      "withheld": 5,
+      "source": "field"
+    },
+    {
+      "name": "Potatoes",
+      "plants": [
+        "potato"
+      ],
+      "acres": 2645,
+      "withheld": 3,
+      "source": "field"
+    },
+    {
+      "name": "Squash and zucchini",
+      "plants": [
+        "squash",
+        "zucchini"
+      ],
+      "acres": 2576,
+      "withheld": 2,
+      "note": "The Census uses a combined category. LeafCheck has separate squash and zucchini groups.",
+      "source": "field"
+    },
+    {
+      "name": "Triticale",
+      "plants": [
+        "triticale"
+      ],
+      "acres": 2301,
+      "withheld": 4,
+      "note": "A separate grain category in the Census.",
+      "source": "field"
+    },
+    {
+      "name": "Pumpkins",
+      "plants": [
+        "pumpkin"
+      ],
+      "acres": 1733,
+      "withheld": 0,
+      "source": "field"
+    },
+    {
+      "name": "Dry onions",
+      "plants": [
+        "onion"
+      ],
+      "acres": 1657,
+      "withheld": 3,
+      "source": "field"
+    },
+    {
+      "name": "Buckwheat",
+      "plants": [
+        "buckwheat"
+      ],
+      "acres": 1428,
+      "withheld": 4,
+      "source": "field"
+    },
+    {
+      "name": "Cherries",
+      "plants": [
+        "cherry"
+      ],
+      "acres": 1384,
+      "withheld": 9,
+      "note": "Sweet and tart cherries combined.",
+      "source": "field"
+    },
+    {
+      "name": "Carrots",
+      "plants": [
+        "carrot"
+      ],
+      "acres": 1245,
+      "withheld": 4,
+      "source": "field"
+    },
+    {
+      "name": "Barley",
+      "plants": [
+        "barley"
+      ],
+      "acres": 751,
+      "withheld": 9,
+      "source": "field"
+    },
+    {
+      "name": "Sorghum",
+      "plants": [
+        "sorghum"
+      ],
+      "acres": 684,
+      "withheld": 3,
+      "source": "field"
+    },
+    {
+      "name": "Blueberries",
+      "plants": [
+        "blueberry"
+      ],
+      "acres": 673,
+      "withheld": 1,
+      "source": "field"
+    },
+    {
+      "name": "Peaches",
+      "plants": [
+        "peach"
+      ],
+      "acres": 620,
+      "withheld": 6,
+      "source": "field"
+    }
+  ],
+  "conditionNotes": {
+    "apple__black_rot": {
+      "name": "Cornell’s apple black rot and frogeye leaf spot guide",
+      "url": "https://blogs.cornell.edu/applevarietydatabase/fact-sheet-frogeye-leaf-spot-black-rot/"
+    },
+    "apple__scab": {
+      "name": "Cornell’s apple scab guide",
+      "url": "https://blogs.cornell.edu/applevarietydatabase/fact-sheet-apple-scab/"
+    },
+    "tomato__late_blight": {
+      "name": "Cornell’s tomato disease guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/managing-tomato-diseases-successfully/"
+    },
+    "tomato__early_blight": {
+      "name": "Cornell’s tomato disease guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/managing-tomato-diseases-successfully/"
+    },
+    "tomato__septoria_leaf_spot": {
+      "name": "Cornell’s tomato disease guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/managing-tomato-diseases-successfully/"
+    },
+    "cucumber__powdery_mildew": {
+      "name": "Cornell’s cucurbit powdery mildew guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/cucurbit-powdery-mildew/"
+    },
+    "pumpkin__powdery_mildew": {
+      "name": "Cornell’s cucurbit powdery mildew guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/cucurbit-powdery-mildew/"
+    },
+    "squash__powdery_mildew": {
+      "name": "Cornell’s cucurbit powdery mildew guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/cucurbit-powdery-mildew/"
+    },
+    "zucchini__powdery_mildew": {
+      "name": "Cornell’s cucurbit powdery mildew guide",
+      "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/cucurbit-powdery-mildew/"
+    }
+  },
+  "garden": [
+    {
+      "name": "Cucumbers",
+      "plants": [
+        "cucumber"
+      ],
+      "note": "A warm-season vine crop grown in gardens and on vegetable farms.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Tomatoes",
+      "plants": [
+        "tomato"
+      ],
+      "note": "A warm-season garden and fresh-market crop. Cornell provides separate resources for field and protected production.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Bell peppers",
+      "plants": [
+        "bell_pepper"
+      ],
+      "note": "A warm-season vegetable commonly started as transplants.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Summer squash and zucchini",
+      "plants": [
+        "squash",
+        "zucchini"
+      ],
+      "note": "Warm-season garden crops. The model has separate squash and zucchini groups.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Peas",
+      "plants": [
+        "pea"
+      ],
+      "note": "A cool-season crop with an early planting window in Cornell’s calendar.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Pumpkins",
+      "plants": [
+        "pumpkin"
+      ],
+      "note": "A warm-season crop grown for fall harvest and farm markets.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Carrots",
+      "plants": [
+        "carrot"
+      ],
+      "note": "An upstate garden and fresh-market root crop.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Beets",
+      "plants": [],
+      "note": "A garden and farm-market root crop included in Cornell’s upstate calendar.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Garlic",
+      "plants": [],
+      "note": "Cornell lists a fall planting window for cloves in upstate New York.",
+      "source": "vegetable"
+    },
+    {
+      "name": "Strawberries",
+      "plants": [
+        "strawberry"
+      ],
+      "note": "A specialty berry crop represented in the New York county berry tables.",
+      "source": "field"
+    },
+    {
+      "name": "Raspberries",
+      "plants": [],
+      "note": "A specialty berry crop represented in the New York county berry tables.",
+      "source": "field"
+    }
+  ]
+}
