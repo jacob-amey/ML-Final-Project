@@ -1,0 +1,38 @@
+{
+  "version": "leafcheck_rice_multiregion_preflight_v1",
+  "role": "Unassigned original-photo intake. No model inference, fitting or scoring.",
+  "makeni": {
+    "doi": "10.5281/zenodo.17175416",
+    "catalog": "https://zenodo.org/api/records/17175416",
+    "license": "CC BY 4.0",
+    "license_record": "https://api.datacite.org/dois/10.5281/zenodo.17175416",
+    "archives": [
+      {
+        "path": "brown-spot.zip",
+        "url": "https://zenodo.org/api/records/17175416/files/ORYSA_COCHMI_Brown%20spots.zip/content",
+        "bytes": 169420081,
+        "md5": "80a380eff30a816683d2050c67b27ca9",
+        "class_name": "rice__brown_spot"
+      },
+      {
+        "path": "healthy.zip",
+        "url": "https://zenodo.org/api/records/17175416/files/ORYSA_healthy%20leaves.zip/content",
+        "bytes": 362135205,
+        "md5": "2941309b28a8d3780b0efe95e3a30081",
+        "class_name": "rice__healthy"
+      }
+    ]
+  },
+  "dhan_shomadhan": {
+    "doi": "10.17632/znsxdctwtt.1",
+    "license": "CC BY 4.0",
+    "description": "https://arxiv.org/abs/2309.07515",
+    "catalog": "https://data.mendeley.com/public-api/datasets/znsxdctwtt/folders/1",
+    "registry": "data/manifests/leafcheck_dhan_shomadhan_field_v1.csv",
+    "registry_sha256": "00100ab5518a38db54d1b982cbc1f816a8f70c70871f110255cec91cc91411a1",
+    "counts": {
+      "rice__brown_spot": 49,
+      "rice__sheath_blight": 64
+    }
+  }
+}
